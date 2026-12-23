@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { cantidad, dolares, medidaCocina } from "@/lib/formato";
+import { escalarPaso } from "@/lib/pasos";
+
+describe("escalarPaso", () => {
+  it("ajusta agua y porciones, pero no los tiempos", () => {
+    expect(escalarPaso("Agrega 1,8 litros de agua. Cocina 20 minutos.", 0.5)).toBe("Agrega 900 ml de agua. Cocina 20 minutos.");
+    expect(escalarPaso("Cocina con 800 ml de agua por 20 minutos.", 1.5)).toBe("Cocina con 1200 ml de agua por 20 minutos.");
+    expect(escalarPaso("Añade 2 litros de agua", 0.5)).toBe("Añade 1 litro de agua");
+    expect(escalarPaso("Forma 12 bolas", 0.25)).toBe("Forma 3 bolas");
+    expect(escalarPaso("Usa 4 hojas dobles de aluminio", 0.25)).toBe("Usa 1 hoja doble de aluminio");
+    expect(escalarPaso("Retira 5 minutos", 2)).toBe("Retira 5 minutos");
+  });
+  it("no cambia nada con el número original de porciones", () => {
+    expect(escalarPaso("Añade 1 litro de agua", 1)).toBe("Añade 1 litro de agua");
+  });
+});
+
+describe("formato", () => {
+  it("muestra dinero y cantidades legibles", () => {
+    expect(dolares(1050)).toBe("$10,50");
+    expect(cantidad(1500, "g")).toBe("1,5 kg");
+    expect(cantidad(500, "ml")).toBe("500 ml");
+    expect(cantidad(0.5, "atado")).toBe("½ atado");
+    expect(cantidad(1.25, "atado")).toBe("1 ¼ atados");
+    expect(cantidad(0.1, "atado")).toBe("unas ramas");
+    expect(cantidad(4, "unidad")).toBe("4 unidades");
+  });
+  it("usa medidas de cocina", () => {
+    expect(medidaCocina("ajo", 12, "g")).toBe("3 dientes");
+    expect(medidaCocina("aceite", 15, "ml")).toBe("1 cda.");
+    expect(medidaCocina("sal", 3, "g")).toBe("½ cdta.");
+    expect(medidaCocina("arroz", 400, "g")).toBe("400 g");
+  });
+});

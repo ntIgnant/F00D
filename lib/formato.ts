@@ -1,0 +1,82 @@
+import type { Evitable, Ingrediente, Receta, Seccion } from "@/lib/datos";
+
+const usd = new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD" });
+const numero = new Intl.NumberFormat("es-EC", { maximumFractionDigits: 2 });
+
+export const dolares = (centavos: number) => usd.format(centavos / 100).replace(/\s/g, "");
+
+export function fechaLarga(iso: string): string {
+  return new Intl.DateTimeFormat("es-EC", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+const FRACCIONES: [number, string][] = [[0.25, "¼"], [0.5, "½"], [0.75, "¾"]];
+
+function conFraccion(n: number): string {
+  const cuartos = Math.max(1, Math.round(n * 4)) / 4;
+  const entero = Math.floor(cuartos);
+  const fraccion = FRACCIONES.find(([v]) => v === cuartos - entero)?.[1] ?? "";
+  return `${entero || ""}${entero && fraccion ? " " : ""}${fraccion}`;
+}
+
+/** Cantidad para comprar o pesar. */
+export function cantidad(n: number, unidad: Ingrediente["unidadBase"]): string {
+  if (unidad === "g" || unidad === "ml") {
+    if (n >= 1000) return `${numero.format(n / 1000)} ${unidad === "g" ? "kg" : "L"}`;
+    return `${numero.format(n < 10 ? Math.round(n * 10) / 10 : Math.round(n))} ${unidad}`;
+  }
+  if (unidad === "atado" && n < 0.2) return "unas ramas";
+  return `${conFraccion(n)} ${n > 1 ? (unidad === "atado" ? "atados" : "unidades") : unidad}`;
+}
+
+/** Gramos o mililitros de una cucharadita, para lo que nadie pesa en casa. */
+const CUCHARADITA: Record<string, number> = {
+  sal: 6, comino: 2, oregano: 1, pimienta: 2, aceite: 5, "aceite-achiote": 5,
+  azucar: 4, "salsa-soya": 5, "salsa-tomate": 5, "harina-trigo": 3, aji: 5,
+};
+
+/** Cantidad para cocinar: cucharadas y dientes cuando es más práctico que gramos. */
+export function medidaCocina(id: string, n: number, unidad: Ingrediente["unidadBase"]): string {
+  if (id === "ajo") {
+    const dientes = Math.max(1, Math.round(n / 4));
+    return `${dientes} ${dientes === 1 ? "diente" : "dientes"}`;
+  }
+  const cdta = CUCHARADITA[id];
+  if (cdta) {
+    const cucharaditas = n / cdta;
+    if (cucharaditas < 0.2) return "una pizca";
+    if (cucharaditas < 3) return `${conFraccion(cucharaditas)} cdta.`;
+    return `${conFraccion(cucharaditas / 3)} cda.`;
+  }
+  return cantidad(n, unidad);
+}
+
+export const NOMBRE_SECCION: Record<Seccion, string> = {
+  verduras: "Verduras y hierbas",
+  frutas: "Frutas",
+  carnes: "Carnes",
+  pescados: "Pescados y mariscos",
+  "lacteos-huevos": "Lácteos y huevos",
+  "granos-pastas": "Granos y fideos",
+  despensa: "Despensa",
+};
+
+export const NOMBRE_REGION: Record<Receta["region"], string> = {
+  costa: "Costa",
+  sierra: "Sierra",
+  amazonia: "Amazonía",
+  nacional: "Todo el país",
+};
+
+export const NOMBRE_EVITABLE: Record<Evitable, string> = {
+  cerdo: "Cerdo",
+  res: "Res",
+  pollo: "Pollo",
+  pescado: "Pescado",
+  mariscos: "Mariscos",
+  lacteos: "Lácteos",
+  huevo: "Huevo",
+  mani: "Maní",
+  gluten: "Gluten",
+};
+
+export const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] as const;
