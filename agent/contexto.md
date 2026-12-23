@@ -1,6 +1,6 @@
 # Contexto general
 
-Última actualización: 2026-12-23. Estado: planificación, sin código todavía.
+Última actualización: 2026-12-23. Estado: MVP aprobado y en construcción. El alcance final está en [especificaciones.md](especificaciones.md) y prevalece sobre las propuestas de este documento.
 
 Las secciones distinguen lo **decidido** por el dueño del proyecto de lo **propuesto**, que sigue pendiente de su confirmación.
 
@@ -55,7 +55,7 @@ Revisión del 2026-12-23:
 |---|---|---|
 | Supermaxi | Sí | Sus términos prohíben extraer información de forma masiva y automatizada sin autorización |
 | Akí | Sí | Misma prohibición; también es de Corporación Favorita |
-| Tía | Sí | No se encontró esa prohibición, pero solo se buscaron palabras clave |
+| Tía | Sí | Términos leídos completos: no mencionan la consulta automatizada ni la reutilización de precios. No es un permiso expreso; pedir autorización antes del lanzamiento comercial |
 | Mi Comisariato | No se encontró catálogo con precios | Sin revisar |
 | Coral Hipermercados | Sin revisar | Sin revisar |
 
