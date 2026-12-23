@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { cantidad, dolares, medidaCocina } from "@/lib/formato";
+import * as formato from "@/lib/formato";
 import { escalarPaso } from "@/lib/pasos";
+
+const { dolares } = formato;
+const simple = (s: string) => s.replaceAll("\u00a0", " ");
+const cantidad = (...a: Parameters<typeof formato.cantidad>) => simple(formato.cantidad(...a));
+const medidaCocina = (...a: Parameters<typeof formato.medidaCocina>) => simple(formato.medidaCocina(...a));
 
 describe("escalarPaso", () => {
   it("ajusta agua y porciones, pero no los tiempos", () => {

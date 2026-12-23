@@ -1,6 +1,6 @@
 # Especificaciones del MVP
 
-Última actualización: 2026-12-23. Estado: aprobadas por el dueño; en construcción.
+Última actualización: 2026-12-24. Estado: aprobadas por el dueño y construidas en la rama `mvp`.
 
 ## Decisiones
 
@@ -41,3 +41,11 @@
 - `data/ingredientes.json`, `data/precios-tia.json` y `data/recetas.json`, validados con Zod en las pruebas.
 - Las recetas solo usan ingredientes con precio, cantidad y existencias en la última consulta.
 - El guardado pasa por `lib/almacen.ts`, para poder cambiar `localStorage` por Supabase sin tocar las pantallas.
+
+## Pendiente antes de lanzar
+
+- Revisión de las 40 recetas por el dueño: cantidades, pasos y autenticidad. No se han cocinado.
+- Autorización de Tía o consulta legal sobre el uso de sus precios y su nombre.
+- Repetir la consulta de precios en enero de 2027, por posibles ofertas navideñas, y definir cada cuánto se actualizan.
+- Plátano maduro no aparece en Tía; camote y albahaca no tienen una presentación confirmada.
+- Vercel Pro y dominio.

@@ -18,8 +18,12 @@ function conFraccion(n: number): string {
   return `${entero || ""}${entero && fraccion ? " " : ""}${fraccion}`;
 }
 
-/** Cantidad para comprar o pesar. */
+/** Cantidad para comprar o pesar. El espacio fijo evita separar el número de su unidad. */
 export function cantidad(n: number, unidad: Ingrediente["unidadBase"]): string {
+  return cantidadSimple(n, unidad).replaceAll(" ", "\u00a0");
+}
+
+function cantidadSimple(n: number, unidad: Ingrediente["unidadBase"]): string {
   if (unidad === "g" || unidad === "ml") {
     if (n >= 1000) return `${numero.format(n / 1000)} ${unidad === "g" ? "kg" : "L"}`;
     return `${numero.format(n < 10 ? Math.round(n * 10) / 10 : Math.round(n))} ${unidad}`;

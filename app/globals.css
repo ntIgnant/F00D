@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hoja: #0b4f34;
+  --color-maiz: #ffc928;
+  --color-cebolla: #a11253;
+  --color-tinta: #16291f;
+  --color-fondo: #f5f9f1;
+  --color-brote: #d9eac6;
+  --font-rotulo: var(--fuente-rotulo), system-ui, sans-serif;
+  --font-sans: var(--fuente-texto), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    -webkit-text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button,
+  summary,
+  label {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cebolla);
+    outline-offset: 3px;
+  }
+}
+
+/* Cartel de precio de mercado: cartulina cortada a mano y clavada en un palo. */
+@utility cartel {
+  clip-path: polygon(1% 5%, 26% 1%, 61% 4%, 99% 0, 97% 38%, 100% 71%, 98% 97%, 64% 95%, 31% 100%, 2% 96%, 3% 60%, 0 34%);
+}
+
+@keyframes clavar {
+  from {
+    transform: rotate(5deg) translateY(-14px);
+  }
+  to {
+    transform: rotate(-2deg);
+  }
+}
+
+@utility clavado {
+  transform: rotate(-2deg);
+  transform-origin: 50% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: clavar 380ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+}
+
+@media print {
+  .no-imprimir {
+    display: none !important;
+  }
+}

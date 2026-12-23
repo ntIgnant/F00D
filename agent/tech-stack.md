@@ -1,6 +1,6 @@
 # Tech stack
 
-Última actualización: 2026-12-23. Estado: propuesto, nada instalado todavía.
+Última actualización: 2026-12-23. Estado: instalado y en uso en la rama `mvp`.
 
 ## MVP
 
