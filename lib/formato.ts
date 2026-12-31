@@ -8,7 +8,7 @@ export const dolares = (centavos: number) => usd.format(centavos / 100).replace(
 const dosDecimales = new Intl.NumberFormat("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** Precio dentro de un ticket, donde el signo $ va solo en el total. */
-export const monto = (centavos: number) => (centavos === 0 ? "< 0,01" : dosDecimales.format(centavos / 100));
+export const monto = (centavos: number) => dosDecimales.format(centavos / 100);
 
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 

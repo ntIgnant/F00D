@@ -1,6 +1,6 @@
 # Contexto general
 
-Última actualización: 2026-12-23. Estado: MVP construido en la rama `mvp`, pendiente de revisión del dueño. El alcance final está en [especificaciones.md](especificaciones.md) y prevalece sobre las propuestas de este documento.
+Última actualización: 2026-12-31. Estado: MVP construido en la rama `mvp`, pendiente de revisión del dueño. El alcance final está en [especificaciones.md](especificaciones.md) y prevalece sobre las propuestas de este documento.
 
 Las secciones distinguen lo **decidido** por el dueño del proyecto de lo **propuesto**, que sigue pendiente de su confirmación.
 

@@ -121,7 +121,7 @@ function Producto({ l, enCasa }: { l: LineaPlato; enCasa?: boolean }) {
     <li className="grid grid-cols-[1fr_auto_4.25rem] items-baseline gap-x-3 py-0.5">
       <span>{nombre}</span>
       <span className="text-right">{medidaCocina(id, l.cantidad, unidadBase).replace(/unidad(es)?/, "uni")}</span>
-      <span className="text-right tabular-nums">{enCasa ? <span className="text-tinta-suave">en casa</span> : monto(l.centavos)}</span>
+      <span className="text-right tabular-nums">{enCasa ? <span className="text-tinta-suave">en casa</span> : l.centavos === 0 ? "< 0,01" : monto(l.centavos)}</span>
     </li>
   );
 }

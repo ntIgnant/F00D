@@ -1,6 +1,6 @@
 # Estilo: ticket de caja
 
-Última actualización: 2026-12-31. Dirección **elegida por el dueño**. Los valores concretos (colores, tipografías, medidas y textos) son propuesta del agente. Aún no está aplicada en la app.
+Última actualización: 2026-12-31. Dirección **elegida por el dueño**. Los valores concretos (colores, tipografías, medidas y textos) son propuesta del agente. Aplicada en todas las pantallas de la rama `mvp`.
 
 ## Idea
 
@@ -110,9 +110,9 @@ Directo, cercano y de tú, como alguien que sabe comprar. Palabras de aquí: ver
 
 No escribir "precio exacto", "en tiempo real" ni "el más barato". Tampoco cifras de ahorro sin datos que las respalden.
 
-## Qué cambia en la app actual
+## Qué cambió en la app
 
-El código usa hoy una estética de carteles de mercado en verde y amarillo.
+Aplicado el 2026-12-31. Antes el código usaba una estética de carteles de mercado en verde y amarillo.
 
 | Actual | Nuevo |
 |---|---|
@@ -127,6 +127,15 @@ El código usa hoy una estética de carteles de mercado en verde y amarillo.
 | `components/cartel.tsx`, utilidades `cartel` y `clavado` | Componente de ticket; eliminar los carteles y su animación |
 
 Actualizar también `app/icon.svg` con los colores nuevos.
+
+## Decisiones al aplicarlo
+
+- **Menú:** arriba va un ticket con lo usado, lo que sobra, el total y el presupuesto. El ticket de cada plato se abre con "Ver ticket", para no llenar la pantalla.
+- **Receta:** el ticket sirve también de lista de ingredientes. Muestra todas las líneas en medidas de cocina, y los básicos dicen "en casa".
+- **"Todo el plato":** se agregó esa línea antes de "Por persona", porque las líneas suman el costo para todos.
+- **Opciones elegidas:** borde azul grueso y negrita, sin relleno, para dejar un solo bloque azul por pantalla.
+- **Frases dentro de un ticket:** van en Archivo cuando son explicaciones o enlaces.
+- **Fotos:** campo opcional `foto` en `data/recetas.json` y archivo en `public/platos/`. Se eliminaron los dibujos.
 
 ## Por decidir
 

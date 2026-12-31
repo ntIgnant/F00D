@@ -107,7 +107,7 @@ function Contenido({ estado: { prefs, tengo }, plan }: { estado: Estado; plan: P
                   fuerte
                   alerta={diferencia < 0}
                   nombre={diferencia < 0 ? "Te faltan" : "Te quedan"}
-                  valor={diferencia === 0 ? "0,00" : monto(Math.abs(diferencia))}
+                  valor={monto(Math.abs(diferencia))}
                 />
               </dl>
               <div className="mt-2">
@@ -128,8 +128,11 @@ function Contenido({ estado: { prefs, tengo }, plan }: { estado: Estado; plan: P
                   ` Este es el menú más barato que encontramos${plan.fijados.length > 0 ? " con los platos que fijaste" : ""}.`}
               </p>
               <p className="mt-1 text-base">
-                Para bajar el costo, cambia algún plato{prefs.conSopa ? ", quita la sopa" : ""}
-                {prefs.dias === 7 ? " o elige menos días" : " o sube el presupuesto"} en{" "}
+                {plan.fijados.length > 0 && "Suelta algún plato fijado y arma otro menú. También puedes "}
+                {plan.fijados.length === 0 && plan.descartados.length > 0 && "Arma otro menú para buscar uno más barato. También puedes "}
+                {plan.fijados.length === 0 && plan.descartados.length === 0 && "Puedes "}
+                {prefs.conSopa ? "quitar la sopa" : prefs.dias === 7 ? "elegir menos días" : "subir el presupuesto"}
+                {prefs.conSopa && (prefs.dias === 7 ? " o elegir menos días" : " o subir el presupuesto")} en{" "}
                 <Link href="/" className="font-bold text-azul underline underline-offset-4">
                   Preferencias
                 </Link>
@@ -238,7 +241,7 @@ function Plato({ r, prefs, dia, fijado, alFijar, alCambiar }: PropsPlato) {
           type="button"
           onClick={alFijar}
           aria-label={fijado ? `Fijado: ${r.nombre} del ${dia}. Tocar para soltar` : `Fijar ${r.nombre} del ${dia}`}
-          className={`${BOTON} ${fijado ? "border-azul text-azul ring-1 ring-azul ring-inset" : ""}`}
+          className={`${BOTON} ${fijado ? "border-azul! text-azul! ring-1 ring-azul ring-inset" : ""}`}
         >
           {fijado ? (
             <>

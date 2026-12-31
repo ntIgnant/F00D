@@ -59,8 +59,8 @@ describe("productos y montos", () => {
     expect(formato.nombreProducto("ALAS DE POLLO 500 G/5 UNI")).toBe("Alas de Pollo 500 g/5 uni");
     expect(formato.nombreProducto("CHORIZO CRIOLLO TA'RIKO 350 G")).toBe("Chorizo Criollo Ta'riko 350 g");
   });
-  it("muestra montos sin signo y sin esconder los muy pequeños", () => {
+  it("muestra montos sin signo", () => {
     expect(formato.monto(427)).toBe("4,27");
-    expect(formato.monto(0)).toBe("< 0,01");
+    expect(formato.monto(0)).toBe("0,00");
   });
 });

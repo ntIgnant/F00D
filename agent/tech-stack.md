@@ -48,4 +48,4 @@ El costo se calcula sobre la semana completa porque un mismo paquete puede servi
 
 - No publicar ni desplegar sin aprobación del dueño.
 - No extraer de forma automatizada los precios de un supermercado cuyos términos lo prohíban (ver [contexto.md](contexto.md)).
-- Todo precio visible lleva la etiqueta "estimado" y su fecha.
+- Todo precio visible lleva fuente y fecha; "estimado" se usa en el total y el costo por plato.

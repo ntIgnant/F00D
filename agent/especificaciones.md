@@ -1,6 +1,6 @@
 # Especificaciones del MVP
 
-Última actualización: 2026-12-31. Estado: aprobadas por el dueño y construidas en la rama `mvp`, salvo las mejoras del 2026-12-31.
+Última actualización: 2026-12-31. Estado: aprobadas por el dueño y construidas en la rama `mvp`, incluidas las mejoras del 2026-12-31.
 
 ## Decisiones
 
@@ -14,7 +14,7 @@
 - 40 recetas (16 sopas y 24 segundos) de Costa, Sierra y Amazonía, escritas por el agente y pendientes de revisión del dueño.
 - La región es una preferencia: da prioridad a sus platos, no excluye los demás.
 - Alimentos que se evitan: cerdo, res, pollo, pescado, mariscos, lácteos, huevo, maní y gluten. Estos sí excluyen recetas.
-- Precios de Tía, siempre con "estimado" y su fecha.
+- Precios de Tía, siempre con fuente y fecha. "Estimado" queda para el total y el costo por plato; en cada producto va "Precio en tia.com.ec, visto el…".
 
 ## Pantallas
 
@@ -38,15 +38,15 @@
 
 ## Mejoras aprobadas el 2026-12-31
 
-Salen del análisis de Pimzi en [referencias.md](referencias.md). Estado según el código de la rama `mvp` en `cca0652`. El dueño aprobó las ideas; los detalles de comportamiento son propuesta del agente.
+Salen del análisis de Pimzi en [referencias.md](referencias.md). Construidas el 2026-12-31. El dueño aprobó las ideas; los detalles de comportamiento son propuesta del agente.
 
 | # | Mejora | Estado |
 |---|---|---|
-| 1 | La lista muestra lo que se compra y lo que se usa | Hecha. Conservarla al aplicar el estilo nuevo |
-| 2 | Explicar por qué la compra cuesta más que la suma de los platos | A medias: hay una frase en el menú, sin cifras, y nada en la lista |
-| 3 | Botón "Ya lo tengo" en cada producto | Falta |
-| 4 | Fijar platos y regenerar el resto | Falta |
-| 5 | Elegir platos que compartan ingredientes | A medias: el total por paquetes ya lo favorece, pero no se mide lo que sobra |
+| 1 | La lista muestra lo que se compra y lo que se usa | Hecha |
+| 2 | Explicar por qué la compra cuesta más que la suma de los platos | Hecha |
+| 3 | Botón "Ya lo tengo" en cada producto | Hecha |
+| 4 | Fijar platos y regenerar el resto | Hecha |
+| 5 | Elegir platos que compartan ingredientes | Hecha: la medición mejora en todos los casos |
 
 **2. Explicación con cifras.** En el menú y en la lista, mostrar "Tus platos usan $X. La compra cuesta $Y porque los paquetes vienen completos; te sobran $Z en productos". Los tres valores deben cuadrar: X + Z = Y, con el mismo criterio de básicos.
 
@@ -56,7 +56,32 @@ Salen del análisis de Pimzi en [referencias.md](referencias.md). Estado según 
 
 **5. Menos sobrantes.** Entre menús que entran en el presupuesto y con puntaje parecido, preferir el que deje menos valor sin usar en productos frescos. No debe reducir la variedad ni repetir platos. Medir el valor sobrante promedio antes y después, para 1, 2 y 4 personas, y descartar el cambio si no mejora.
 
-**Orden sugerido:** 2, 3, 4 y 5. Las reglas nuevas necesitan pruebas, y los menús ya guardados en el navegador deben seguir abriendo.
+### Medición de sobrantes
+
+Valor promedio de los frescos comprados que ningún plato usa. 40 menús por caso, de 5 días con sopa y básicos en casa.
+
+| Personas (presupuesto) | Región | Antes | Después | Cambio | Proteínas distintas |
+|---|---|---|---|---|---|
+| 1 ($45) | Todas | $18,39 | $17,62 | −4 % | 2,77 → 2,88 |
+| 1 ($45) | Costa | $18,30 | $16,96 | −7 % | 3,33 → 3,52 |
+| 2 ($55) | Todas | $13,82 | $12,88 | −7 % | 3,10 → 3,30 |
+| 2 ($55) | Costa | $15,98 | $13,82 | −14 % | 4,33 → 4,42 |
+| 4 ($65) | Todas | $10,03 | $9,20 | −8 % | 3,05 → 3,27 |
+| 4 ($65) | Costa | $11,02 | $9,06 | −18 % | 4,53 → 4,65 |
+
+Ningún menú se salió del presupuesto ni repitió platos. El total casi no cambia y, al elegir región, baja un poco la cantidad de platos de esa región (de 6,6 a 6,2 de 10 en el peor caso).
+
+Para una persona, el sobrante de frescos sigue siendo alto: cerca de 40 % de la compra. Los paquetes de Tía son grandes para hogares pequeños, y el algoritmo solo lo alivia.
+
+### Decisiones tomadas por el agente
+
+- **Sobrantes:** de los 24 menús que ya se calculan, se elige el de menos sobrante entre los que están a 2 puntos del mejor y tienen al menos la misma variedad de proteínas. Se descartó restarlo directamente del puntaje, porque reducía la variedad en algunos casos.
+- **Cifras:** los centavos se redondean por producto y por plato. X + Z = Y cuadra siempre; la suma de los tickets de plato puede diferir de X en uno o dos centavos.
+- **"Ya lo tengo":** baja también el total del menú, para que las dos pantallas digan lo mismo, y cuenta al cambiar un plato. El costo de cada plato no cambia.
+- **"Armar otro menú"** procura no repetir los platos del anterior, y avisa si no encuentra uno distinto que convenga más.
+- **Preferencias:** volver a armar la semana desde ahí también conserva los fijados. Se sueltan, con aviso, si contienen algo que se evita, si se quita la sopa o si su día ya no existe.
+- **Guardado:** se mantiene la clave `f00d:v1`. Los campos nuevos tienen valor por defecto, así que los menús anteriores se abren.
+- **Precio vencido:** a partir del día 31, con la fecha de Ecuador. Con la consulta actual, el aviso aparece el 23 de enero de 2027.
 
 ## Datos
 
