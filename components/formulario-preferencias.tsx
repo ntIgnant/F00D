@@ -2,23 +2,30 @@
 
 import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useState } from "react";
-import { Cartel } from "@/components/cartel";
-import { CLASE_BOTON, Cargando } from "@/components/sin-menu";
+import { BOTON_PRINCIPAL, Cargando } from "@/components/sin-menu";
+import { TicketPlato } from "@/components/ticket";
 import { PRESUPUESTO_MAX, PRESUPUESTO_MIN, guardar, useEstado } from "@/lib/almacen";
-import { EVITABLES, REGIONES } from "@/lib/datos";
+import { EVITABLES, REGIONES, receta } from "@/lib/datos";
 import { NOMBRE_EVITABLE, NOMBRE_REGION } from "@/lib/formato";
-import { type Preferencias, armarMenu } from "@/lib/menu";
+import { type Plan, type Preferencias, armarMenu, costoPlato } from "@/lib/menu";
+
+const EJEMPLO = receta("seco-pollo");
+const COSTO_EJEMPLO = costoPlato(EJEMPLO, { personas: EJEMPLO.porciones, basicosEnCasa: true });
+
+/** Opción elegida: borde grueso y negrita además del color, para no depender solo del azul. */
+const OPCION =
+  "grid min-h-11 min-w-11 place-items-center rounded-[4px] border border-borde bg-papel px-3.5 peer-checked:border-azul peer-checked:font-bold peer-checked:text-azul peer-checked:ring-2 peer-checked:ring-azul peer-checked:ring-inset peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-azul";
 
 export function FormularioPreferencias() {
   const estado = useEstado();
   if (!estado) return <Cargando />;
-  return <Formulario inicial={estado.prefs} hayMenu={estado.plan !== null} />;
+  return <Formulario inicial={estado.prefs} plan={estado.plan} />;
 }
 
-function Formulario({ inicial, hayMenu }: { inicial: Preferencias; hayMenu: boolean }) {
+function Formulario({ inicial, plan }: { inicial: Preferencias; plan: Plan | null }) {
   const router = useRouter();
   const [prefs, setPrefs] = useState(inicial);
-  const [presupuesto, setPresupuesto] = useState(String(inicial.presupuesto));
+  const [presupuesto, setPresupuesto] = useState(String(inicial.presupuesto).replace(".", ","));
   const [error, setError] = useState<string | null>(null);
 
   const cambiar = (cambios: Partial<Preferencias>) => {
@@ -35,7 +42,7 @@ function Formulario({ inicial, hayMenu }: { inicial: Preferencias; hayMenu: bool
       return;
     }
     const finales = { ...prefs, presupuesto: Math.round(monto * 100) / 100 };
-    const resultado = armarMenu(finales);
+    const resultado = armarMenu(finales, Math.random, { previo: plan });
     if (!resultado.ok) {
       setError(
         resultado.falta === "sopa"
@@ -44,25 +51,27 @@ function Formulario({ inicial, hayMenu }: { inicial: Preferencias; hayMenu: bool
       );
       return;
     }
-    guardar({ prefs: finales, plan: resultado.plan, comprados: [] });
+    guardar({ prefs: finales, plan: resultado.plan, comprados: [], tengo: [] });
     router.push("/menu");
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="mx-auto max-w-5xl px-5 pt-8 pb-12 lg:pt-14">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div>
-          <h1 className="font-rotulo text-[2.75rem] leading-[1.02] text-hoja sm:text-6xl">
-            ¿Qué almorzamos esta semana?
-          </h1>
-          <p className="mt-4 mb-8 max-w-md">
-            Arma el menú con platos ecuatorianos y recibe la lista de compras con su costo estimado en Tía.
-          </p>
-          <Cartel>
-            <label htmlFor="presupuesto" className="block text-lg font-bold">
+    <div className="mx-auto grid max-w-5xl gap-8 px-5 pt-8 pb-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:pt-12">
+      <div>
+        <h1 className="text-[2.25rem] leading-[1.1] font-bold">Tu almuerzo, con el precio de cada cosa.</h1>
+        <p className="mt-3 mb-6 max-w-md">
+          Arma los almuerzos de tu semana y mira cuánto cuestan antes de salir a comprar.
+        </p>
+        <TicketPlato resaltar titulo={EJEMPLO.nombre} costo={COSTO_EJEMPLO} personas={EJEMPLO.porciones} />
+        <p className="mt-2 text-base text-tinta-suave">Así se ve el costo de un plato: solo la parte que usa de cada producto.</p>
+      </div>
+      <form onSubmit={enviar} noValidate className="self-start rounded-[4px] bg-papel p-5 sm:p-7">
+        <div className="space-y-7">
+          <div>
+            <label htmlFor="presupuesto" className="block text-xl font-bold">
               Presupuesto para la semana
             </label>
-            <span className="flex items-center justify-center font-rotulo text-7xl leading-none text-cebolla">
+            <span className="mt-3 flex max-w-48 items-center rounded-[4px] border border-borde px-3 font-ticket text-2xl font-bold focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-azul">
               $
               <input
                 id="presupuesto"
@@ -75,14 +84,10 @@ function Formulario({ inicial, hayMenu }: { inicial: Preferencias; hayMenu: bool
                   setPresupuesto(e.target.value.replace(/[^\d.,]/g, "").slice(0, 6));
                   setError(null);
                 }}
-                style={{ width: `${Math.max(2, presupuesto.length) + 0.4}ch` }}
-                className="border-b-4 border-dashed border-cebolla/50 bg-transparent text-center focus:border-solid focus:border-cebolla focus:outline-none"
+                className="min-h-13 w-full bg-transparent pl-2 outline-none"
               />
             </span>
-          </Cartel>
-        </div>
-
-        <div className="space-y-8">
+          </div>
           <Grupo titulo="Personas">
             <Opciones
               nombre="personas"
@@ -111,7 +116,7 @@ function Formulario({ inicial, hayMenu }: { inicial: Preferencias; hayMenu: bool
             titulo="Alimentos que evitas"
             ayuda="Quitamos las recetas que los llevan. Si tienes una alergia, revisa también las etiquetas: un producto puede contener trazas."
           >
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {EVITABLES.map((e) => (
                 <label key={e} className="relative">
                   <input
@@ -124,14 +129,14 @@ function Formulario({ inicial, hayMenu }: { inicial: Preferencias; hayMenu: bool
                     }
                     className="peer absolute inset-0 size-full cursor-pointer opacity-0"
                   />
-                  <span className="grid min-h-11 place-items-center rounded-md border-2 border-hoja/30 bg-white px-4 peer-checked:border-cebolla peer-checked:bg-cebolla peer-checked:text-white peer-checked:line-through peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cebolla">
+                  <span className={`${OPCION} peer-checked:line-through`}>
                     {NOMBRE_EVITABLE[e]}
                   </span>
                 </label>
               ))}
             </div>
           </Grupo>
-          <div className="space-y-1 border-t-2 border-brote pt-4">
+          <div className="space-y-1 border-t border-corte pt-4">
             <Interruptor
               marcado={prefs.conSopa}
               alCambiar={(conSopa) => cambiar({ conSopa })}
@@ -147,18 +152,22 @@ function Formulario({ inicial, hayMenu }: { inicial: Preferencias; hayMenu: bool
           </div>
           <div>
             {error && (
-              <p id="error" role="alert" className="mb-4 border-l-4 border-cebolla bg-white px-4 py-3 font-bold text-cebolla">
+              <p id="error" role="alert" className="mb-4 border-l-4 border-rojo pl-4 font-bold text-rojo">
                 {error}
               </p>
             )}
-            <button type="submit" className={`${CLASE_BOTON} w-full`}>
-              {hayMenu ? "Armar un menú nuevo" : "Armar menú"}
+            <button type="submit" className={`${BOTON_PRINCIPAL} w-full`}>
+              Armar mi semana
             </button>
-            {hayMenu && <p className="mt-3 text-base">Reemplaza el menú que tienes guardado.</p>}
+            {plan && (
+              <p className="mt-3 text-base text-tinta-suave">
+                Reemplaza el menú que tienes guardado{plan.fijados.length > 0 ? ", menos los platos que fijaste" : ""}.
+              </p>
+            )}
           </div>
         </div>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }
 
@@ -166,7 +175,7 @@ function Grupo({ titulo, ayuda, children }: { titulo: string; ayuda?: string; ch
   return (
     <fieldset>
       <legend className="text-xl font-bold">{titulo}</legend>
-      {ayuda && <p className="mt-1 text-base">{ayuda}</p>}
+      {ayuda && <p className="mt-1 text-base text-tinta-suave">{ayuda}</p>}
       <div className="mt-3">{children}</div>
     </fieldset>
   );
@@ -184,7 +193,7 @@ function Opciones<T extends string | number>({
   alElegir: (v: T) => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5">
       {opciones.map(([v, texto]) => (
         <label key={v} className="relative">
           <input
@@ -194,9 +203,7 @@ function Opciones<T extends string | number>({
             onChange={() => alElegir(v)}
             className="peer absolute inset-0 size-full cursor-pointer opacity-0"
           />
-          <span className="grid min-h-11 min-w-12 place-items-center rounded-md border-2 border-hoja/30 bg-white px-3.5 peer-checked:border-hoja peer-checked:bg-hoja peer-checked:font-bold peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cebolla">
-            {texto}
-          </span>
+          <span className={OPCION}>{texto}</span>
         </label>
       ))}
     </div>
@@ -220,11 +227,11 @@ function Interruptor({
         type="checkbox"
         checked={marcado}
         onChange={(e) => alCambiar(e.target.checked)}
-        className="mt-1 size-6 shrink-0 accent-hoja"
+        className="mt-1 size-6 shrink-0 accent-azul"
       />
       <span>
         <span className="block font-bold">{titulo}</span>
-        <span className="block text-base">{ayuda}</span>
+        <span className="block text-base text-tinta-suave">{ayuda}</span>
       </span>
     </label>
   );

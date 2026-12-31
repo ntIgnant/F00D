@@ -27,11 +27,6 @@ export const EVITABLES = [
 
 export const REGIONES = ["costa", "sierra", "amazonia"] as const;
 
-export const TOPPINGS = [
-  "aguacate", "arroz", "arveja", "bola", "camaron", "carne", "cebolla", "fideo", "frejol",
-  "hierbas", "huevo", "limon", "maiz", "papa", "pescado", "queso", "tomate", "verde", "yuca", "zanahoria",
-] as const;
-
 const ingredienteSchema = z.object({
   id: z.string().min(1),
   nombre: z.string().min(1),
@@ -69,10 +64,15 @@ const recetaSchema = z.object({
   descripcion: z.string().min(1),
   ingredientes: z.array(z.object({ id: z.string(), cantidad: z.number().positive() })).min(3),
   pasos: z.array(z.string().min(10)).min(3),
-  dibujo: z.object({
-    color: z.string().regex(/^#[0-9A-F]{6}$/i),
-    encima: z.array(z.enum(TOPPINGS)),
-  }),
+  /** Foto propia del plato servido, guardada en public/platos/. Sin foto se muestra solo texto. */
+  foto: z
+    .object({
+      archivo: z.string().regex(/^\/platos\/[a-z0-9-]+\.(jpg|webp|avif)$/),
+      descripcion: z.string().min(10),
+      ancho: z.number().int().positive(),
+      alto: z.number().int().positive(),
+    })
+    .optional(),
 });
 
 export type Ingrediente = z.infer<typeof ingredienteSchema>;
@@ -81,7 +81,6 @@ export type Receta = z.infer<typeof recetaSchema>;
 export type Seccion = (typeof SECCIONES)[number];
 export type Evitable = (typeof EVITABLES)[number];
 export type Region = (typeof REGIONES)[number];
-export type Topping = (typeof TOPPINGS)[number];
 
 export const ingredientes = z.array(ingredienteSchema).parse(ingredientesJson);
 export const precios = z.array(precioSchema).parse(preciosJson);
@@ -114,6 +113,3 @@ export function receta(id: string): Receta {
   if (!encontrada) throw new Error(`Receta desconocida: ${id}`);
   return encontrada;
 }
-
-/** Fecha más antigua entre los precios: ningún precio mostrado es anterior a ella. */
-export const fechaPrecios = precios.map((p) => p.consultado).sort()[0]!;

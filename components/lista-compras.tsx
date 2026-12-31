@@ -1,10 +1,12 @@
 "use client";
 
-import { Cartel } from "@/components/cartel";
-import { Cargando, SinMenu } from "@/components/sin-menu";
+import { useRef, useState } from "react";
+import { BOTON, Cargando, SinMenu } from "@/components/sin-menu";
+import { Explicacion, Fuente, Renglon, Ticket, useHoy } from "@/components/ticket";
 import { type Estado, guardar, useEstado } from "@/lib/almacen";
-import { fechaPrecios } from "@/lib/datos";
-import { NOMBRE_SECCION, cantidad, dolares, fechaLarga } from "@/lib/formato";
+import {
+  DIAS_VIGENCIA_PRECIO, NOMBRE_SECCION, cantidad, dolares, fechaCorta, monto, nombreProducto, precioVencido,
+} from "@/lib/formato";
 import { type LineaCompra, type Plan, calcularCompra, platosDe } from "@/lib/menu";
 
 const clave = (l: LineaCompra) => `${l.ingrediente.id}:${l.paquetes}`;
@@ -16,8 +18,10 @@ export function ListaCompras() {
   return <Contenido estado={estado} plan={estado.plan} />;
 }
 
-function Contenido({ estado: { prefs, comprados }, plan }: { estado: Estado; plan: Plan }) {
-  const compra = calcularCompra(platosDe(plan), prefs);
+function Contenido({ estado: { prefs, comprados, tengo }, plan }: { estado: Estado; plan: Plan }) {
+  const [cambio, setCambio] = useState("");
+  const avance = useRef<HTMLParagraphElement>(null);
+  const compra = calcularCompra(platosDe(plan), prefs, tengo);
   const lineas = compra.secciones.flatMap((s) => s.lineas);
   const listos = lineas.filter((l) => comprados.includes(clave(l)));
   const porComprar = compra.centavosTotal - listos.reduce((t, l) => t + l.centavos, 0);
@@ -25,54 +29,119 @@ function Contenido({ estado: { prefs, comprados }, plan }: { estado: Estado; pla
   const marcar = (l: LineaCompra, si: boolean) =>
     guardar({ comprados: si ? [...comprados, clave(l)] : comprados.filter((c) => c !== clave(l)) });
 
+  function tener(l: LineaCompra, si: boolean) {
+    const { id, nombre } = l.ingrediente;
+    guardar({
+      tengo: si ? [...tengo, id] : tengo.filter((t) => t !== id),
+      comprados: comprados.filter((c) => c !== clave(l)),
+    });
+    setCambio(si ? `Quitamos ${nombre.toLowerCase()} del total.` : `${nombre} vuelve a la lista.`);
+    // El botón tocado desaparece: sin esto, quien usa teclado vuelve al inicio de la página.
+    avance.current?.focus({ preventScroll: true });
+  }
+
+  const progreso =
+    lineas.length === 0
+      ? "Ya tienes todo. No necesitas comprar nada."
+      : listos.length === lineas.length
+        ? "Compraste todo."
+        : `${listos.length} de ${lineas.length} productos comprados.`;
+
   return (
-    <div className="mx-auto grid max-w-5xl gap-8 px-5 pt-8 pb-12 lg:grid-cols-[1fr_20rem] lg:gap-14 lg:pt-12">
-      <div className="lg:order-2">
+    <div className="mx-auto grid max-w-5xl gap-8 px-5 pt-8 pb-12 lg:grid-cols-[1fr_22rem] lg:gap-14 lg:pt-12">
+      <div className="lg:col-start-1 lg:row-start-1">
+        <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">Lista de compras</h1>
+        <p ref={avance} tabIndex={-1} role="status" className="mt-2 outline-none">
+          {cambio} {progreso}
+        </p>
+      </div>
+
+      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <div className="lg:sticky lg:top-8">
-          <Cartel>
-            <p className="font-bold">Total estimado</p>
-            <p className="font-rotulo text-6xl leading-tight text-cebolla">{dolares(compra.centavosTotal)}</p>
-            <p className="text-base">Precios de Tía al {fechaLarga(fechaPrecios)}</p>
-          </Cartel>
-          <dl className="mt-4 space-y-2">
-            <Subtotal nombre="Frescos" centavos={compra.centavosFrescos} />
-            <Subtotal nombre="Lo demás" centavos={compra.centavosOtros} />
-            {listos.length > 0 && <Subtotal nombre="Falta comprar" centavos={porComprar} />}
-          </dl>
-          <p className="mt-4 text-base">
-            Si compras los frescos en el mercado, ese subtotal puede cambiar. Los precios varían según la tienda y el día.
+          <p className="flex items-baseline justify-between gap-4 border-b-2 border-tinta pb-2 font-ticket font-bold">
+            Total, estimado
+            <mark className="px-1 text-3xl tabular-nums">{dolares(compra.centavosTotal)}</mark>
+          </p>
+          {listos.length > 0 && (
+            <dl className="mt-2 font-ticket text-[0.9375rem]">
+              <Renglon nombre="Falta comprar" valor={dolares(porComprar)} />
+            </dl>
+          )}
+          <Explicacion compra={compra} />
+          <p className="mt-3 text-base text-tinta-suave">
+            Compras paquetes completos; lo que sobra te queda para otra semana. Los precios pueden variar según la tienda y
+            el día.
           </p>
         </div>
       </div>
 
-      <div>
-        <h1 className="font-rotulo text-4xl leading-tight text-hoja sm:text-5xl">Lista de compras</h1>
-        <p role="status" className="mt-2">
-          {listos.length === lineas.length
-            ? "Ya tienes todo."
-            : `${listos.length} de ${lineas.length} productos listos.`}
-        </p>
-        {compra.secciones.map(({ seccion, lineas }) => (
-          <section key={seccion} className="mt-8" aria-labelledby={seccion}>
-            <h2 id={seccion} className="font-rotulo text-2xl text-cebolla">
-              {NOMBRE_SECCION[seccion]}
+      <div className="space-y-8 lg:col-start-1 lg:row-start-2">
+        {lineas.length > 0 && (
+          <Ticket>
+            {compra.secciones.map(({ seccion, lineas }) => (
+              <section key={seccion} className="mb-6" aria-labelledby={seccion}>
+                <h2 id={seccion} className="border-b-2 border-dashed border-corte pb-1 text-base font-bold">
+                  {NOMBRE_SECCION[seccion]}
+                </h2>
+                <ul>
+                  {lineas.map((l) => (
+                    <Linea
+                      key={l.ingrediente.id}
+                      l={l}
+                      lista={comprados.includes(clave(l))}
+                      alMarcar={(si) => marcar(l, si)}
+                      alTener={() => tener(l, true)}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <dl className="border-t-2 border-tinta pt-2">
+              <Renglon nombre="Frescos" valor={monto(compra.centavosFrescos)} />
+              <Renglon nombre="Lo demás" valor={monto(compra.centavosOtros)} />
+              <Renglon fuerte nombre="Total, estimado" valor={dolares(compra.centavosTotal)} />
+            </dl>
+            <p className="mt-2 text-[0.8125rem] text-tinta-suave">Si compras los frescos en el mercado, su costo puede cambiar.</p>
+            <Fuente precios={lineas.map((l) => l.precio)} />
+          </Ticket>
+        )}
+
+        {compra.yaTengo.length > 0 && (
+          <section aria-labelledby="ya-tengo">
+            <h2 id="ya-tengo" className="text-2xl leading-tight font-bold">
+              Ya lo tienes
             </h2>
+            <p className="text-base text-tinta-suave">No está sumado al total. Revisa que te alcance.</p>
             <ul className="mt-2">
-              {lineas.map((l) => (
-                <Linea key={l.ingrediente.id} l={l} lista={comprados.includes(clave(l))} alMarcar={(si) => marcar(l, si)} />
+              {compra.yaTengo.map((l) => (
+                <li key={l.ingrediente.id} className="flex items-center justify-between gap-4 border-t border-corte py-2">
+                  <span>
+                    <span className="block font-bold">{l.ingrediente.nombre}</span>
+                    <span className="block text-base">Necesitas {cantidad(l.necesario, l.ingrediente.unidadBase)}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => tener(l, false)}
+                    aria-label={`Devolver ${l.ingrediente.nombre} a la lista`}
+                    className={`${BOTON} no-imprimir shrink-0`}
+                  >
+                    Devolver
+                  </button>
+                </li>
               ))}
             </ul>
           </section>
-        ))}
+        )}
+
         {compra.enCasa.length > 0 && (
-          <section className="mt-10 bg-brote px-5 py-5" aria-labelledby="en-casa">
-            <h2 id="en-casa" className="font-rotulo text-2xl text-hoja">
+          <section aria-labelledby="en-casa">
+            <h2 id="en-casa" className="text-2xl leading-tight font-bold">
               Revisa que tengas en casa
             </h2>
-            <p className="text-base">No están sumados al total.</p>
-            <ul className="mt-3 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+            <p className="text-base text-tinta-suave">Son tus básicos. No están sumados al total.</p>
+            <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
               {compra.enCasa.map((l) => (
-                <li key={l.ingrediente.id} className="flex justify-between gap-4">
+                <li key={l.ingrediente.id} className="flex justify-between gap-4 border-t border-corte py-2">
                   <span>{l.ingrediente.nombre}</span>
                   <span className="shrink-0">{cantidad(l.necesario, l.ingrediente.unidadBase)}</span>
                 </li>
@@ -85,48 +154,56 @@ function Contenido({ estado: { prefs, comprados }, plan }: { estado: Estado; pla
   );
 }
 
-function Subtotal({ nombre, centavos }: { nombre: string; centavos: number }) {
-  return (
-    <div className="flex justify-between border-b-2 border-brote pb-2">
-      <dt>{nombre}</dt>
-      <dd className="font-bold tabular-nums">{dolares(centavos)}</dd>
-    </div>
-  );
-}
+type PropsLinea = { l: LineaCompra; lista: boolean; alMarcar: (si: boolean) => void; alTener: () => void };
 
-function Linea({ l, lista, alMarcar }: { l: LineaCompra; lista: boolean; alMarcar: (si: boolean) => void }) {
-  const unidad = l.ingrediente.unidadBase;
+function Linea({ l, lista, alMarcar, alTener }: PropsLinea) {
+  const hoy = useHoy();
+  const { nombre, unidadBase: unidad } = l.ingrediente;
   const paquete = `${l.precio.cantidadEstimada ? "unos " : ""}${cantidad(l.precio.cantidad, unidad)}`;
   const suelto = (unidad === "unidad" || unidad === "atado") && l.precio.cantidad === 1;
   const comprar = suelto
     ? cantidad(l.paquetes, unidad)
     : `${l.paquetes} ${l.paquetes === 1 ? "paquete" : "paquetes"} de ${paquete}`;
   return (
-    <li className="border-b-2 border-brote">
-      <label className={`flex items-start gap-4 pt-3 ${lista ? "opacity-75" : ""}`}>
+    <li className="border-b border-corte py-3 last:border-b-0">
+      <label className={`flex items-start gap-3 ${lista ? "text-tinta-suave" : ""}`}>
         <input
           type="checkbox"
           checked={lista}
           onChange={(e) => alMarcar(e.target.checked)}
-          className="mt-0.5 size-7 shrink-0 accent-hoja"
+          className="size-7 shrink-0 accent-azul"
         />
-        <span className="grow">
-          <span className={`block font-bold ${lista ? "line-through" : ""}`}>{l.ingrediente.nombre}</span>
-          <span className="block text-base">
-            {comprar}; usas {cantidad(l.necesario, unidad)}
-          </span>
+        <span className="grow pt-0.5">
+          <span className={`block font-bold ${lista ? "line-through" : ""}`}>{nombre}</span>
+          <span className="block">Compras {comprar}</span>
+          <span className="block">Usas {cantidad(l.necesario, unidad)}</span>
         </span>
-        <span className="font-bold tabular-nums">{dolares(l.centavos)}</span>
+        <span className="pt-0.5 font-bold tabular-nums">{monto(l.centavos)}</span>
       </label>
-      <a
-        href={l.precio.enlace}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Ver ${l.ingrediente.nombre} en Tía (se abre en otra pestaña)`}
-        className="no-imprimir ml-11 inline-flex min-h-10 items-center text-base text-hoja underline underline-offset-4"
-      >
-        Ver en Tía
-      </a>
+      <div className="mt-1 ml-10 font-sans text-[0.9375rem]">
+        <p className="text-tinta-suave">{nombreProducto(l.precio.producto)}</p>
+        {hoy && precioVencido(l.precio.consultado, hoy) && (
+          <p className="font-bold text-rojo">
+            Este precio tiene más de {DIAS_VIGENCIA_PRECIO} días. Puede haber cambiado.
+          </p>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <a
+            href={l.precio.enlace}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-azul underline underline-offset-4"
+          >
+            <span>
+              Precio en tia.com.ec, visto el {fechaCorta(l.precio.consultado)}
+              <span className="sr-only">: {nombre} (se abre en otra pestaña)</span>
+            </span>
+          </a>
+          <button type="button" onClick={alTener} aria-label={`Ya lo tengo: ${nombre}`} className={`${BOTON} no-imprimir`}>
+            Ya lo tengo
+          </button>
+        </div>
+      </div>
     </li>
   );
 }

@@ -1,4 +1,4 @@
-# F00D
+# yatecomo
 
 Planificador de almuerzos semanales para Ecuador: arma el menú según presupuesto y gustos, y entrega la lista de compras con su costo estimado.
 
@@ -29,4 +29,6 @@ npm run build
 - `components/` y `app/`: pantallas.
 - `agent/`: contexto, especificaciones, tecnología y costos.
 
-Los precios son estimados y llevan la fecha en que se consultaron.
+Cada precio es el publicado en tia.com.ec y lleva su fecha de consulta; pasados 30 días, la app avisa. El total y el costo por plato son estimados.
+
+Para mostrar la foto de un plato, guárdala en `public/platos/` y agrega el campo `foto` a su receta en `data/recetas.json`.

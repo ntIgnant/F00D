@@ -10,10 +10,6 @@ const dosDecimales = new Intl.NumberFormat("es-EC", { minimumFractionDigits: 2, 
 /** Precio dentro de un ticket, donde el signo $ va solo en el total. */
 export const monto = (centavos: number) => (centavos === 0 ? "< 0,01" : dosDecimales.format(centavos / 100));
 
-export function fechaLarga(iso: string): string {
-  return new Intl.DateTimeFormat("es-EC", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-}
-
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 export function fechaCorta(iso: string): string {

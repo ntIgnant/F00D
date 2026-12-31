@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next, Lilita_One } from "next/font/google";
+import { Archivo, Space_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { Navegacion } from "@/components/navegacion";
 import "./globals.css";
 
-const rotulo = Lilita_One({ weight: "400", subsets: ["latin"], variable: "--fuente-rotulo" });
-const texto = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--fuente-texto", adjustFontFallback: false });
+const texto = Archivo({ subsets: ["latin"], variable: "--fuente-texto" });
+const ticket = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], variable: "--fuente-ticket" });
 
 export const metadata: Metadata = {
-  title: { default: "F00D: menú semanal ecuatoriano", template: "%s | F00D" },
+  title: { default: "yatecomo: tu almuerzo, con el precio de cada cosa", template: "%s | yatecomo" },
   description:
-    "Planifica los almuerzos de la semana con platos ecuatorianos y recibe la lista de compras con su costo estimado.",
+    "Arma los almuerzos de tu semana con platos ecuatorianos y mira cuánto cuestan antes de salir a comprar.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b4f34" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-EC" className={`${rotulo.variable} ${texto.variable}`}>
-      <body className="min-h-dvh pb-20 font-sans text-lg leading-normal antialiased sm:pb-0">
+    <html lang="es-EC" className={`${texto.variable} ${ticket.variable}`}>
+      <body className="min-h-dvh pb-20 font-sans text-[1.0625rem] leading-normal antialiased sm:pb-0">
         <Navegacion />
         <main>{children}</main>
       </body>

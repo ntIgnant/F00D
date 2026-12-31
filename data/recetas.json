@@ -55,15 +55,7 @@
       "Agrega las papas, revuelve 2 minutos y cubre con 1,2 litros de agua caliente. Cocina 25 minutos, hasta que se deshagan con la cuchara.",
       "Aplasta parte de las papas dentro de la olla para espesar. Añade la leche y la sal, y cocina 5 minutos a fuego bajo.",
       "Apaga, agrega el queso en cubos y sirve con aguacate y cilantro picado."
-    ],
-    "dibujo": {
-      "color": "#F2B93B",
-      "encima": [
-        "aguacate",
-        "queso",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "sopa-quinua",
@@ -129,15 +121,7 @@
       "Agrega la quinua y 1,5 litros de agua. Cocina 15 minutos.",
       "Añade la papa y la zanahoria en cubos y cocina 15 minutos. Agrega la arveja y cocina 5 minutos más.",
       "Incorpora la leche y la sal, y calienta sin que hierva fuerte. Sirve con queso en cubos y cilantro."
-    ],
-    "dibujo": {
-      "color": "#E9CF8A",
-      "encima": [
-        "zanahoria",
-        "queso",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "aguado-pollo",
@@ -203,15 +187,7 @@
       "Añade 1,8 litros de agua y cocina tapado 15 minutos.",
       "Agrega el arroz lavado, la papa y la zanahoria en cubos. Cocina 18 minutos, revolviendo de vez en cuando.",
       "Incorpora la arveja y cocina 5 minutos. Comprueba que el pollo no esté rosado junto al hueso y sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#E8A33D",
-      "encima": [
-        "arroz",
-        "zanahoria",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "caldo-bolas-verde",
@@ -294,15 +270,7 @@
       "Maja el verde cocinado y amásalo con el verde rallado, el huevo y un poco de sal. Forma 8 bolas, rellénalas con la carne y séllalas bien.",
       "Hierve 2 litros de agua con el refrito reservado y el resto del maní disuelto. Agrega la yuca y la zanahoria en trozos, y cocina 15 minutos.",
       "Añade la col picada, el choclo y las bolas con cuidado. Cocina 20 minutos a fuego medio sin revolver fuerte. Sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#C98B3A",
-      "encima": [
-        "bola",
-        "maiz",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "sopa-lenteja",
@@ -364,15 +332,7 @@
       "Agrega las lentejas y 1,8 litros de agua. Cocina 20 minutos.",
       "Añade la papa y la zanahoria en cubos y cocina 15 minutos, hasta que todo esté suave.",
       "Sazona con la sal y sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#A8672F",
-      "encima": [
-        "papa",
-        "zanahoria",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "crema-zapallo",
@@ -430,14 +390,7 @@
       "Agrega el zapallo, la papa y 900 ml de agua. Cocina 20 minutos, hasta que estén suaves.",
       "Deja entibiar unos minutos y licúa con la leche. Deja salir el vapor de la licuadora.",
       "Calienta de nuevo con la sal y la pimienta. Sirve con queso en cubos y perejil."
-    ],
-    "dibujo": {
-      "color": "#F08C1E",
-      "encima": [
-        "queso",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "repe",
@@ -491,14 +444,7 @@
       "Agrega el verde y 1,4 litros de agua. Cocina 25 minutos, hasta que esté muy suave.",
       "Aplasta parte del verde dentro de la olla para espesar.",
       "Añade la leche y la sal, y cocina 5 minutos a fuego bajo. Sirve con el queso desmenuzado y cilantro."
-    ],
-    "dibujo": {
-      "color": "#DCC98A",
-      "encima": [
-        "queso",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "arroz-cebada-cerdo",
@@ -560,15 +506,7 @@
       "Añade la cebada y 1,8 litros de agua. Cocina 25 minutos, revolviendo para que no se pegue.",
       "Agrega la papa y la zanahoria en cubos y cocina 12 minutos.",
       "Incorpora la col picada y el resto de la sal. Cocina 8 minutos y sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#C9A566",
-      "encima": [
-        "carne",
-        "zanahoria",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "encebollado",
@@ -635,15 +573,7 @@
       "Retira el pescado. Licúa el caldo con un tercio de la yuca y devuélvelo a la olla.",
       "Corta fino el resto de la cebolla y lávala con sal. Mézclala con el resto del tomate, el jugo de limón, el cilantro y el resto del aceite.",
       "Sirve el caldo caliente con la yuca en trozos, el pescado, el curtido y los chifles."
-    ],
-    "dibujo": {
-      "color": "#D9793A",
-      "encima": [
-        "pescado",
-        "cebolla",
-        "limon"
-      ]
-    }
+    ]
   },
   {
     "id": "chupe-pescado",
@@ -713,15 +643,7 @@
       "Agrega la papa en cubos y 1,4 litros de agua. Cocina 18 minutos.",
       "Añade el choclo y el pescado descongelado en trozos. Cocina 8 minutos, hasta que el pescado se separe con facilidad.",
       "Baja el fuego, incorpora la leche y la sal, y calienta 3 minutos. Sirve con queso, huevo y cilantro."
-    ],
-    "dibujo": {
-      "color": "#EFB45C",
-      "encima": [
-        "pescado",
-        "papa",
-        "huevo"
-      ]
-    }
+    ]
   },
   {
     "id": "biche-pescado",
@@ -791,15 +713,7 @@
       "Disuelve la pasta de maní en un poco de caldo caliente y agrégala a la olla.",
       "Añade el zapallo en cubos, el choclo y la vainita picada. Cocina 12 minutos, revolviendo para que el maní no se pegue.",
       "Incorpora el pescado descongelado en trozos y la sal. Cocina 8 minutos, hasta que se separe con facilidad. Sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#C58A45",
-      "encima": [
-        "pescado",
-        "maiz",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "caldo-pollo-fideo",
@@ -852,15 +766,7 @@
       "Agrega la papa y la zanahoria en cubos y la sal. Cocina 15 minutos.",
       "Añade el fideo y cocina 4 minutos.",
       "Comprueba que el pollo no esté rosado junto al hueso. Sirve con perejil picado."
-    ],
-    "dibujo": {
-      "color": "#F0C75E",
-      "encima": [
-        "fideo",
-        "zanahoria",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "menestron",
@@ -930,15 +836,7 @@
       "Añade el fréjol y 2 litros de agua. Cocina en olla de presión 25 minutos desde que suene, y deja que pierda la presión antes de abrirla.",
       "Comprueba que el fréjol esté suave. Agrega la papa y la zanahoria en cubos, la col picada y la sal, y cocina 10 minutos sin presión.",
       "Añade el fideo y cocina 10 minutos más. Sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#B5482A",
-      "encima": [
-        "frejol",
-        "fideo",
-        "zanahoria"
-      ]
-    }
+    ]
   },
   {
     "id": "locro-acelga",
@@ -992,15 +890,7 @@
       "Agrega las papas y 1,3 litros de agua. Cocina 22 minutos y aplasta parte de ellas para espesar.",
       "Añade la acelga y cocina 6 minutos.",
       "Incorpora la leche y la sal, y cocina 3 minutos a fuego bajo. Sirve con queso en cubos."
-    ],
-    "dibujo": {
-      "color": "#9DB04A",
-      "encima": [
-        "papa",
-        "queso",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "caldo-tilapia-yuca",
@@ -1053,15 +943,7 @@
       "Agrega la cebolla, el tomate y el ajo picados y la sal. Cocina 6 minutos.",
       "Añade la tilapia descongelada en trozos grandes y cocina 8 minutos, hasta que se separe con facilidad.",
       "Apaga y agrega el cilantro. Sirve con limón y ají picado aparte."
-    ],
-    "dibujo": {
-      "color": "#D8D08A",
-      "encima": [
-        "pescado",
-        "yuca",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "sopa-pollo-yuca",
@@ -1118,15 +1000,7 @@
       "Añade 2 litros de agua y la yuca en trozos. Cocina 20 minutos.",
       "Agrega el verde en rodajas gruesas y la sal. Cocina 18 minutos, hasta que todo esté suave.",
       "Comprueba que el pollo no esté rosado junto al hueso. Sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#E3C565",
-      "encima": [
-        "yuca",
-        "verde",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "seco-pollo",
@@ -1201,15 +1075,7 @@
       "Añade el licuado y cocina tapado 35 minutos a fuego medio-bajo. Destapa al final para que espese.",
       "Mientras tanto, cocina el arroz lavado con 800 ml de agua, el aceite y el resto de la sal, tapado, por 20 minutos.",
       "Comprueba que el pollo no esté rosado junto al hueso, agrega el cilantro y sirve con arroz y aguacate."
-    ],
-    "dibujo": {
-      "color": "#C8641F",
-      "encima": [
-        "arroz",
-        "aguacate",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "seco-carne",
@@ -1280,15 +1146,7 @@
       "Cocina tapado 45 minutos a fuego bajo, y agrega agua si se seca. Añade la papa en trozos y cocina 20 minutos, hasta que la carne esté suave.",
       "Mientras tanto, cocina el arroz lavado con 800 ml de agua, el aceite y el resto de la sal, tapado, por 20 minutos.",
       "Agrega el cilantro a la carne y sirve con el arroz."
-    ],
-    "dibujo": {
-      "color": "#8F3F1E",
-      "encima": [
-        "arroz",
-        "papa",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "menestra-lenteja-carne",
@@ -1359,15 +1217,7 @@
       "Mientras tanto, cocina el arroz lavado con 800 ml de agua, 15 ml del aceite y el resto de la sal, tapado, por 20 minutos.",
       "Asa la carne en una sartén muy caliente con el resto del aceite, unos 3 minutos por lado.",
       "Sirve el arroz con la menestra, la carne y limón."
-    ],
-    "dibujo": {
-      "color": "#6B3A1E",
-      "encima": [
-        "arroz",
-        "carne",
-        "limon"
-      ]
-    }
+    ]
   },
   {
     "id": "llapingachos",
@@ -1439,15 +1289,7 @@
       "Dora las tortillas en el resto del aceite con achiote, unos 4 minutos por lado. Dales la vuelta una sola vez.",
       "Cocina el chorizo en la sartén por 12 minutos, hasta que esté bien cocido por dentro. Fríe los huevos en el aceite.",
       "Sirve las tortillas con la salsa de maní, el chorizo, el huevo, la lechuga, el tomate y el aguacate."
-    ],
-    "dibujo": {
-      "color": "#F0A93A",
-      "encima": [
-        "huevo",
-        "carne",
-        "aguacate"
-      ]
-    }
+    ]
   },
   {
     "id": "guatita",
@@ -1527,15 +1369,7 @@
       "Añade la papa en cubos y el mondongo. Cocina 25 minutos a fuego bajo, revolviendo para que no se pegue.",
       "Mientras tanto, cocina el arroz lavado con 800 ml de agua, el aceite y parte de la sal, tapado, por 20 minutos.",
       "Ajusta la sal de la guatita, agrega el cilantro y sirve con el arroz."
-    ],
-    "dibujo": {
-      "color": "#D9A441",
-      "encima": [
-        "arroz",
-        "papa",
-        "aguacate"
-      ]
-    }
+    ]
   },
   {
     "id": "encocado-pescado",
@@ -1606,15 +1440,7 @@
       "Agrega la leche de coco y cocina 8 minutos a fuego medio, hasta que espese un poco.",
       "Añade el pescado y cocina 10 minutos a fuego bajo, hasta que se separe con facilidad.",
       "Ajusta la sal, agrega el cilantro y sirve con el arroz."
-    ],
-    "dibujo": {
-      "color": "#F3C98B",
-      "encima": [
-        "arroz",
-        "pescado",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "arroz-camaron",
@@ -1680,15 +1506,7 @@
       "Saltea el camarón en 10 ml del aceite con achiote por 3 minutos, hasta que esté rosado y opaco. Retíralo.",
       "En la misma sartén, sofríe la cebolla, el pimiento, el tomate y el resto del ajo picados con el resto del aceite por 7 minutos. Agrega la arveja y cocina 4 minutos.",
       "Añade el arroz y mezcla 3 minutos. Incorpora el camarón, el cilantro y el resto de la sal. Sirve con limón."
-    ],
-    "dibujo": {
-      "color": "#EFA23A",
-      "encima": [
-        "camaron",
-        "arveja",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "arroz-marinero",
@@ -1754,15 +1572,7 @@
       "Agrega los mariscos y cocina 5 minutos a fuego alto. Retíralos y guarda el líquido que soltaron.",
       "Mide el líquido y completa con agua hasta 800 ml. Hiérvelo con el arroz lavado y la sal, tapado y a fuego bajo, por 20 minutos.",
       "Mezcla los mariscos con el arroz y calienta 3 minutos, hasta que estén bien calientes. Sirve con cilantro y limón."
-    ],
-    "dibujo": {
-      "color": "#E88B2E",
-      "encima": [
-        "camaron",
-        "cebolla",
-        "limon"
-      ]
-    }
+    ]
   },
   {
     "id": "fritada-mote",
@@ -1826,15 +1636,7 @@
       "Calienta el mote en la misma paila por 5 minutos.",
       "Corta fina la cebolla, lávala y mézclala con el tomate, el jugo de limón, el cilantro y el resto de la sal.",
       "Sirve la carne con el mote, las papas, el curtido y el tostado."
-    ],
-    "dibujo": {
-      "color": "#A5562A",
-      "encima": [
-        "carne",
-        "maiz",
-        "cebolla"
-      ]
-    }
+    ]
   },
   {
     "id": "churrasco",
@@ -1901,15 +1703,7 @@
       "Asa la carne en una sartén muy caliente con 10 ml del aceite, unos 3 minutos por lado. Retírala y saltea la cebolla y la mitad del tomate por 4 minutos.",
       "Fríe los huevos en el resto del aceite.",
       "Sirve la carne con el salteado y el huevo encima, junto al arroz, las papas, la lechuga y el resto del tomate."
-    ],
-    "dibujo": {
-      "color": "#7C3B22",
-      "encima": [
-        "arroz",
-        "huevo",
-        "papa"
-      ]
-    }
+    ]
   },
   {
     "id": "tallarin-pollo",
@@ -1972,15 +1766,7 @@
       "Licúa el tomate con 100 ml de agua, agrégalo con el resto del orégano y cocina 12 minutos.",
       "Cocina el fideo en agua hirviendo con el resto de la sal, según el tiempo del paquete.",
       "Mezcla la salsa con el pollo y el fideo. Sirve con perejil."
-    ],
-    "dibujo": {
-      "color": "#E2772E",
-      "encima": [
-        "fideo",
-        "zanahoria",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "apanado-pollo",
@@ -2050,15 +1836,7 @@
       "Pasa los filetes por la harina, el huevo batido y la apanadura.",
       "Fríelos en 65 ml del aceite a fuego medio, unos 4 minutos por lado, hasta que estén dorados y sin partes rosadas por dentro.",
       "Mezcla la lechuga, el tomate y el pepino picados con el jugo de limón y el resto del aceite y de la sal. Sirve todo junto."
-    ],
-    "dibujo": {
-      "color": "#D89A3E",
-      "encima": [
-        "arroz",
-        "tomate",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "menestra-frejol-chuleta",
@@ -2134,15 +1912,7 @@
       "Cocina el arroz lavado con 800 ml de agua, 15 ml del aceite y otro tercio de la sal, tapado, por 20 minutos.",
       "Sazona las chuletas con el resto del ajo, del comino y de la sal. Ásalas en el resto del aceite unos 5 minutos por lado, hasta que no queden rosadas junto al hueso.",
       "Sirve con limón."
-    ],
-    "dibujo": {
-      "color": "#8A3324",
-      "encima": [
-        "arroz",
-        "carne",
-        "limon"
-      ]
-    }
+    ]
   },
   {
     "id": "tigrillo",
@@ -2192,15 +1962,7 @@
       "Sofríe la cebolla picada en el aceite con achiote por 4 minutos. Agrega el verde y mezcla 4 minutos.",
       "Bate los huevos con la leche y el resto de la sal. Viértelos sobre el verde y revuelve hasta que cuajen por completo.",
       "Añade el queso desmenuzado, mezcla hasta que se ablande y sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#E3A62F",
-      "encima": [
-        "huevo",
-        "queso",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "cazuela-pescado",
@@ -2271,15 +2033,7 @@
       "Disuelve la pasta de maní en 200 ml de agua caliente y añádela a la olla con el resto de la sal.",
       "Cocina 25 minutos a fuego bajo, revolviendo seguido, hasta que espese y el verde esté cocido.",
       "Coloca el pescado encima, tapa y cocina 12 minutos, hasta que se separe con facilidad. Sirve con cilantro."
-    ],
-    "dibujo": {
-      "color": "#B87333",
-      "encima": [
-        "pescado",
-        "verde",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "mote-pillo",
@@ -2333,15 +2087,7 @@
       "Agrega el mote y saltea 5 minutos. Añade la leche y cocina hasta que se absorba.",
       "Bate los huevos con la sal, viértelos y revuelve hasta que cuajen por completo.",
       "Sirve con queso desmenuzado y cilantro."
-    ],
-    "dibujo": {
-      "color": "#F1C95A",
-      "encima": [
-        "huevo",
-        "maiz",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "maito-tilapia",
@@ -2400,15 +2146,7 @@
       "Cocínalos en una sartén tapada a fuego medio por 15 minutos, dándoles la vuelta una vez. El pescado debe separarse con facilidad.",
       "Mezcla la cebolla lavada, el tomate, el jugo de limón, el cilantro y el resto del aceite y de la sal.",
       "Abre los paquetes con cuidado por el vapor. Sirve con la yuca, el curtido y el ají picado aparte."
-    ],
-    "dibujo": {
-      "color": "#7FA04A",
-      "encima": [
-        "pescado",
-        "yuca",
-        "cebolla"
-      ]
-    }
+    ]
   },
   {
     "id": "pollo-ayampaco",
@@ -2462,15 +2200,7 @@
       "Cocínalos en una sartén tapada a fuego medio por 25 minutos, dándoles la vuelta cada 6 minutos.",
       "Mientras tanto, cocina el verde pelado en agua con el resto de la sal por 25 minutos.",
       "Abre los paquetes con cuidado por el vapor y comprueba que el pollo no esté rosado. Sirve con el verde."
-    ],
-    "dibujo": {
-      "color": "#93A83F",
-      "encima": [
-        "carne",
-        "verde",
-        "cebolla"
-      ]
-    }
+    ]
   },
   {
     "id": "tortillas-yuca",
@@ -2525,15 +2255,7 @@
       "Dora las tortillas en 30 ml del aceite, unos 4 minutos por lado.",
       "Fríe los huevos restantes en 10 ml del aceite.",
       "Mezcla la lechuga y el tomate picados con el jugo de limón y el resto del aceite y de la sal. Sirve todo junto."
-    ],
-    "dibujo": {
-      "color": "#EBC96B",
-      "encima": [
-        "huevo",
-        "tomate",
-        "hierbas"
-      ]
-    }
+    ]
   },
   {
     "id": "chaulafan",
@@ -2599,15 +2321,7 @@
       "Saltea el pollo en cubos en 15 ml del aceite por 6 minutos. Agrega el camarón descongelado y cocina 3 minutos, hasta que el pollo no esté rosado y el camarón esté opaco. Retira.",
       "Saltea la zanahoria, el pimiento, la arveja, el ajo y la parte blanca de la cebolla en el resto del aceite por 5 minutos.",
       "Agrega el arroz y la salsa china y saltea a fuego alto por 4 minutos. Incorpora el pollo, el camarón, el huevo y la parte verde de la cebolla."
-    ],
-    "dibujo": {
-      "color": "#B9772F",
-      "encima": [
-        "huevo",
-        "arveja",
-        "camaron"
-      ]
-    }
+    ]
   },
   {
     "id": "ensalada-atun",
@@ -2669,15 +2383,7 @@
       "Cocina el arroz lavado con 600 ml de agua, el aceite y el resto de la sal, tapado, por 20 minutos.",
       "Mezcla las verduras frías con el atún escurrido, el huevo, la mayonesa y el jugo de limón.",
       "Sirve sobre la lechuga, con el arroz. Guarda en la refrigeradora lo que sobre."
-    ],
-    "dibujo": {
-      "color": "#E9D9A0",
-      "encima": [
-        "arveja",
-        "zanahoria",
-        "huevo"
-      ]
-    }
+    ]
   },
   {
     "id": "menestra-negra-huevo",
@@ -2748,15 +2454,7 @@
       "Agrega el fréjol con parte de su caldo y la mitad de la sal. Cocina 12 minutos, hasta que espese, y añade el cilantro.",
       "Cocina el arroz lavado con 800 ml de agua, 15 ml del aceite y el resto de la sal, tapado, por 20 minutos.",
       "Fríe los huevos en el resto del aceite. Sirve con aguacate."
-    ],
-    "dibujo": {
-      "color": "#3B2A2A",
-      "encima": [
-        "arroz",
-        "huevo",
-        "aguacate"
-      ]
-    }
+    ]
   },
   {
     "id": "tortilla-espinaca",
@@ -2818,15 +2516,7 @@
       "Bate los huevos con la pimienta y un poco de la sal. Mezcla con la espinaca y el queso desmenuzado.",
       "Cocina la mezcla en una sartén con el resto del aceite, tapada y a fuego bajo, por 10 minutos. Dale la vuelta con un plato y cocina 4 minutos más, hasta que cuaje por completo.",
       "Mezcla el tomate y el resto de la cebolla en rodajas con el jugo de limón y el resto de la sal. Sirve todo junto."
-    ],
-    "dibujo": {
-      "color": "#7E9A3C",
-      "encima": [
-        "arroz",
-        "queso",
-        "tomate"
-      ]
-    }
+    ]
   },
   {
     "id": "cevichochos",
@@ -2892,14 +2582,6 @@
       "Ralla o licúa la mitad del tomate y pica el resto.",
       "Mezcla los chochos con el tomate, la cebolla, el jugo de limón y de naranja, la salsa de tomate, el aceite y el resto de la sal. Deja reposar 10 minutos en la refrigeradora.",
       "Agrega el cilantro y sirve con aguacate, tostado y chifles."
-    ],
-    "dibujo": {
-      "color": "#D8432F",
-      "encima": [
-        "maiz",
-        "cebolla",
-        "aguacate"
-      ]
-    }
+    ]
   }
 ]

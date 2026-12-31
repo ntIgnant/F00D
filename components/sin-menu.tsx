@@ -1,14 +1,18 @@
 import Link from "next/link";
 
-export const CLASE_BOTON =
-  "inline-flex min-h-13 items-center justify-center rounded-lg bg-cebolla px-6 text-lg font-bold text-white hover:bg-[#820d42] active:translate-y-px";
+/** Acción principal: una sola por pantalla. */
+export const BOTON_PRINCIPAL =
+  "inline-flex min-h-13 items-center justify-center rounded-[4px] bg-azul px-6 text-lg font-bold text-white hover:bg-azul-oscuro active:bg-azul-oscuro";
+
+export const BOTON =
+  "inline-flex min-h-11 items-center justify-center rounded-[4px] border border-borde bg-papel px-4 text-base font-bold text-tinta hover:border-azul hover:text-azul disabled:cursor-not-allowed disabled:border-corte disabled:text-tinta-suave disabled:hover:border-corte";
 
 export function SinMenu({ texto }: { texto: string }) {
   return (
     <div className="mx-auto max-w-xl px-5 py-16">
-      <h1 className="font-rotulo text-4xl">Todavía no hay menú</h1>
+      <h1 className="text-3xl leading-[1.1] font-bold">Todavía no hay menú</h1>
       <p className="mt-3 mb-6">{texto}</p>
-      <Link href="/" className={CLASE_BOTON}>
+      <Link href="/" className={BOTON_PRINCIPAL}>
         Elegir preferencias
       </Link>
     </div>
