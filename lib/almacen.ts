@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
 import { EVITABLES, REGIONES, buscarReceta } from "@/lib/datos";
-import type { Preferencias } from "@/lib/menu";
+import type { Lugar, Preferencias } from "@/lib/menu";
 
 const CLAVE = "f00d:v1";
 
@@ -36,23 +36,35 @@ const estadoSchema = z.object({
     .object({
       dias: z.array(z.object({ sopa: deTipo("sopa").nullable(), segundo: deTipo("segundo") })).min(1).max(7),
       descartados: z.array(z.string()),
+      // Los menús guardados antes del 2026-12-31 no traen estos campos ni `tengo`.
+      fijados: z.array(z.custom<Lugar>((v) => typeof v === "string" && /^[0-6]:(sopa|segundo)$/.test(v))).default([]),
+      soltados: z.array(z.string().refine((id) => buscarReceta(id) !== undefined)).default([]),
     })
     .nullable(),
   /** "ingrediente:paquetes"; si cambia la cantidad, la casilla se desmarca sola. */
   comprados: z.array(z.string()),
+  /** Ingredientes marcados con "Ya lo tengo". */
+  tengo: z.array(z.string()).default([]),
 });
 
 export type Estado = z.infer<typeof estadoSchema>;
 
-const INICIAL: Estado = { prefs: PREFERENCIAS_INICIALES, plan: null, comprados: [] };
+const INICIAL: Estado = { prefs: PREFERENCIAS_INICIALES, plan: null, comprados: [], tengo: [] };
+
+export function leerEstado(texto: string | null): Estado {
+  try {
+    const leido = texto ? estadoSchema.safeParse(JSON.parse(texto)) : null;
+    return leido?.success ? leido.data : INICIAL;
+  } catch {
+    return INICIAL;
+  }
+}
 
 /** Único punto que sabe dónde se guarda. Para usar Supabase se reemplazan estas dos funciones. */
 const deposito = {
   leer(): Estado {
     try {
-      const texto = window.localStorage.getItem(CLAVE);
-      const leido = texto ? estadoSchema.safeParse(JSON.parse(texto)) : null;
-      return leido?.success ? leido.data : INICIAL;
+      return leerEstado(window.localStorage.getItem(CLAVE));
     } catch {
       return INICIAL;
     }

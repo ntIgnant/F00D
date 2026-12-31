@@ -38,3 +38,29 @@ describe("formato", () => {
     expect(medidaCocina("arroz", 400, "g")).toBe("400 g");
   });
 });
+
+describe("fechas de precios", () => {
+  it("avisa solo después de 30 días", () => {
+    expect(formato.precioVencido("2026-12-23", "2026-12-31")).toBe(false);
+    expect(formato.precioVencido("2026-12-23", "2027-01-22")).toBe(false);
+    expect(formato.precioVencido("2026-12-23", "2027-01-23")).toBe(true);
+  });
+  it("escribe la fecha corta", () => {
+    expect(simple(formato.fechaCorta("2026-12-23"))).toBe("23 dic 2026");
+    expect(simple(formato.fechaCorta("2027-01-05"))).toBe("5 ene 2027");
+  });
+  it("usa el día de Ecuador, no el de Londres", () => {
+    expect(formato.hoyEnEcuador(new Date("2027-01-23T03:00:00Z"))).toBe("2027-01-22");
+  });
+});
+
+describe("productos y montos", () => {
+  it("no grita los nombres de Tía", () => {
+    expect(formato.nombreProducto("ALAS DE POLLO 500 G/5 UNI")).toBe("Alas de Pollo 500 g/5 uni");
+    expect(formato.nombreProducto("CHORIZO CRIOLLO TA'RIKO 350 G")).toBe("Chorizo Criollo Ta'riko 350 g");
+  });
+  it("muestra montos sin signo y sin esconder los muy pequeños", () => {
+    expect(formato.monto(427)).toBe("4,27");
+    expect(formato.monto(0)).toBe("< 0,01");
+  });
+});

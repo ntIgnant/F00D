@@ -5,8 +5,43 @@ const numero = new Intl.NumberFormat("es-EC", { maximumFractionDigits: 2 });
 
 export const dolares = (centavos: number) => usd.format(centavos / 100).replace(/\s/g, "");
 
+const dosDecimales = new Intl.NumberFormat("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** Precio dentro de un ticket, donde el signo $ va solo en el total. */
+export const monto = (centavos: number) => (centavos === 0 ? "< 0,01" : dosDecimales.format(centavos / 100));
+
 export function fechaLarga(iso: string): string {
   return new Intl.DateTimeFormat("es-EC", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+export function fechaCorta(iso: string): string {
+  const [anio, mes, dia] = iso.split("-").map(Number);
+  return `${dia}\u00a0${MESES[mes! - 1]}\u00a0${anio}`;
+}
+
+export function hoyEnEcuador(ahora = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Guayaquil" }).format(ahora);
+}
+
+export const DIAS_VIGENCIA_PRECIO = 30;
+
+export function precioVencido(consultado: string, hoy: string): boolean {
+  return (Date.parse(hoy) - Date.parse(consultado)) / 86_400_000 > DIAS_VIGENCIA_PRECIO;
+}
+
+const MENORES = new Set(["de", "del", "con", "sin", "en", "por", "para", "al", "y", "g", "kg", "k", "ml", "uni"]);
+
+/** Tía publica los nombres en mayúsculas y a veces con códigos internos al final. */
+export function nombreProducto(nombre: string): string {
+  return nombre
+    .replace(/ (C|S|NV|A\/F)$/, "")
+    .toLowerCase()
+    .split(" ")
+    .map((p) => (p === "l" ? "L" : MENORES.has(p) ? p : p.replace(/^[a-z]/, (c) => c.toUpperCase())))
+    .join(" ")
+    .replace(/\bG\/(\d)/, "g/$1");
 }
 
 const FRACCIONES: [number, string][] = [[0.25, "¼"], [0.5, "½"], [0.75, "¾"]];
