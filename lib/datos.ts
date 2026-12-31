@@ -27,6 +27,10 @@ export const EVITABLES = [
 
 export const REGIONES = ["costa", "sierra", "amazonia"] as const;
 
+export const TIPOS = ["sopa", "segundo", "merienda"] as const;
+
+export const EQUIPOS = ["horno", "licuadora", "olla-presion"] as const;
+
 const ingredienteSchema = z.object({
   id: z.string().min(1),
   nombre: z.string().min(1),
@@ -35,6 +39,7 @@ const ingredienteSchema = z.object({
   fresco: z.boolean(),
   /** Calorías por 100 g o ml, o por pieza si se vende por unidad o atado. */
   kcal: z.number().min(0),
+  /** Ante la duda sobre un producto procesado, se marca: mejor quitar un plato de más. */
   contiene: z.array(z.enum(EVITABLES)),
   /** Suele estar ya en casa: aceite, sal, especias. */
   basico: z.boolean(),
@@ -57,10 +62,14 @@ const precioSchema = z.object({
 const recetaSchema = z.object({
   id: z.string().regex(/^[a-z-]+$/),
   nombre: z.string().min(1),
-  tipo: z.enum(["sopa", "segundo"]),
+  tipo: z.enum(TIPOS),
   region: z.enum([...REGIONES, "nacional"]),
   porciones: z.number().int().positive(),
   minutos: z.number().int().positive(),
+  /** Sin esto no se puede preparar como dicen los pasos. */
+  equipo: z.array(z.enum(EQUIPOS)),
+  /** Si aguanta en vianda: se come frío, hay que calentarlo o pierde demasiado. */
+  llevar: z.enum(["frio", "microondas", "no"]),
   descripcion: z.string().min(1),
   ingredientes: z.array(z.object({ id: z.string(), cantidad: z.number().positive() })).min(3),
   pasos: z.array(z.string().min(10)).min(3),
@@ -78,6 +87,8 @@ const recetaSchema = z.object({
 export type Ingrediente = z.infer<typeof ingredienteSchema>;
 export type Precio = z.infer<typeof precioSchema>;
 export type Receta = z.infer<typeof recetaSchema>;
+export type Tipo = (typeof TIPOS)[number];
+export type Equipo = (typeof EQUIPOS)[number];
 export type Seccion = (typeof SECCIONES)[number];
 export type Evitable = (typeof EVITABLES)[number];
 export type Region = (typeof REGIONES)[number];
@@ -102,6 +113,10 @@ export function precio(id: string): PrecioUtil {
   const p = precioPorId.get(id);
   if (!p?.cantidad || !p.precioUsd || !p.producto || !p.enlace) throw new Error(`Ingrediente sin precio: ${id}`);
   return p as PrecioUtil;
+}
+
+export function buscarIngrediente(id: string): Ingrediente | undefined {
+  return ingredientePorId.get(id);
 }
 
 export function buscarReceta(id: string): Receta | undefined {

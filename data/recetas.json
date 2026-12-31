@@ -6,6 +6,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Sopa espesa de papa chola con queso fresco y aguacate.",
     "ingredientes": [
       {
@@ -64,6 +66,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Quinua con papa, arveja y queso, un clásico de la Sierra.",
     "ingredientes": [
       {
@@ -130,6 +134,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 50,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Sopa con arroz, pollo y verduras, bien condimentada.",
     "ingredientes": [
       {
@@ -196,6 +202,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 75,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Bolas de plátano verde rellenas de carne en un caldo con maní.",
     "ingredientes": [
       {
@@ -279,6 +287,8 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Sopa sencilla y rendidora de lenteja con papa.",
     "ingredientes": [
       {
@@ -341,6 +351,10 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 35,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "microondas",
     "descripcion": "Crema suave de zapallo con queso.",
     "ingredientes": [
       {
@@ -399,6 +413,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Sopa cremosa de Loja. La receta original usa guineo verde; aquí se hace con plátano verde.",
     "ingredientes": [
       {
@@ -453,6 +469,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 60,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Cebada partida con carne de cerdo, papa y col.",
     "ingredientes": [
       {
@@ -515,6 +533,10 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 50,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "no",
     "descripcion": "Caldo de albacora con yuca, curtido de cebolla y chifles.",
     "ingredientes": [
       {
@@ -582,6 +604,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Sopa cremosa de pescado con papa, choclo y huevo.",
     "ingredientes": [
       {
@@ -652,6 +676,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 55,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Sopa manabita de pescado con maní y verduras. Esta versión no lleva plátano maduro.",
     "ingredientes": [
       {
@@ -722,6 +748,8 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Caldo de pollo con fideo fino, papa y zanahoria.",
     "ingredientes": [
       {
@@ -775,6 +803,10 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 60,
+    "equipo": [
+      "olla-presion"
+    ],
+    "llevar": "microondas",
     "descripcion": "Sopa de fréjol, fideo y res. Deja el fréjol en remojo la noche anterior.",
     "ingredientes": [
       {
@@ -845,6 +877,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Papa con hojas de acelga y queso.",
     "ingredientes": [
       {
@@ -899,6 +933,8 @@
     "region": "amazonia",
     "porciones": 4,
     "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Caldo ligero de pescado con yuca, al estilo de la Amazonía.",
     "ingredientes": [
       {
@@ -952,6 +988,8 @@
     "region": "amazonia",
     "porciones": 4,
     "minutos": 55,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Caldo de pollo espeso con yuca y plátano verde.",
     "ingredientes": [
       {
@@ -1009,6 +1047,10 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 60,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "microondas",
     "descripcion": "Pollo guisado con naranjilla y cilantro, servido con arroz.",
     "ingredientes": [
       {
@@ -1084,6 +1126,10 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 80,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "microondas",
     "descripcion": "Carne de res guisada a fuego lento con arroz.",
     "ingredientes": [
       {
@@ -1155,6 +1201,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 50,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Menestra de lenteja, arroz y carne a la plancha.",
     "ingredientes": [
       {
@@ -1226,6 +1274,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 60,
+    "equipo": [],
+    "llevar": "no",
     "descripcion": "Tortillas de papa con queso, salsa de maní, chorizo y huevo.",
     "ingredientes": [
       {
@@ -1298,6 +1348,11 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 100,
+    "equipo": [
+      "licuadora",
+      "olla-presion"
+    ],
+    "llevar": "microondas",
     "descripcion": "Mondongo guisado con papa y maní. Toma tiempo, pero se puede dejar listo el día anterior.",
     "ingredientes": [
       {
@@ -1378,6 +1433,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Pescado en salsa de coco, típico de Esmeraldas.",
     "ingredientes": [
       {
@@ -1449,6 +1506,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Arroz amarillo salteado con camarón y verduras.",
     "ingredientes": [
       {
@@ -1515,6 +1574,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Arroz con mezcla de mariscos y refrito.",
     "ingredientes": [
       {
@@ -1581,6 +1642,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 80,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Cerdo cocido y dorado en su grasa, con mote y tostado.",
     "ingredientes": [
       {
@@ -1645,6 +1708,8 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 50,
+    "equipo": [],
+    "llevar": "no",
     "descripcion": "Bistec con huevo frito, arroz, papas y ensalada.",
     "ingredientes": [
       {
@@ -1712,6 +1777,10 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 40,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "microondas",
     "descripcion": "Fideo largo con pollo guisado en salsa de tomate natural.",
     "ingredientes": [
       {
@@ -1775,6 +1844,8 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "no",
     "descripcion": "Pechuga apanada y frita, con arroz y ensalada fresca.",
     "ingredientes": [
       {
@@ -1845,6 +1916,10 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 60,
+    "equipo": [
+      "olla-presion"
+    ],
+    "llevar": "microondas",
     "descripcion": "Fréjol guisado con chuleta de cerdo y arroz. Deja el fréjol en remojo la noche anterior.",
     "ingredientes": [
       {
@@ -1921,6 +1996,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 35,
+    "equipo": [],
+    "llevar": "no",
     "descripcion": "Verde majado con huevo y queso, al estilo de Zaruma.",
     "ingredientes": [
       {
@@ -1971,6 +2048,8 @@
     "region": "costa",
     "porciones": 4,
     "minutos": 60,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Verde rallado con maní y pescado, cocido en una sola olla.",
     "ingredientes": [
       {
@@ -2042,6 +2121,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 20,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Mote salteado con huevo, un clásico de Cuenca.",
     "ingredientes": [
       {
@@ -2096,6 +2177,8 @@
     "region": "amazonia",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Inspirado en el maito amazónico. El original se envuelve en hojas de bijao; aquí se usa papel aluminio.",
     "ingredientes": [
       {
@@ -2155,6 +2238,8 @@
     "region": "amazonia",
     "porciones": 4,
     "minutos": 50,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Inspirado en el ayampaco amazónico. El original se asa en hojas de bijao; aquí se usa papel aluminio.",
     "ingredientes": [
       {
@@ -2209,6 +2294,8 @@
     "region": "amazonia",
     "porciones": 4,
     "minutos": 50,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Tortillas de yuca y queso con huevo frito.",
     "ingredientes": [
       {
@@ -2264,6 +2351,8 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Arroz salteado con pollo, camarón, huevo y salsa china.",
     "ingredientes": [
       {
@@ -2330,6 +2419,8 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 40,
+    "equipo": [],
+    "llevar": "frio",
     "descripcion": "Papa, zanahoria y arveja con mayonesa y atún, servidas con arroz.",
     "ingredientes": [
       {
@@ -2392,6 +2483,10 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 55,
+    "equipo": [
+      "olla-presion"
+    ],
+    "llevar": "microondas",
     "descripcion": "Fréjol negro, arroz y huevo frito. Deja el fréjol en remojo la noche anterior.",
     "ingredientes": [
       {
@@ -2463,6 +2558,8 @@
     "region": "nacional",
     "porciones": 4,
     "minutos": 35,
+    "equipo": [],
+    "llevar": "microondas",
     "descripcion": "Tortilla gruesa de huevo con espinaca y queso.",
     "ingredientes": [
       {
@@ -2525,6 +2622,8 @@
     "region": "sierra",
     "porciones": 4,
     "minutos": 25,
+    "equipo": [],
+    "llevar": "frio",
     "descripcion": "Ceviche de chochos con tostado y chifles, sin cocinar.",
     "ingredientes": [
       {

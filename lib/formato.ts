@@ -1,4 +1,5 @@
-import type { Evitable, Ingrediente, Receta, Seccion } from "@/lib/datos";
+import type { Principal } from "@/lib/filtros";
+import type { Equipo, Evitable, Ingrediente, Receta, Seccion, Tipo } from "@/lib/datos";
 
 const usd = new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD" });
 const numero = new Intl.NumberFormat("es-EC", { maximumFractionDigits: 2 });
@@ -113,5 +114,37 @@ export const NOMBRE_EVITABLE: Record<Evitable, string> = {
   mani: "Maní",
   gluten: "Gluten",
 };
+
+export const NOMBRE_PRINCIPAL: Record<Principal, string> = {
+  pollo: "Pollo",
+  res: "Res",
+  cerdo: "Cerdo",
+  pescado: "Pescado",
+  mariscos: "Mariscos",
+  granos: "Granos",
+  huevo: "Huevo",
+  verduras: "Verduras",
+};
+
+export const NOMBRE_EQUIPO: Record<Equipo, string> = {
+  horno: "Horno",
+  licuadora: "Licuadora",
+  "olla-presion": "Olla de presión",
+};
+
+export const NOMBRE_TIPO: Record<Tipo, string> = { sopa: "Sopa", segundo: "Segundo", merienda: "Merienda" };
+
+const NINGUNO: Record<Tipo, string> = { sopa: "ninguna sopa", segundo: "ningún segundo", merienda: "ninguna merienda" };
+
+/** Por qué no se pudo armar el menú y qué se puede cambiar. */
+export function textoSinPlatos({ falta, limita }: { falta: Tipo; limita: string | null }): string {
+  const causa = limita ? `Lo que más limita es ${limita}.` : "Quita alguno de los filtros para armar el menú.";
+  return `Con lo que elegiste no queda ${NINGUNO[falta]}. ${causa}`;
+}
+
+/** "a, b y c". */
+export function enumerar(cosas: readonly string[]): string {
+  return new Intl.ListFormat("es", { type: "conjunction" }).format(cosas);
+}
 
 export const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] as const;

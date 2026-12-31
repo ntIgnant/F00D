@@ -3,56 +3,80 @@ import {
   type Ingrediente,
   type PrecioUtil,
   type Receta,
-  type Region,
   type Seccion,
   SECCIONES,
+  TIPOS,
+  type Tipo,
   ingrediente,
   precio,
   receta,
-  recetas,
 } from "@/lib/datos";
+import {
+  CARNES, type Preferencias, contiene, filtroQueMasLimita, motivos, recetasPermitidas, tiposDe,
+} from "@/lib/filtros";
 
-export type Preferencias = {
-  personas: number;
-  presupuesto: number;
-  dias: 5 | 7;
-  conSopa: boolean;
-  region: Region | "todas";
-  evitar: Evitable[];
-  basicosEnCasa: boolean;
-};
+export type Dia = Record<Tipo, string | null>;
 
-export type Dia = { sopa: string | null; segundo: string };
 /** Posición de un plato en la semana: "0:sopa" es la sopa del primer día. */
-export type Lugar = `${number}:${Receta["tipo"]}`;
-export const lugar = (dia: number, tipo: Receta["tipo"]): Lugar => `${dia}:${tipo}`;
+export type Lugar = `${number}:${Tipo}`;
+export const lugar = (dia: number, tipo: Tipo): Lugar => `${dia}:${tipo}`;
+
+/** Cantidad que hay en casa por ingrediente, en su unidad base. */
+export type Despensa = Record<string, number>;
 
 export type Plan = {
   dias: Dia[];
-  /** Platos que la persona ya cambió, para no ofrecerlos otra vez enseguida. */
+  /** Platos que la persona ya cambió, para ofrecerlos al final. */
   descartados: string[];
   /** Platos que se conservan al armar otro menú. */
   fijados: Lugar[];
-  /** Recetas que estaban fijadas y dejaron de cumplir las preferencias; se muestran como aviso. */
+  /** Recetas que estaban en el menú y dejaron de cumplir las preferencias; se muestran como aviso. */
   soltados: string[];
+  /** Platos ya cocinados, con lo que cada uno restó de la despensa. */
+  cocinados: Record<Lugar, Despensa>;
+  /** El menú salió completo de la búsqueda y nadie lo tocó: solo así se puede decir que es el más barato encontrado. */
+  buscado: boolean;
 };
+
+export const platoEn = (plan: Plan, l: Lugar): string | null => {
+  const [dia, tipo] = l.split(":") as [string, Tipo];
+  return plan.dias[Number(dia)]?.[tipo] ?? null;
+};
+
+/** Todos los platos de la semana con su lugar, en orden. */
+export function lugaresDe(plan: Pick<Plan, "dias">): { lugar: Lugar; dia: number; tipo: Tipo; id: string }[] {
+  return plan.dias.flatMap((d, dia) =>
+    TIPOS.flatMap((tipo) => {
+      const id = d[tipo];
+      return id ? [{ lugar: lugar(dia, tipo), dia, tipo, id }] : [];
+    }),
+  );
+}
 
 export type LineaCompra = {
   ingrediente: Ingrediente;
   precio: PrecioUtil;
   necesario: number;
+  /** Parte de `necesario` que ya hay en casa. */
+  deDespensa: number;
+  /** Lo que queda del paquete después de cocinar todo. */
+  sobra: number;
   paquetes: number;
   centavos: number;
   /** Parte de `centavos` que corresponde a lo que usan los platos. */
   centavosUsados: number;
+  /** Valor de lo que se toma de la despensa; no se paga. */
+  centavosDespensa: number;
 };
 
 export type Compra = {
   secciones: { seccion: Seccion; lineas: LineaCompra[] }[];
   /** Básicos que la persona dice tener; no suman al total. */
   enCasa: LineaCompra[];
-  /** Productos marcados con "Ya lo tengo"; no suman al total. */
+  /** Productos que la despensa cubre por completo; no suman al total. */
   yaTengo: LineaCompra[];
+  centavosDespensa: number;
+  /** Lo que usan los platos, sin contar lo que sale de la despensa. */
   centavosUsados: number;
   /** Lo que se paga de más por comprar paquetes completos: total − usados. */
   centavosSobrantes: number;
@@ -61,24 +85,10 @@ export type Compra = {
   centavosTotal: number;
 };
 
-type Tipo = Receta["tipo"];
-
-export function contiene(r: Receta): Set<Evitable> {
-  return new Set(r.ingredientes.flatMap((i) => ingrediente(i.id).contiene));
-}
-
-export function recetasPermitidas(tipo: Tipo, evitar: readonly Evitable[]): Receta[] {
-  return recetas.filter((r) => {
-    if (r.tipo !== tipo) return false;
-    const tiene = contiene(r);
-    return !evitar.some((e) => tiene.has(e));
-  });
-}
-
 export const platosDe = (plan: Plan): string[] => idsDe(plan.dias);
 
 function idsDe(dias: readonly Dia[]): string[] {
-  return dias.flatMap((d) => (d.sopa ? [d.sopa, d.segundo] : [d.segundo]));
+  return dias.flatMap((d) => TIPOS.flatMap((t) => d[t] ?? []));
 }
 
 /** Paquetes completos necesarios; la tolerancia evita que un error de decimales sume uno. */
@@ -90,7 +100,7 @@ const aCentavos = (usd: number) => Math.round(usd * 100);
 
 type PrefsCosto = Pick<Preferencias, "personas" | "basicosEnCasa">;
 
-export function calcularCompra(ids: readonly string[], prefs: PrefsCosto, tengo: readonly string[] = []): Compra {
+export function calcularCompra(ids: readonly string[], prefs: PrefsCosto, despensa: Despensa = {}): Compra {
   // Se suman los centavos ya redondeados de cada plato, para que cuadren con sus tickets.
   const usados = new Map<string, number>();
   for (const id of ids) {
@@ -99,21 +109,28 @@ export function calcularCompra(ids: readonly string[], prefs: PrefsCosto, tengo:
   }
   const lineas = [...sumarIngredientes(ids, prefs.personas)].map(([id, necesario]): LineaCompra => {
     const p = precio(id);
-    const paquetes = paquetesPara(necesario, p.cantidad);
+    // Primero se descuenta lo que hay en casa y después se redondea a paquetes.
+    const deDespensa = Math.min(necesario, despensa[id] ?? 0);
+    const paquetes = paquetesPara(necesario - deDespensa, p.cantidad);
     const centavos = paquetes * aCentavos(p.precioUsd);
+    const usado = usados.get(id) ?? 0;
+    const centavosDespensa = paquetes === 0 ? usado : Math.round((usado * deDespensa) / necesario);
     return {
       ingrediente: ingrediente(id),
       precio: p,
       necesario,
+      deDespensa,
+      sobra: Math.max(0, paquetes * p.cantidad - (necesario - deDespensa)),
       paquetes,
       centavos,
-      centavosUsados: Math.min(centavos, usados.get(id) ?? 0),
+      centavosUsados: Math.min(centavos, usado - centavosDespensa),
+      centavosDespensa,
     };
   });
   lineas.sort((a, b) => a.ingrediente.nombre.localeCompare(b.ingrediente.nombre, "es"));
 
   const enCasa = lineas.filter((l) => prefs.basicosEnCasa && l.ingrediente.basico);
-  const yaTengo = lineas.filter((l) => !enCasa.includes(l) && tengo.includes(l.ingrediente.id));
+  const yaTengo = lineas.filter((l) => !enCasa.includes(l) && l.paquetes === 0);
   const comprar = lineas.filter((l) => !enCasa.includes(l) && !yaTengo.includes(l));
   const suma = (xs: LineaCompra[]) => xs.reduce((t, l) => t + l.centavos, 0);
   const centavosFrescos = suma(comprar.filter((l) => l.ingrediente.fresco));
@@ -126,12 +143,30 @@ export function calcularCompra(ids: readonly string[], prefs: PrefsCosto, tengo:
     })).filter((s) => s.lineas.length > 0),
     enCasa,
     yaTengo,
+    centavosDespensa: [...comprar, ...yaTengo].reduce((t, l) => t + l.centavosDespensa, 0),
     centavosUsados,
     centavosSobrantes: centavosTotal - centavosUsados,
     centavosFrescos,
     centavosOtros: centavosTotal - centavosFrescos,
     centavosTotal,
   };
+}
+
+/**
+ * Lo que había en casa para toda la semana: lo de ahora más lo que ya usaron los platos cocinados.
+ * Así, marcar un plato como cocinado no cambia la lista de compras.
+ */
+export function despensaDeLaSemana(despensa: Despensa, plan: Pick<Plan, "cocinados">): Despensa {
+  const total = { ...despensa };
+  for (const usado of Object.values(plan.cocinados)) {
+    for (const [id, n] of Object.entries(usado)) total[id] = (total[id] ?? 0) + n;
+  }
+  return total;
+}
+
+/** Compra de toda la semana. */
+export function compraDe(plan: Plan, prefs: PrefsCosto, despensa: Despensa): Compra {
+  return calcularCompra(platosDe(plan), prefs, despensaDeLaSemana(despensa, plan));
 }
 
 function sumarIngredientes(ids: readonly string[], personas: number): Map<string, number> {
@@ -146,12 +181,13 @@ function sumarIngredientes(ids: readonly string[], personas: number): Map<string
 }
 
 /** Lo mismo que calcularCompra(), sin armar la lista: se llama miles de veces. */
-function totales(ids: readonly string[], prefs: PrefsCosto, tengo: readonly string[]) {
+function totales(ids: readonly string[], prefs: PrefsCosto, despensa: Despensa) {
   let centavos = 0;
   let sobranteFresco = 0;
-  for (const [id, necesario] of sumarIngredientes(ids, prefs.personas)) {
+  for (const [id, total] of sumarIngredientes(ids, prefs.personas)) {
     const { basico, fresco } = ingrediente(id);
-    if ((prefs.basicosEnCasa && basico) || tengo.includes(id)) continue;
+    if (prefs.basicosEnCasa && basico) continue;
+    const necesario = Math.max(0, total - (despensa[id] ?? 0));
     const p = precio(id);
     const paquetes = paquetesPara(necesario, p.cantidad);
     centavos += paquetes * aCentavos(p.precioUsd);
@@ -162,7 +198,7 @@ function totales(ids: readonly string[], prefs: PrefsCosto, tengo: readonly stri
 
 /** Valor de los frescos que se compran y ningún plato usa: es lo que más fácil se daña. */
 export function sobranteFresco(ids: readonly string[], prefs: PrefsCosto): number {
-  return totales(ids, prefs, []).sobranteFresco;
+  return totales(ids, prefs, {}).sobranteFresco;
 }
 
 export type LineaPlato = { ingrediente: Ingrediente; precio: PrecioUtil; cantidad: number; centavos: number };
@@ -201,8 +237,6 @@ export function caloriasPorPorcion(r: Receta): number {
   return Math.round(total / r.porciones / 10) * 10;
 }
 
-const PROTEINAS: readonly Evitable[] = ["cerdo", "res", "pollo", "pescado", "mariscos"];
-
 /** Más alto es mejor: región preferida y variedad de carnes. */
 function puntaje(dias: readonly Dia[], prefs: Preferencias, azar: Map<string, number>): number {
   let puntos = 0;
@@ -210,14 +244,16 @@ function puntaje(dias: readonly Dia[], prefs: Preferencias, azar: Map<string, nu
   const usados = new Set<string>();
   for (const dia of dias) {
     const delDia = new Set<Evitable>();
-    for (const id of dia.sopa ? [dia.sopa, dia.segundo] : [dia.segundo]) {
+    for (const tipo of TIPOS) {
+      const id = dia[tipo];
+      if (!id) continue;
       const r = receta(id);
       if (usados.has(id)) puntos -= 50;
       usados.add(id);
       puntos += azar.get(id) ?? 0;
       if (prefs.region !== "todas") puntos += r.region === prefs.region ? 4 : r.region === "nacional" ? 1 : 0;
       const tiene = contiene(r);
-      for (const p of PROTEINAS) {
+      for (const p of CARNES) {
         if (!tiene.has(p)) continue;
         if (delDia.has(p)) puntos -= 2;
         delDia.add(p);
@@ -249,12 +285,16 @@ function esMejor(a: Valor, b: Valor, limite: number): boolean {
 /** Puntos de partida distintos; con pocos, la búsqueda se queda en menús caros. */
 const INTENTOS = 24;
 
-export type ErrorMenu = { ok: false; falta: Tipo };
+export type ErrorMenu = { ok: false; falta: Tipo; limita: string | null };
 export type ResultadoMenu = { ok: true; plan: Plan } | ErrorMenu;
 
 type OpcionesMenu = {
-  /** Menú actual: se conservan sus platos fijados y se procura cambiar los demás. */
+  /** Menú actual: se conservan los platos fijados y cocinados, y se procura cambiar los demás. */
   previo?: Plan | null;
+  /** "todo" cambia solo lo que ya no cumple las preferencias. */
+  conservar?: "fijados" | "todo";
+  despensa?: Despensa;
+  favoritos?: readonly string[];
   /** Puntos que se ceden para desperdiciar menos frescos. Se cambia solo para medir su efecto. */
   margen?: number;
 };
@@ -265,60 +305,69 @@ const MARGEN_PARECIDO = 2;
 /** Lo que pierde un plato por estar ya en el menú anterior, para que "otro menú" sea distinto. */
 const PUNTOS_POR_REPETIR = 4;
 
+/** Menos que PUNTOS_POR_REPETIR: un favorito aparece más, pero no todas las semanas. */
+const PUNTOS_FAVORITO = 1.5;
+
 export function armarMenu(
   prefs: Preferencias,
   aleatorio: () => number = Math.random,
-  { previo, margen = MARGEN_PARECIDO }: OpcionesMenu = {},
+  { previo, conservar = "fijados", despensa = {}, favoritos = [], margen = MARGEN_PARECIDO }: OpcionesMenu = {},
 ): ResultadoMenu {
-  const segundos = recetasPermitidas("segundo", prefs.evitar);
-  const sopas = prefs.conSopa ? recetasPermitidas("sopa", prefs.evitar) : [];
-  if (segundos.length === 0) return { ok: false, falta: "segundo" };
-  if (prefs.conSopa && sopas.length === 0) return { ok: false, falta: "sopa" };
+  const tipos = tiposDe(prefs);
+  const opciones = { sopa: [], segundo: [], merienda: [] } as Record<Tipo, Receta[]>;
+  for (const tipo of tipos) {
+    opciones[tipo] = recetasPermitidas(tipo, prefs);
+    if (opciones[tipo].length > 0) continue;
+    return { ok: false, falta: tipo, limita: filtroQueMasLimita(tipo, prefs)?.nombre ?? null };
+  }
 
-  const { fijos, fijados, soltados } = revisarFijados(previo, prefs, { sopa: sopas, segundo: segundos });
+  const { fijos, fijados, cocinados, soltados } = revisarPrevio(previo, prefs, conservar);
   const idsFijos = new Set(fijos.values());
   const anteriores = new Set(previo ? platosDe(previo).filter((id) => !idsFijos.has(id)) : []);
+  const enCasa = despensaDeLaSemana(despensa, { cocinados });
 
   const limite = aCentavos(prefs.presupuesto);
   const finalistas: Menu[] = [];
-
   const azar = new Map(
-    [...segundos, ...sopas].map((r) => [r.id, aleatorio() * 3 - (anteriores.has(r.id) ? PUNTOS_POR_REPETIR : 0)]),
+    tipos
+      .flatMap((t) => opciones[t])
+      .map((r) => [
+        r.id,
+        aleatorio() * 3 +
+          (favoritos.includes(r.id) ? PUNTOS_FAVORITO : 0) -
+          (anteriores.has(r.id) ? PUNTOS_POR_REPETIR : 0),
+      ]),
   );
   const valorar = (dias: Dia[]): Valor => ({
-    ...totales(idsDe(dias), prefs, []),
+    ...totales(idsDe(dias), prefs, enCasa),
     puntos: puntaje(dias, prefs, azar),
   });
 
   for (let intento = 0; intento < INTENTOS; intento++) {
-    // Los fijados van al final: solo se repiten si no alcanza con los demás.
-    const cola = (opciones: Receta[]) => {
-      const orden = mezclar(opciones, aleatorio).map((r) => r.id);
-      return [...orden.filter((id) => !idsFijos.has(id)), ...orden.filter((id) => idsFijos.has(id))];
-    };
-    const s2 = cola(segundos);
-    const s1 = cola(sopas);
-    let n2 = 0;
-    let n1 = 0;
-    let dias: Dia[] = Array.from({ length: prefs.dias }, (_, i) => ({
-      sopa: s1.length ? (fijos.get(lugar(i, "sopa")) ?? s1[n1++ % s1.length]!) : null,
-      segundo: fijos.get(lugar(i, "segundo")) ?? s2[n2++ % s2.length]!,
-    }));
+    let dias: Dia[] = Array.from({ length: prefs.dias }, () => ({ sopa: null, segundo: null, merienda: null }));
+    for (const tipo of tipos) {
+      // Los fijados van al final: solo se repiten si no alcanza con los demás.
+      const orden = mezclar(opciones[tipo], aleatorio).map((r) => r.id);
+      const cola = [...orden.filter((id) => !idsFijos.has(id)), ...orden.filter((id) => idsFijos.has(id))];
+      let n = 0;
+      dias = dias.map((d, i) => ({ ...d, [tipo]: fijos.get(lugar(i, tipo)) ?? cola[n++ % cola.length]! }));
+    }
     let valor = valorar(dias);
 
     // Mejora un plato a la vez hasta que ningún cambio ayude.
     for (let mejoro = true; mejoro; ) {
       mejoro = false;
       for (let d = 0; d < dias.length; d++) {
-        for (const tipo of ["sopa", "segundo"] as const) {
+        for (const tipo of tipos) {
           if (fijos.has(lugar(d, tipo))) continue;
-          const opciones = tipo === "sopa" ? sopas : segundos;
           const usados = new Set(dias.map((x) => x[tipo]));
-          for (const opcion of opciones) {
+          for (const opcion of opciones[tipo]) {
             if (usados.has(opcion.id)) continue;
             const prueba = dias.with(d, { ...dias[d]!, [tipo]: opcion.id });
             const v = valorar(prueba);
             if (esMejor(v, valor, limite)) {
+              usados.delete(dias[d]![tipo]);
+              usados.add(opcion.id);
               dias = prueba;
               valor = v;
               mejoro = true;
@@ -331,13 +380,13 @@ export function armarMenu(
   }
   const mejor = finalistas.reduce((a, b) => (esMejor(b.valor, a.valor, limite) ? b : a));
   const { dias } = mejor.valor.centavos <= limite ? menosSobrante(finalistas, mejor, limite, margen) : mejor;
-  return { ok: true, plan: { dias, descartados: [], fijados, soltados } };
+  return { ok: true, plan: { dias, descartados: [], fijados, soltados, cocinados, buscado: conservar === "fijados" } };
 }
 
 type Menu = { dias: Dia[]; valor: Valor };
 
 const proteinasDistintas = (dias: readonly Dia[]) =>
-  new Set(idsDe(dias).flatMap((id) => [...contiene(receta(id))].filter((e) => PROTEINAS.includes(e)))).size;
+  new Set(idsDe(dias).flatMap((id) => [...contiene(receta(id))].filter((e) => CARNES.includes(e)))).size;
 
 /** Entre menús casi tan buenos como el mejor y con la misma variedad, el que deja menos frescos sin usar. */
 function menosSobrante(menus: readonly Menu[], mejor: Menu, limite: number, margen: number): Menu {
@@ -352,54 +401,71 @@ function menosSobrante(menus: readonly Menu[], mejor: Menu, limite: number, marg
     .reduce((a, b) => (b.valor.sobranteFresco < a.valor.sobranteFresco ? b : a), mejor);
 }
 
-/** Separa los fijados que siguen siendo válidos de los que chocan con las preferencias nuevas. */
-function revisarFijados(previo: Plan | null | undefined, prefs: Preferencias, permitidas: Record<Tipo, Receta[]>) {
+/**
+ * Decide qué platos del menú anterior se quedan. La comida que se evita manda siempre; el tiempo y el
+ * equipo no sueltan lo que la persona fijó o ya cocinó.
+ */
+function revisarPrevio(previo: Plan | null | undefined, prefs: Preferencias, conservar: "fijados" | "todo") {
   const fijos = new Map<Lugar, string>();
+  const fijados: Lugar[] = [];
+  const cocinados: Plan["cocinados"] = {};
   const soltados: string[] = [];
-  previo?.dias.forEach((dia, i) => {
-    for (const tipo of ["sopa", "segundo"] as const) {
-      const id = dia[tipo];
-      if (!id || !previo.fijados.includes(lugar(i, tipo))) continue;
-      if (i < prefs.dias && permitidas[tipo].some((r) => r.id === id)) fijos.set(lugar(i, tipo), id);
-      else soltados.push(id);
+  const tipos = tiposDe(prefs);
+  for (const { lugar: l, dia, tipo, id } of previo ? lugaresDe(previo) : []) {
+    const fijado = previo!.fijados.includes(l);
+    const cocinado = previo!.cocinados[l];
+    if (!fijado && !cocinado && conservar === "fijados") continue;
+    const m = motivos(receta(id), prefs);
+    const cabe = dia < prefs.dias && tipos.includes(tipo);
+    const cumple = m.comida.length === 0 && (fijado || cocinado || m.cocina.length === 0);
+    if (cabe && cumple) {
+      fijos.set(l, id);
+      if (fijado) fijados.push(l);
+      if (cocinado) cocinados[l] = cocinado;
+    } else if (fijado || cocinado || (cabe && !cumple)) {
+      soltados.push(id);
     }
-  });
-  return { fijos, fijados: [...fijos.keys()], soltados };
+  }
+  return { fijos, fijados, cocinados, soltados };
 }
 
-/** Cambia un plato por otro que no esté en la semana. Devuelve null si no hay alternativas. */
-export function cambiarPlato(
+export type Alternativa = {
+  receta: Receta;
+  centavosTotal: number;
+  /** Cuánto sube (positivo) o baja la compra de la semana. */
+  diferencia: number;
+};
+
+/** Platos por los que se puede cambiar uno: primero los que mejor quedan, al final los ya descartados. */
+export function alternativas(
   plan: Plan,
-  indice: number,
+  dia: number,
   tipo: Tipo,
   prefs: Preferencias,
-  aleatorio: () => number = Math.random,
-  tengo: readonly string[] = [],
-): Plan | null {
-  const actual = plan.dias[indice]?.[tipo];
-  if (!actual) return null;
+  despensa: Despensa = {},
+  favoritos: readonly string[] = [],
+): Alternativa[] {
   const enMenu = new Set(platosDe(plan));
-  const posibles = recetasPermitidas(tipo, prefs.evitar).filter((r) => !enMenu.has(r.id));
-  if (posibles.length === 0) return null;
-
-  let descartados = [...plan.descartados, actual];
-  let nuevos = posibles.filter((r) => !descartados.includes(r.id));
-  if (nuevos.length === 0) {
-    nuevos = posibles;
-    descartados = [actual];
-  }
-
+  const enCasa = despensaDeLaSemana(despensa, plan);
   const limite = aCentavos(prefs.presupuesto);
-  const azar = new Map(nuevos.map((r) => [r.id, aleatorio() * 3]));
-  const opciones = nuevos.map((r) => {
-    const dias = plan.dias.with(indice, { ...plan.dias[indice]!, [tipo]: r.id });
-    return {
-      dias,
-      valor: { ...totales(idsDe(dias), prefs, tengo), puntos: puntaje(dias, prefs, azar) },
-    };
-  });
-  const elegida = opciones.reduce((a, b) => (esMejor(b.valor, a.valor, limite) ? b : a));
-  return { ...plan, dias: elegida.dias, descartados };
+  const puntosFavoritos = new Map(favoritos.map((id) => [id, PUNTOS_FAVORITO]));
+  const ahora = totales(platosDe(plan), prefs, enCasa).centavos;
+  return recetasPermitidas(tipo, prefs)
+    .filter((r) => !enMenu.has(r.id))
+    .map((r) => {
+      const dias = plan.dias.with(dia, { ...plan.dias[dia]!, [tipo]: r.id });
+      const valor = { ...totales(idsDe(dias), prefs, enCasa), puntos: puntaje(dias, prefs, puntosFavoritos) };
+      return { receta: r, valor, descartado: plan.descartados.includes(r.id) };
+    })
+    .sort((a, b) => {
+      if (a.descartado !== b.descartado) return a.descartado ? 1 : -1;
+      return esMejor(a.valor, b.valor, limite) ? -1 : esMejor(b.valor, a.valor, limite) ? 1 : 0;
+    })
+    .map(({ receta: r, valor }) => ({
+      receta: r,
+      centavosTotal: valor.centavos,
+      diferencia: valor.centavos - ahora,
+    }));
 }
 
 function mezclar<T>(lista: readonly T[], aleatorio: () => number): T[] {
