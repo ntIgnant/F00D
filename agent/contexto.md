@@ -1,6 +1,6 @@
 # Contexto general
 
-Última actualización: 2026-12-31. Estado: MVP construido en la rama `mvp`, pendiente de revisión del dueño. El alcance final está en [especificaciones.md](especificaciones.md) y prevalece sobre las propuestas de este documento.
+Última actualización: 2027-01-01. Estado: MVP construido en la rama `mvp`, pendiente de revisión del dueño. El alcance final está en [especificaciones.md](especificaciones.md) y prevalece sobre las propuestas de este documento.
 
 Las secciones distinguen lo **decidido** por el dueño del proyecto de lo **propuesto**, que sigue pendiente de su confirmación.
 
@@ -24,6 +24,10 @@ Una webapp como Whipp hecha solo para Ecuador: planifica el menú de la semana s
 - **Precios:** actualizarlos cada dos semanas. La app avisa si un precio tiene más de 30 días.
 - **Tía:** consultar con un abogado sobre el uso de su nombre y sus precios antes de escribirles y antes de lanzar.
 - **Cobro:** lanzar gratis y decidir el precio con usuarios reales.
+
+### Decisión del 2027-01-01
+
+- **Alcance:** tener todas las funciones de Pimzi, con una estructura de pantallas muy parecida. Reparto en fases y límites en [especificaciones.md](especificaciones.md#paridad-con-pimzi).
 
 ## Referencia principal y competencia: Pimzi
 

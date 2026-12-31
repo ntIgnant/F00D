@@ -1,6 +1,6 @@
 # Especificaciones del MVP
 
-Última actualización: 2026-12-31. Estado: aprobadas por el dueño y construidas en la rama `mvp`, incluidas las mejoras del 2026-12-31.
+Última actualización: 2027-01-01. Estado: aprobadas por el dueño y construidas en la rama `mvp`, incluidas las mejoras del 2026-12-31. La sección "Paridad con Pimzi" (2027-01-01) amplía el MVP y prevalece donde contradiga lo anterior.
 
 ## Decisiones
 
@@ -82,6 +82,54 @@ Para una persona, el sobrante de frescos sigue siendo alto: cerca de 40 % de la 
 - **Preferencias:** volver a armar la semana desde ahí también conserva los fijados. Se sueltan, con aviso, si contienen algo que se evita, si se quita la sopa o si su día ya no existe.
 - **Guardado:** se mantiene la clave `f00d:v1`. Los campos nuevos tienen valor por defecto, así que los menús anteriores se abren.
 - **Precio vencido:** a partir del día 31, con la fecha de Ecuador. Con la consulta actual, el aviso aparece el 23 de enero de 2027.
+
+## Paridad con Pimzi
+
+**Pedido del dueño, 2027-01-01:** "todo lo que tiene pimzi lo quiero, y un layout muy parecido". El reparto en fases y los detalles son propuesta del agente.
+
+Se toma la estructura: secciones, orden de la información y funciones. No se toman su nombre, logo, textos, fotos, recetas, código, datos ni su combinación de colores, tipografías y toldo. La identidad sigue siendo ticket de caja.
+
+### Fase A: estructura y funciones, sin cuentas
+
+**Navegación:** cinco secciones, abajo en el celular y arriba en escritorio: Semana (`/menu`), Compras (`/lista`), Recetas (`/recetas`), Despensa (`/despensa`) y Favoritos (`/favoritos`). Ajustes (`/ajustes`) se abre desde la cabecera. Las rutas que ya existen se conservan.
+
+| # | Pantalla | Qué debe tener |
+|---|---|---|
+| A1 | Inicio (`/`) | Portada con el precio por persona de un plato real y un solo botón. Lleva a un cuestionario corto por pasos: supermercado (solo Tía), presupuesto, personas y días, comida que se evita, tiempo y equipo. Con avance visible, volver atrás y valores por defecto. Quien ya tiene menú entra directo a Semana |
+| A2 | Semana | Arriba: presupuesto usado y avance de compras, siempre visibles. Tarjeta por plato: espacio para foto, nombre, tiempo, costo por persona, calorías, y acciones fijar, favorito, cambiar y cocinado. Regenerar todo menos lo fijado |
+| A3 | Cambiar plato | Muestra varias alternativas con foto si existe, tiempo, costo por persona y cuánto sube o baja la compra. La persona elige una |
+| A4 | Compras | Total contra presupuesto, secciones por pasillo, "compras X, usas Y", casillas, "Ya lo tengo" y básicos aparte. Conserva fuente y fecha por producto |
+| A5 | Receta | Tiempo, porciones, costo, ticket, favorito, notas propias y modo cocina: un paso a la vez, letra grande y pantalla encendida si el navegador lo permite |
+| A6 | Recetas | Todas las recetas, con buscador y filtros por región, tipo, tiempo, costo e ingrediente principal. Desde ahí se puede poner un plato en un día de la semana |
+| A7 | Despensa | Productos que hay en casa, con cantidad. Se recuerdan entre semanas y se descuentan de la compra. "Ya lo tengo" los agrega |
+| A8 | Favoritos | Platos guardados. El algoritmo les da algo de prioridad, sin repetirlos cada semana |
+| A9 | Ajustes | Todo lo del cuestionario, más ingredientes que no gustan, dieta (sin restricción, vegetariana), tiempo máximo y equipo de cocina (horno, licuadora, olla de presión). Borrar mis datos |
+
+Reglas:
+
+- **Despensa:** descuenta primero lo que hay en casa y luego redondea a paquetes. Lo usado se resta solo al marcar un plato como cocinado, una única vez, y se devuelve al desmarcarlo. Lo que sobra de una compra no se agrega sin que la persona lo confirme.
+- **Cifras:** "platos usan X + sobra Z = compra Y" debe seguir cuadrando. Lo que sale de la despensa se muestra en su propia línea.
+- **Filtros sin platos suficientes:** decir cuál filtro limita más; nunca ignorar en silencio un alimento que se evita.
+- **Sin datos inventados:** no mostrar ahorro contra una "semana promedio", opiniones ni cantidad de usuarios.
+- **Fotos:** donde falten, la tarjeta se ve completa solo con texto.
+
+### Fase B: más contenido
+
+| # | Tema | Alcance |
+|---|---|---|
+| B1 | Recetas | De 40 a 80 o más, ecuatorianas y escritas desde cero, solo con ingredientes que ya tienen precio. Quedan marcadas como no cocinadas |
+| B2 | Comidas | Elegir almuerzos, meriendas o ambos, con platos livianos para la merienda |
+| B3 | Para llevar | Almuerzo en casa o en el trabajo, con o sin microondas |
+| B4 | Macros | Proteína, carbohidratos y grasa por porción, aproximados, con la fuente de los valores anotada en los datos |
+
+### Fase C: necesita decisiones o permisos del dueño
+
+| Tema | Qué falta |
+|---|---|
+| Otros supermercados | Precios reales de cada uno. Los términos de Supermaxi y Akí prohíben la extracción automatizada sin autorización; de los demás hay que revisar catálogo y términos. No se usan coeficientes sobre los precios de Tía: serían estimaciones y rompen la promesa principal |
+| Cuentas y datos en varios dispositivos | Proyecto de Supabase y política de privacidad |
+| Pago | Decidir modelo y precio; cuenta en una pasarela que pague en Ecuador. Reemplazaría la decisión de lanzar gratis |
+| Fotos | Las 5 primeras, tomadas por el dueño, y el origen de las demás |
 
 ## Datos
 

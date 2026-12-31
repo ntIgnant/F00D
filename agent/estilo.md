@@ -1,6 +1,6 @@
 # Estilo: ticket de caja
 
-Última actualización: 2026-12-31. Dirección **elegida por el dueño**. Los valores concretos (colores, tipografías, medidas y textos) son propuesta del agente. Aplicada en todas las pantallas de la rama `mvp`.
+Última actualización: 2027-01-01. Dirección **elegida por el dueño**. Los valores concretos (colores, tipografías, medidas y textos) son propuesta del agente. Aplicada en todas las pantallas de la rama `mvp`.
 
 ## Idea
 
@@ -88,6 +88,17 @@ La suma de los platos es menor que el total de la compra. La lista debe explicar
 | Lista | Un ticket largo por secciones, con casillas. Lo marcado se tacha y baja de contraste sin dejar de leerse |
 
 **Movimiento:** al armar el menú, las líneas del ticket pueden aparecer una por una, en menos de 600 ms en total. Desactivarlo con `prefers-reduced-motion`.
+
+### Estructura parecida a Pimzi (2027-01-01)
+
+Pedido del dueño. Detalle por pantalla en [especificaciones.md](especificaciones.md#paridad-con-pimzi). Se adopta la estructura, con nuestros colores, tipografías y ticket:
+
+- Cinco secciones con icono y texto en la barra inferior del celular.
+- Plato en tarjeta de `papel`, esquinas de 8 px, sin sombra, con espacio para una foto grande arriba y las acciones como botones con icono y nombre accesible.
+- Sin foto, la tarjeta pone el nombre en grande y no deja un hueco.
+- Barra de presupuesto y avance fija bajo la cabecera, compacta.
+- El ticket se conserva en receta, compras y resumen de la semana.
+- No usar verde con coral, fondo crema, toldo a rayas, Baloo ni letra manuscrita.
 
 ## Fotos
 
