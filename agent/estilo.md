@@ -1,0 +1,134 @@
+# Estilo: ticket de caja
+
+Última actualización: 2026-12-31. Dirección **elegida por el dueño**. Los valores concretos (colores, tipografías, medidas y textos) son propuesta del agente. Aún no está aplicada en la app.
+
+## Idea
+
+La app muestra las cuentas claras: cada plato trae su ticket, con el precio de cada producto, de dónde salió y cuándo se vio. El ticket no es decoración; aparece solo donde hay precios.
+
+**Riesgo a cuidar:** que se sienta fría, como contabilidad. Lo compensan las fotos de comida, el tono cercano y el espacio libre.
+
+## Colores
+
+| Token | Valor | Uso |
+|---|---|---|
+| `mostrador` | `#E9ECF1` | Fondo general |
+| `papel` | `#FFFFFF` | Tickets y formularios |
+| `tinta` | `#15181E` | Texto principal |
+| `tinta-suave` | `#4A5160` | Texto secundario, fuentes y fechas |
+| `azul` | `#1F3FE0` | Botón principal, enlaces, selección y foco |
+| `azul-oscuro` | `#1730B0` | Botón principal al pasar o presionar |
+| `resaltador` | `#FFE45C` | Marcar una sola cifra clave por pantalla |
+| `rojo` | `#C2261C` | Presupuesto superado y errores |
+| `borde` | `#7A8394` | Bordes de campos y controles |
+| `corte` | `#A9B0BD` | Líneas punteadas decorativas |
+
+Contraste comprobado: todos los textos superan 4,5:1 sobre `mostrador` y `papel`; el blanco sobre `azul` da 7,4:1 y `borde`, más de 3:1. `corte` es solo decorativo. No usar `resaltador` como color de texto.
+
+Por ahora solo modo claro.
+
+## Tipografía
+
+| Uso | Fuente | Detalle |
+|---|---|---|
+| Títulos | Archivo 700 | 28 a 36 px en celular, interlineado 1,1 |
+| Texto y botones | Archivo 400 y 700 | 16 a 18 px, interlineado 1,5 |
+| Tickets y precios | Space Mono 400 y 700 | 14 a 16 px, 13 px como mínimo |
+
+- Space Mono solo dentro de tickets y en precios. Nunca en pasos de receta ni párrafos.
+- Los nombres van en mayúsculas y minúsculas normales, no todo en mayúsculas como un recibo real.
+
+## Formas
+
+- Esquinas: 4 px en botones y campos, 0 en tickets.
+- Sin sombras ni degradados. El ticket se separa por el blanco sobre el gris.
+- Ticket: borde superior e inferior punteado de 2 px en `corte`, y línea sólida antes del total.
+- Sin rotaciones, papel arrugado, manchas ni códigos de barras falsos.
+- Un solo botón azul sólido por pantalla; los demás, con borde.
+- Área táctil mínima de 44 px.
+
+## El ticket
+
+```
+Seco de pollo · 4 personas
+--------------------------------
+Pollo         1 kg          4,27
+Arroz         400 g         0,56
+Naranjilla    2 uni         0,50
+Aguacate      250 g         0,50
+5 más                       1,28
+--------------------------------
+Por persona, estimado      $1,78
+Sin básicos: aceite, sal y especias
+Precios de tia.com.ec, 23 dic 2026
+```
+
+- Tres columnas: producto, cantidad y precio alineado a la derecha.
+- El símbolo `$` va solo en el total. Decimales con coma.
+- "5 más" se abre para ver el resto.
+- Siempre cierra con fuente y fecha.
+- Si algo no se cobra, se dice. Nunca ocultar una exclusión.
+
+**Dos tickets distintos, que no se deben confundir:**
+
+| Ticket | Muestra | Dónde |
+|---|---|---|
+| De plato | La parte proporcional que usa la receta | Menú y receta |
+| De compra | Paquetes completos, con marca, presentación y enlace | Lista de compras |
+
+La suma de los platos es menor que el total de la compra. La lista debe explicarlo: "Compras paquetes completos; lo que sobra te queda para otra semana".
+
+## Pantallas
+
+| Pantalla | Aplicación |
+|---|---|
+| Preferencias | Título, un ticket de ejemplo real y el formulario sobre `papel` |
+| Menú | Foto, nombre, tiempo y precio por persona en cada plato. Arriba, total de la compra contra el presupuesto |
+| Receta | Foto, ticket de plato y pasos en Archivo |
+| Lista | Un ticket largo por secciones, con casillas. Lo marcado se tacha y baja de contraste sin dejar de leerse |
+
+**Movimiento:** al armar el menú, las líneas del ticket pueden aparecer una por una, en menos de 600 ms en total. Desactivarlo con `prefers-reduced-motion`.
+
+## Fotos
+
+- Comida servida en casa, luz natural, tomada desde arriba o a 45°. La foto es lo que da color a la pantalla.
+- El plato debe ser el de la receta. No usar fotos de otras apps, supermercados o blogs sin licencia.
+- Mientras no haya foto, mostrar solo texto; no usar un dibujo ni una foto genérica de relleno.
+
+## Tono
+
+Directo, cercano y de tú, como alguien que sabe comprar. Palabras de aquí: verde, maduro, fréjol, choclo, funda.
+
+| Lugar | Texto |
+|---|---|
+| Portada | Tu almuerzo, con el precio de cada cosa. |
+| Apoyo | Arma los almuerzos de tu semana y mira cuánto cuestan antes de salir a comprar. |
+| Botón principal | Armar mi semana |
+| Precio de producto | Precio en tia.com.ec, visto el 23 dic 2026 |
+| Presupuesto superado | Te faltan $3,20. Este es el menú más barato que encontramos. |
+| Precio vencido | Este precio tiene más de 30 días. Puede haber cambiado. |
+
+No escribir "precio exacto", "en tiempo real" ni "el más barato". Tampoco cifras de ahorro sin datos que las respalden.
+
+## Qué cambia en la app actual
+
+El código usa hoy una estética de carteles de mercado en verde y amarillo.
+
+| Actual | Nuevo |
+|---|---|
+| `--color-fondo` | `mostrador` |
+| `--color-tinta` | `tinta` |
+| `--color-hoja` | `azul` en acciones, `tinta` en títulos |
+| `--color-maiz` | `resaltador`, con uso mínimo |
+| `--color-cebolla` (foco) | `azul` |
+| `--color-brote` | `papel` o `corte`, según el caso |
+| Lilita One | Archivo |
+| Atkinson Hyperlegible Next | Archivo |
+| `components/cartel.tsx`, utilidades `cartel` y `clavado` | Componente de ticket; eliminar los carteles y su animación |
+
+Actualizar también `app/icon.svg` con los colores nuevos.
+
+## Por decidir
+
+- Nombre definitivo y logo. Por ahora se usa **yatecomo**, en minúsculas, en lugar de "F00D".
+- Quién toma las fotos de los 5 primeros platos (lista en [contexto.md](contexto.md)). El resto se muestra solo con texto.

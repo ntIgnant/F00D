@@ -1,6 +1,6 @@
 # Especificaciones del MVP
 
-Última actualización: 2026-12-24. Estado: aprobadas por el dueño y construidas en la rama `mvp`.
+Última actualización: 2026-12-31. Estado: aprobadas por el dueño y construidas en la rama `mvp`, salvo las mejoras del 2026-12-31.
 
 ## Decisiones
 
@@ -35,6 +35,28 @@
 6. Un plato no se repite en la semana, salvo que las restricciones no dejen suficientes; en ese caso se avisa.
 7. Si ningún menú encontrado entra en el presupuesto, se muestra el más barato encontrado y cuánto falta.
 8. Las calorías se calculan con valores aproximados por ingrediente.
+
+## Mejoras aprobadas el 2026-12-31
+
+Salen del análisis de Pimzi en [referencias.md](referencias.md). Estado según el código de la rama `mvp` en `cca0652`. El dueño aprobó las ideas; los detalles de comportamiento son propuesta del agente.
+
+| # | Mejora | Estado |
+|---|---|---|
+| 1 | La lista muestra lo que se compra y lo que se usa | Hecha. Conservarla al aplicar el estilo nuevo |
+| 2 | Explicar por qué la compra cuesta más que la suma de los platos | A medias: hay una frase en el menú, sin cifras, y nada en la lista |
+| 3 | Botón "Ya lo tengo" en cada producto | Falta |
+| 4 | Fijar platos y regenerar el resto | Falta |
+| 5 | Elegir platos que compartan ingredientes | A medias: el total por paquetes ya lo favorece, pero no se mide lo que sobra |
+
+**2. Explicación con cifras.** En el menú y en la lista, mostrar "Tus platos usan $X. La compra cuesta $Y porque los paquetes vienen completos; te sobran $Z en productos". Los tres valores deben cuadrar: X + Z = Y, con el mismo criterio de básicos.
+
+**3. Ya lo tengo.** Quita el producto del total y lo pasa a una sección aparte, desde donde se puede devolver. Es distinto de la casilla, que marca lo que ya se compró y no cambia el total. Se guarda en el navegador y se borra al armar otro menú; recordarlo entre semanas queda para después.
+
+**4. Fijar.** Cada plato, sopa o segundo, se fija por separado. "Armar otro menú" conserva los fijados en su día y cambia los demás. "Cambiar plato" se desactiva en los fijados, indicando por qué. Si todos están fijados, avisar en vez de regenerar. Si cambian las preferencias y un plato fijado deja de estar permitido, se suelta y se avisa: los alimentos que se evitan siempre mandan.
+
+**5. Menos sobrantes.** Entre menús que entran en el presupuesto y con puntaje parecido, preferir el que deje menos valor sin usar en productos frescos. No debe reducir la variedad ni repetir platos. Medir el valor sobrante promedio antes y después, para 1, 2 y 4 personas, y descartar el cambio si no mejora.
+
+**Orden sugerido:** 2, 3, 4 y 5. Las reglas nuevas necesitan pruebas, y los menús ya guardados en el navegador deben seguir abriendo.
 
 ## Datos
 

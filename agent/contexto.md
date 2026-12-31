@@ -13,7 +13,21 @@ Una webapp como Whipp hecha solo para Ecuador: planifica el menú de la semana s
 - Solo Ecuador: productos y precios de supermercados ecuatorianos, y comida típica o común del país.
 - Webapp, no app móvil.
 - MVP simple.
+- Nombre por ahora: **yatecomo**, en minúsculas. Reemplaza a "F00D" en la propuesta 7. No es definitivo.
+- Diferencia principal frente a Pimzi: precios reales por producto, con fuente y fecha.
+- Estética: ticket de caja, según [estilo.md](estilo.md). Reemplaza el estilo de la propuesta 7.
 - Primero se acuerdan las especificaciones; después el agente construye de forma autónoma.
+
+### Decisiones del 2026-12-31
+
+- **Fotos:** empezar con 5 platos: seco de pollo, encebollado de albacora, locro de papa, arroz con menestra y carne asada, y llapingachos con chorizo; los demás se muestran solo con texto hasta tener foto.
+- **Precios:** actualizarlos cada dos semanas. La app avisa si un precio tiene más de 30 días.
+- **Tía:** consultar con un abogado sobre el uso de su nombre y sus precios antes de escribirles y antes de lanzar.
+- **Cobro:** lanzar gratis y decidir el precio con usuarios reales.
+
+## Referencia principal y competencia: Pimzi
+
+https://pimzi.app/en ya funciona en Ecuador con siete supermercados y cobra $9,99 al mes. El dueño la eligió como la referencia más fiel. Análisis, estética y límites de lo que se puede tomar: [referencias.md](referencias.md).
 
 ## Referencia: Whipp
 
@@ -85,12 +99,20 @@ Términos: [Supermaxi](https://www.supermaxi.com/terminos-y-condiciones), [Akí]
 
 **Fuera del MVP:** importar recetas, varios supermercados, pedidos en línea y app móvil.
 
-## Preguntas abiertas
+## Pendiente antes de lanzar
 
-- Confirmar o cambiar las propuestas 1 a 8.
-- ¿Por qué este proyecto y qué sería un buen resultado: uso personal, ayudar a familias o negocio por suscripción? De esto depende también el plan de hosting (ver [costos.md](costos.md)).
+Tareas del dueño:
+
+- Revisar las 40 recetas; ninguna se ha cocinado todavía.
+- Consultar con un abogado sobre Tía.
+- Elegir el nombre definitivo, buscarlo en SENADI y comprar el dominio.
+- Conseguir las fotos de los 5 platos elegidos.
+
+El detalle técnico está en [especificaciones.md](especificaciones.md).
 
 ## Otros documentos
 
+- [referencias.md](referencias.md)
+- [estilo.md](estilo.md)
 - [tech-stack.md](tech-stack.md)
 - [costos.md](costos.md)
