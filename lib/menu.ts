@@ -1,5 +1,4 @@
 import {
-  type Evitable,
   type Ingrediente,
   type PrecioUtil,
   type Receta,
@@ -10,6 +9,7 @@ import {
   ingrediente,
   precio,
   receta,
+  recetas,
 } from "@/lib/datos";
 import {
   CARNES, type Preferencias, contiene, filtroQueMasLimita, motivos, recetasPermitidas, tiposDe,
@@ -180,25 +180,45 @@ function sumarIngredientes(ids: readonly string[], personas: number): Map<string
   return total;
 }
 
-/** Lo mismo que calcularCompra(), sin armar la lista: se llama miles de veces. */
-function totales(ids: readonly string[], prefs: PrefsCosto, despensa: Despensa) {
-  let centavos = 0;
-  let sobranteFresco = 0;
-  for (const [id, total] of sumarIngredientes(ids, prefs.personas)) {
+const USADOS = [...new Set(recetas.flatMap((r) => r.ingredientes.map((i) => i.id)))];
+const POSICION = new Map(USADOS.map((id, n) => [id, n]));
+
+/** Ingredientes de cada receta como [posición, cantidad por persona], para sumar sin buscar por texto. */
+const PARTES = new Map(
+  recetas.map((r) => [r.id, r.ingredientes.map((i) => [POSICION.get(i.id)!, i.cantidad / r.porciones] as const)]),
+);
+
+/**
+ * Prepara una función que da el mismo total que calcularCompra() sin armar la lista. Armar un menú la llama
+ * miles de veces, así que los precios y la despensa se leen una sola vez.
+ */
+function crearTotales(prefs: PrefsCosto, despensa: Despensa) {
+  const productos = USADOS.map((id) => {
     const { basico, fresco } = ingrediente(id);
-    if (prefs.basicosEnCasa && basico) continue;
-    const necesario = Math.max(0, total - (despensa[id] ?? 0));
     const p = precio(id);
-    const paquetes = paquetesPara(necesario, p.cantidad);
-    centavos += paquetes * aCentavos(p.precioUsd);
-    if (fresco) sobranteFresco += Math.max(0, paquetes - necesario / p.cantidad) * p.precioUsd * 100;
-  }
-  return { centavos, sobranteFresco };
+    return { gratis: prefs.basicosEnCasa && basico, fresco, hay: despensa[id] ?? 0, cantidad: p.cantidad, centavos: aCentavos(p.precioUsd) };
+  });
+  const suma = new Float64Array(USADOS.length);
+  return (ids: readonly string[]) => {
+    suma.fill(0);
+    for (const id of ids) for (const [n, cantidad] of PARTES.get(id)!) suma[n]! += cantidad * prefs.personas;
+    let centavos = 0;
+    let sobranteFresco = 0;
+    for (let n = 0; n < suma.length; n++) {
+      const p = productos[n]!;
+      if (suma[n] === 0 || p.gratis) continue;
+      const necesario = Math.max(0, suma[n]! - p.hay);
+      const paquetes = paquetesPara(necesario, p.cantidad);
+      centavos += paquetes * p.centavos;
+      if (p.fresco) sobranteFresco += Math.max(0, paquetes - necesario / p.cantidad) * p.centavos;
+    }
+    return { centavos, sobranteFresco };
+  };
 }
 
 /** Valor de los frescos que se compran y ningún plato usa: es lo que más fácil se daña. */
 export function sobranteFresco(ids: readonly string[], prefs: PrefsCosto): number {
-  return totales(ids, prefs, {}).sobranteFresco;
+  return crearTotales(prefs, {})(ids).sobranteFresco;
 }
 
 export type LineaPlato = { ingrediente: Ingrediente; precio: PrecioUtil; cantidad: number; centavos: number };
@@ -229,37 +249,56 @@ export function costoPlato(r: Receta, prefs: PrefsCosto): CostoPlato {
 
 export const centavosPlato = (r: Receta, prefs: PrefsCosto): number => costoPlato(r, prefs).centavos;
 
-export function caloriasPorPorcion(r: Receta): number {
-  const total = r.ingredientes.reduce((t, i) => {
-    const { kcal, unidadBase } = ingrediente(i.id);
-    return t + (unidadBase === "g" || unidadBase === "ml" ? (i.cantidad / 100) * kcal : i.cantidad * kcal);
-  }, 0);
-  return Math.round(total / r.porciones / 10) * 10;
+export type Nutricion = { kcal: number; proteina: number; carbohidratos: number; grasa: number };
+
+/** Aproximado: suma los ingredientes crudos, sin pérdidas al cocinar y con todo el aceite de freír. */
+export function nutricionPorPorcion(r: Receta): Nutricion {
+  const total: Nutricion = { kcal: 0, proteina: 0, carbohidratos: 0, grasa: 0 };
+  for (const { id, cantidad } of r.ingredientes) {
+    const n = ingrediente(id).nutricion;
+    if (!n) throw new Error(`Ingrediente sin valores nutricionales: ${id}`);
+    const cientos = (cantidad * n.gramos * n.comestible) / 100 / r.porciones;
+    total.kcal += n.kcal * cientos;
+    total.proteina += n.proteina * cientos;
+    total.carbohidratos += n.carbohidratos * cientos;
+    total.grasa += n.grasa * cientos;
+  }
+  return {
+    kcal: Math.round(total.kcal / 10) * 10,
+    proteina: Math.round(total.proteina),
+    carbohidratos: Math.round(total.carbohidratos),
+    grasa: Math.round(total.grasa),
+  };
 }
 
-/** Más alto es mejor: región preferida y variedad de carnes. */
+const calorias = new Map(recetas.map((r) => [r.id, nutricionPorPorcion(r).kcal]));
+
+export const caloriasPorPorcion = (r: Receta): number => calorias.get(r.id)!;
+
+/** Carnes de cada receta como posiciones en CARNES. */
+const CARNES_DE = new Map(recetas.map((r) => [r.id, CARNES.flatMap((c, n) => (contiene(r).has(c) ? [n] : []))]));
+
+/** Más alto es mejor: región preferida y variedad de carnes. Se llama miles de veces, por eso no crea objetos por plato. */
 function puntaje(dias: readonly Dia[], prefs: Preferencias, azar: Map<string, number>): number {
   let puntos = 0;
-  const veces = new Map<Evitable, number>();
-  const usados = new Set<string>();
+  const veces = CARNES.map(() => 0);
+  const usados: string[] = [];
   for (const dia of dias) {
-    const delDia = new Set<Evitable>();
+    let delDia = 0;
     for (const tipo of TIPOS) {
       const id = dia[tipo];
       if (!id) continue;
-      const r = receta(id);
-      if (usados.has(id)) puntos -= 50;
-      usados.add(id);
+      if (usados.includes(id)) puntos -= 50;
+      usados.push(id);
       puntos += azar.get(id) ?? 0;
-      if (prefs.region !== "todas") puntos += r.region === prefs.region ? 4 : r.region === "nacional" ? 1 : 0;
-      const tiene = contiene(r);
-      for (const p of CARNES) {
-        if (!tiene.has(p)) continue;
-        if (delDia.has(p)) puntos -= 2;
-        delDia.add(p);
-        const n = (veces.get(p) ?? 0) + 1;
-        veces.set(p, n);
-        if (n > 2) puntos -= 2;
+      if (prefs.region !== "todas") {
+        const { region } = receta(id);
+        puntos += region === prefs.region ? 4 : region === "nacional" ? 1 : 0;
+      }
+      for (const c of CARNES_DE.get(id)!) {
+        if (delDia & (1 << c)) puntos -= 2;
+        delDia |= 1 << c;
+        if (++veces[c]! > 2) puntos -= 2;
       }
     }
   }
@@ -338,8 +377,9 @@ export function armarMenu(
           (anteriores.has(r.id) ? PUNTOS_POR_REPETIR : 0),
       ]),
   );
+  const totales = crearTotales(prefs, enCasa);
   const valorar = (dias: Dia[]): Valor => ({
-    ...totales(idsDe(dias), prefs, enCasa),
+    ...totales(idsDe(dias)),
     puntos: puntaje(dias, prefs, azar),
   });
 
@@ -449,12 +489,13 @@ export function alternativas(
   const enCasa = despensaDeLaSemana(despensa, plan);
   const limite = aCentavos(prefs.presupuesto);
   const puntosFavoritos = new Map(favoritos.map((id) => [id, PUNTOS_FAVORITO]));
-  const ahora = totales(platosDe(plan), prefs, enCasa).centavos;
+  const totales = crearTotales(prefs, enCasa);
+  const ahora = totales(platosDe(plan)).centavos;
   return recetasPermitidas(tipo, prefs)
     .filter((r) => !enMenu.has(r.id))
     .map((r) => {
       const dias = plan.dias.with(dia, { ...plan.dias[dia]!, [tipo]: r.id });
-      const valor = { ...totales(idsDe(dias), prefs, enCasa), puntos: puntaje(dias, prefs, puntosFavoritos) };
+      const valor = { ...totales(idsDe(dias)), puntos: puntaje(dias, prefs, puntosFavoritos) };
       return { receta: r, valor, descartado: plan.descartados.includes(r.id) };
     })
     .sort((a, b) => {

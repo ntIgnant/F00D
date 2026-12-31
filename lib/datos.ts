@@ -31,18 +31,32 @@ export const TIPOS = ["sopa", "segundo", "merienda"] as const;
 
 export const EQUIPOS = ["horno", "licuadora", "olla-presion"] as const;
 
+/** Valores por 100 g comestibles, de USDA FoodData Central (SR Legacy, dominio público). */
+const nutricionSchema = z.object({
+  /** Alimento de la tabla: https://fdc.nal.usda.gov/food-details/{fdc}/nutrients. Es el más parecido, no la marca. */
+  fdc: z.number().int(),
+  kcal: z.number().min(0),
+  proteina: z.number().min(0),
+  carbohidratos: z.number().min(0),
+  grasa: z.number().min(0),
+  /** Gramos por unidad, atado o ml. Estimado; 1 si no se indica. */
+  gramos: z.number().positive().default(1),
+  /** Parte que se come, sin hueso, cáscara o semilla. Estimado; 1 si no se indica. */
+  comestible: z.number().positive().max(1).default(1),
+});
+
 const ingredienteSchema = z.object({
   id: z.string().min(1),
   nombre: z.string().min(1),
   seccion: z.enum(SECCIONES),
   unidadBase: z.enum(["g", "ml", "unidad", "atado"]),
   fresco: z.boolean(),
-  /** Calorías por 100 g o ml, o por pieza si se vende por unidad o atado. */
-  kcal: z.number().min(0),
   /** Ante la duda sobre un producto procesado, se marca: mejor quitar un plato de más. */
   contiene: z.array(z.enum(EVITABLES)),
   /** Suele estar ya en casa: aceite, sal, especias. */
   basico: z.boolean(),
+  /** Null solo en ingredientes que ninguna receta usa. */
+  nutricion: nutricionSchema.nullable(),
 });
 
 const precioSchema = z.object({
@@ -70,6 +84,8 @@ const recetaSchema = z.object({
   equipo: z.array(z.enum(EQUIPOS)),
   /** Si aguanta en vianda: se come frío, hay que calentarlo o pierde demasiado. */
   llevar: z.enum(["frio", "microondas", "no"]),
+  /** Alguien la cocinó y confirmó cantidades y tiempos. */
+  probada: z.boolean(),
   descripcion: z.string().min(1),
   ingredientes: z.array(z.object({ id: z.string(), cantidad: z.number().positive() })).min(3),
   pasos: z.array(z.string().min(10)).min(3),

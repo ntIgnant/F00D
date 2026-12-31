@@ -74,3 +74,29 @@ describe("recetario", () => {
     for (const [id, p] of Object.entries(casos)) expect(principal(receta(id)), id).toBe(p);
   });
 });
+
+describe("comidas y para llevar", () => {
+  const menu = (p: Partial<typeof base>) => {
+    const r = armarMenu({ ...base, ...p });
+    if (!r.ok) throw new Error("sin menú");
+    return r.plan;
+  };
+  it("arma solo meriendas, o las dos comidas", () => {
+    for (const d of menu({ comidas: "merienda" }).dias) expect([d.sopa, d.segundo, receta(d.merienda!).tipo]).toEqual([null, null, "merienda"]);
+    for (const d of menu({ comidas: "ambos", presupuesto: 120 }).dias) expect(d.sopa && d.segundo && d.merienda).toBeTruthy();
+  });
+  it("sin microondas alcanza para siete almuerzos fríos distintos", () => {
+    const p = menu({ llevar: "frio", dias: 7, presupuesto: 120 });
+    const ids = platosDe(p);
+    expect(new Set(ids).size).toBe(7);
+    for (const id of ids) expect(receta(id).llevar).toBe("frio");
+  });
+  it("llevar el almuerzo no limita la merienda", () => {
+    const meriendas = (llevar: "casa" | "frio") => recetasPermitidas("merienda", { ...base, comidas: "ambos", llevar }).length;
+    expect(meriendas("frio")).toBe(meriendas("casa"));
+  });
+  it("la dieta vegetariana alcanza para la semana completa", () => {
+    const p = menu({ dieta: "vegetariana", dias: 7, comidas: "ambos", presupuesto: 150 });
+    expect(new Set(platosDe(p)).size).toBe(21);
+  });
+});

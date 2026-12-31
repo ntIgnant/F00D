@@ -8,6 +8,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Sopa espesa de papa chola con queso fresco y aguacate.",
     "ingredientes": [
       {
@@ -68,6 +69,7 @@
     "minutos": 40,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Quinua con papa, arveja y queso, un clásico de la Sierra.",
     "ingredientes": [
       {
@@ -136,6 +138,7 @@
     "minutos": 50,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Sopa con arroz, pollo y verduras, bien condimentada.",
     "ingredientes": [
       {
@@ -204,6 +207,7 @@
     "minutos": 75,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Bolas de plátano verde rellenas de carne en un caldo con maní.",
     "ingredientes": [
       {
@@ -289,6 +293,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Sopa sencilla y rendidora de lenteja con papa.",
     "ingredientes": [
       {
@@ -355,6 +360,7 @@
       "licuadora"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Crema suave de zapallo con queso.",
     "ingredientes": [
       {
@@ -415,6 +421,7 @@
     "minutos": 40,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Sopa cremosa de Loja. La receta original usa guineo verde; aquí se hace con plátano verde.",
     "ingredientes": [
       {
@@ -471,6 +478,7 @@
     "minutos": 60,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Cebada partida con carne de cerdo, papa y col.",
     "ingredientes": [
       {
@@ -537,6 +545,7 @@
       "licuadora"
     ],
     "llevar": "no",
+    "probada": false,
     "descripcion": "Caldo de albacora con yuca, curtido de cebolla y chifles.",
     "ingredientes": [
       {
@@ -606,6 +615,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Sopa cremosa de pescado con papa, choclo y huevo.",
     "ingredientes": [
       {
@@ -678,6 +688,7 @@
     "minutos": 55,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Sopa manabita de pescado con maní y verduras. Esta versión no lleva plátano maduro.",
     "ingredientes": [
       {
@@ -750,6 +761,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Caldo de pollo con fideo fino, papa y zanahoria.",
     "ingredientes": [
       {
@@ -807,6 +819,7 @@
       "olla-presion"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Sopa de fréjol, fideo y res. Deja el fréjol en remojo la noche anterior.",
     "ingredientes": [
       {
@@ -879,6 +892,7 @@
     "minutos": 40,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Papa con hojas de acelga y queso.",
     "ingredientes": [
       {
@@ -935,6 +949,7 @@
     "minutos": 40,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Caldo ligero de pescado con yuca, al estilo de la Amazonía.",
     "ingredientes": [
       {
@@ -990,6 +1005,7 @@
     "minutos": 55,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Caldo de pollo espeso con yuca y plátano verde.",
     "ingredientes": [
       {
@@ -1051,6 +1067,7 @@
       "licuadora"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Pollo guisado con naranjilla y cilantro, servido con arroz.",
     "ingredientes": [
       {
@@ -1130,6 +1147,7 @@
       "licuadora"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Carne de res guisada a fuego lento con arroz.",
     "ingredientes": [
       {
@@ -1203,6 +1221,7 @@
     "minutos": 50,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Menestra de lenteja, arroz y carne a la plancha.",
     "ingredientes": [
       {
@@ -1276,6 +1295,7 @@
     "minutos": 60,
     "equipo": [],
     "llevar": "no",
+    "probada": false,
     "descripcion": "Tortillas de papa con queso, salsa de maní, chorizo y huevo.",
     "ingredientes": [
       {
@@ -1353,6 +1373,7 @@
       "olla-presion"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Mondongo guisado con papa y maní. Toma tiempo, pero se puede dejar listo el día anterior.",
     "ingredientes": [
       {
@@ -1435,6 +1456,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Pescado en salsa de coco, típico de Esmeraldas.",
     "ingredientes": [
       {
@@ -1508,6 +1530,7 @@
     "minutos": 40,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Arroz amarillo salteado con camarón y verduras.",
     "ingredientes": [
       {
@@ -1576,6 +1599,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Arroz con mezcla de mariscos y refrito.",
     "ingredientes": [
       {
@@ -1644,6 +1668,7 @@
     "minutos": 80,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Cerdo cocido y dorado en su grasa, con mote y tostado.",
     "ingredientes": [
       {
@@ -1710,6 +1735,7 @@
     "minutos": 50,
     "equipo": [],
     "llevar": "no",
+    "probada": false,
     "descripcion": "Bistec con huevo frito, arroz, papas y ensalada.",
     "ingredientes": [
       {
@@ -1781,6 +1807,7 @@
       "licuadora"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Fideo largo con pollo guisado en salsa de tomate natural.",
     "ingredientes": [
       {
@@ -1846,6 +1873,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "no",
+    "probada": false,
     "descripcion": "Pechuga apanada y frita, con arroz y ensalada fresca.",
     "ingredientes": [
       {
@@ -1920,6 +1948,7 @@
       "olla-presion"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Fréjol guisado con chuleta de cerdo y arroz. Deja el fréjol en remojo la noche anterior.",
     "ingredientes": [
       {
@@ -1998,6 +2027,7 @@
     "minutos": 35,
     "equipo": [],
     "llevar": "no",
+    "probada": false,
     "descripcion": "Verde majado con huevo y queso, al estilo de Zaruma.",
     "ingredientes": [
       {
@@ -2050,6 +2080,7 @@
     "minutos": 60,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Verde rallado con maní y pescado, cocido en una sola olla.",
     "ingredientes": [
       {
@@ -2123,6 +2154,7 @@
     "minutos": 20,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Mote salteado con huevo, un clásico de Cuenca.",
     "ingredientes": [
       {
@@ -2179,6 +2211,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Inspirado en el maito amazónico. El original se envuelve en hojas de bijao; aquí se usa papel aluminio.",
     "ingredientes": [
       {
@@ -2240,6 +2273,7 @@
     "minutos": 50,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Inspirado en el ayampaco amazónico. El original se asa en hojas de bijao; aquí se usa papel aluminio.",
     "ingredientes": [
       {
@@ -2296,6 +2330,7 @@
     "minutos": 50,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Tortillas de yuca y queso con huevo frito.",
     "ingredientes": [
       {
@@ -2353,6 +2388,7 @@
     "minutos": 45,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Arroz salteado con pollo, camarón, huevo y salsa china.",
     "ingredientes": [
       {
@@ -2421,6 +2457,7 @@
     "minutos": 40,
     "equipo": [],
     "llevar": "frio",
+    "probada": false,
     "descripcion": "Papa, zanahoria y arveja con mayonesa y atún, servidas con arroz.",
     "ingredientes": [
       {
@@ -2487,6 +2524,7 @@
       "olla-presion"
     ],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Fréjol negro, arroz y huevo frito. Deja el fréjol en remojo la noche anterior.",
     "ingredientes": [
       {
@@ -2560,6 +2598,7 @@
     "minutos": 35,
     "equipo": [],
     "llevar": "microondas",
+    "probada": false,
     "descripcion": "Tortilla gruesa de huevo con espinaca y queso.",
     "ingredientes": [
       {
@@ -2624,6 +2663,7 @@
     "minutos": 25,
     "equipo": [],
     "llevar": "frio",
+    "probada": false,
     "descripcion": "Ceviche de chochos con tostado y chifles, sin cocinar.",
     "ingredientes": [
       {
@@ -2681,6 +2721,2810 @@
       "Ralla o licúa la mitad del tomate y pica el resto.",
       "Mezcla los chochos con el tomate, la cebolla, el jugo de limón y de naranja, la salsa de tomate, el aceite y el resto de la sal. Deja reposar 10 minutos en la refrigeradora.",
       "Agrega el cilantro y sirve con aguacate, tostado y chifles."
+    ]
+  },
+  {
+    "id": "sancocho-res",
+    "nombre": "Sancocho de res",
+    "tipo": "sopa",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 95,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Caldo de carne con yuca, verde y choclo.",
+    "ingredientes": [
+      {
+        "id": "res-estofado",
+        "cantidad": 500
+      },
+      {
+        "id": "yuca",
+        "cantidad": 500
+      },
+      {
+        "id": "platano-verde",
+        "cantidad": 400
+      },
+      {
+        "id": "choclo",
+        "cantidad": 200
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 100
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 60
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 15
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.25
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla, el pimiento y el ajo picados en el aceite con achiote, con el comino, por 4 minutos. Agrega la carne en trozos y dórala 5 minutos.",
+      "Añade 2,2 litros de agua y cocina tapado a fuego medio 50 minutos, hasta que la carne esté casi suave.",
+      "Agrega la yuca, el verde y la zanahoria en trozos, con la sal. Cocina 25 minutos, hasta que la yuca se abra.",
+      "Incorpora el choclo y cocina 5 minutos. Sirve con cilantro."
+    ]
+  },
+  {
+    "id": "sopa-haba",
+    "nombre": "Sopa de habas con queso",
+    "tipo": "sopa",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Habas tiernas y papa en caldo de leche.",
+    "ingredientes": [
+      {
+        "id": "haba",
+        "cantidad": 300
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 700
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 15
+      },
+      {
+        "id": "leche",
+        "cantidad": 200
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 120
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "sal",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el ajo picados en el aceite con achiote, con el comino, por 4 minutos.",
+      "Agrega la papa en cubos y 1,4 litros de agua. Cocina 12 minutos.",
+      "Añade las habas y la sal, y cocina 12 minutos más, hasta que estén suaves.",
+      "Incorpora la leche y cocina 3 minutos a fuego bajo. Sirve con el queso en cubos y cilantro."
+    ]
+  },
+  {
+    "id": "crema-brocoli",
+    "nombre": "Crema de brócoli",
+    "tipo": "sopa",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Crema suave de brócoli con papa y queso.",
+    "ingredientes": [
+      {
+        "id": "brocoli",
+        "cantidad": 2
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 300
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 100
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite",
+        "cantidad": 15
+      },
+      {
+        "id": "leche",
+        "cantidad": 250
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 80
+      },
+      {
+        "id": "pimienta",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 7
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el ajo picados en el aceite por 4 minutos.",
+      "Agrega la papa en cubos y 1 litro de agua, y cocina 10 minutos. Añade el brócoli en ramitos y cocina 8 minutos más.",
+      "Deja entibiar 5 minutos y licúa con cuidado, sin llenar el vaso y con la tapa entreabierta.",
+      "Regresa la crema a la olla con la leche, la sal y la pimienta. Calienta 3 minutos sin que hierva y sirve con el queso en cubos."
+    ]
+  },
+  {
+    "id": "sopa-fideo-queso",
+    "nombre": "Sopa de fideo con papa y queso",
+    "tipo": "sopa",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 30,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Sopa rápida de fideo fino.",
+    "ingredientes": [
+      {
+        "id": "fideo-cabello",
+        "cantidad": 150
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 400
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "id": "tomate",
+        "cantidad": 100
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 15
+      },
+      {
+        "id": "leche",
+        "cantidad": 150
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 120
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "sal",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla, el tomate y el ajo picados en el aceite con achiote por 5 minutos.",
+      "Agrega la papa y la zanahoria en cubos pequeños, 1,5 litros de agua y la sal. Cocina 14 minutos.",
+      "Añade el fideo y cocina 4 minutos. Incorpora la leche y calienta 2 minutos.",
+      "Sirve con el queso en cubos y cilantro."
+    ]
+  },
+  {
+    "id": "sopa-garbanzo-espinaca",
+    "nombre": "Sopa de garbanzo con espinaca",
+    "tipo": "sopa",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 65,
+    "equipo": [
+      "olla-presion"
+    ],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Garbanzo con espinaca, sin carne ni lácteos.",
+    "ingredientes": [
+      {
+        "id": "garbanzo",
+        "cantidad": 250
+      },
+      {
+        "id": "espinaca",
+        "cantidad": 200
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 300
+      },
+      {
+        "id": "tomate",
+        "cantidad": 150
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 100
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite",
+        "cantidad": 15
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Deja el garbanzo en remojo desde la noche anterior. Escúrrelo y enjuágalo.",
+      "Cocínalo en olla de presión con 1,8 litros de agua por 30 minutos desde que suene. Espera a que pierda la presión antes de abrirla y comprueba que esté suave.",
+      "Sofríe la cebolla, el tomate y el ajo picados en el aceite, con el comino, por 6 minutos.",
+      "Agrega el sofrito, la papa en cubos y la sal a la olla. Cocina 14 minutos sin presión.",
+      "Añade la espinaca lavada y picada, cocina 3 minutos y sirve."
+    ]
+  },
+  {
+    "id": "sopa-camaron-verde",
+    "nombre": "Sopa de camarón con verde y maní",
+    "tipo": "sopa",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Camarón y verde en caldo espeso de maní.",
+    "ingredientes": [
+      {
+        "id": "camaron",
+        "cantidad": 400
+      },
+      {
+        "id": "platano-verde",
+        "cantidad": 500
+      },
+      {
+        "id": "choclo",
+        "cantidad": 150
+      },
+      {
+        "id": "pasta-mani",
+        "cantidad": 50
+      },
+      {
+        "id": "tomate",
+        "cantidad": 100
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 100
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 60
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 15
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.25
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla, el tomate, el pimiento y el ajo picados en el aceite con achiote, con el comino, por 6 minutos.",
+      "Agrega 1,5 litros de agua y el verde en rodajas gruesas. Cocina 20 minutos.",
+      "Disuelve la pasta de maní en un poco del caldo caliente y devuélvela a la olla con el choclo y la sal. Cocina 8 minutos, revolviendo para que no se pegue.",
+      "Añade los camarones y cocina 4 minutos, hasta que estén rosados y firmes. Sirve con cilantro."
+    ]
+  },
+  {
+    "id": "timbushca",
+    "nombre": "Timbushca",
+    "tipo": "sopa",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 80,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Caldo de carne con papa, col y maní.",
+    "ingredientes": [
+      {
+        "id": "res-estofado",
+        "cantidad": 400
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 700
+      },
+      {
+        "id": "col-blanca",
+        "cantidad": 0.25
+      },
+      {
+        "id": "pasta-mani",
+        "cantidad": 60
+      },
+      {
+        "id": "leche",
+        "cantidad": 150
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 15
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Pon la carne en trozos en 2 litros de agua con la mitad de la cebolla y del ajo. Cocina 50 minutos y retira la espuma.",
+      "Sofríe el resto de la cebolla y del ajo picados en el aceite con achiote, con el comino, por 4 minutos. Agrega la pasta de maní y la leche, y revuelve 3 minutos a fuego bajo.",
+      "Añade al caldo las papas en trozos y la sal. Cocina 15 minutos.",
+      "Incorpora la col en tiras y la salsa de maní, y cocina 8 minutos más. Sirve con cilantro."
+    ]
+  },
+  {
+    "id": "sopa-avena-pollo",
+    "nombre": "Sopa de avena con pollo",
+    "tipo": "sopa",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Avena, pollo y verduras en una sopa espesa.",
+    "ingredientes": [
+      {
+        "id": "pechuga-pollo",
+        "cantidad": 300
+      },
+      {
+        "id": "avena",
+        "cantidad": 100
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 400
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "id": "arveja",
+        "cantidad": 100
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 15
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "sal",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el ajo picados en el aceite con achiote por 4 minutos.",
+      "Agrega el pollo en cubos pequeños y cocina 4 minutos. Añade 1,7 litros de agua, la papa y la zanahoria en cubos y la sal. Cocina 14 minutos.",
+      "Incorpora la arveja y la avena en forma de lluvia. Cocina 10 minutos, revolviendo para que no se pegue.",
+      "Comprueba que el pollo no esté rosado por dentro y sirve con cilantro."
+    ]
+  },
+  {
+    "id": "locro-zapallo-choclo",
+    "nombre": "Locro de zapallo con choclo",
+    "tipo": "sopa",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Zapallo y papa con choclo y queso.",
+    "ingredientes": [
+      {
+        "id": "zapallo",
+        "cantidad": 600
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 500
+      },
+      {
+        "id": "choclo",
+        "cantidad": 200
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 15
+      },
+      {
+        "id": "leche",
+        "cantidad": 200
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 120
+      },
+      {
+        "id": "oregano",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el ajo picados en el aceite con achiote, con el orégano, por 4 minutos.",
+      "Agrega el zapallo y la papa en cubos con 1,2 litros de agua. Cocina 22 minutos y aplasta una parte para espesar.",
+      "Añade el choclo, la leche y la sal, y cocina 6 minutos a fuego bajo.",
+      "Sirve con el queso en cubos."
+    ]
+  },
+  {
+    "id": "ensalada-quinua-pollo",
+    "nombre": "Ensalada de quinua con pollo",
+    "tipo": "segundo",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 45,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Quinua fría con pollo, choclo y verduras.",
+    "ingredientes": [
+      {
+        "id": "quinua",
+        "cantidad": 300
+      },
+      {
+        "id": "pechuga-pollo",
+        "cantidad": 450
+      },
+      {
+        "id": "choclo",
+        "cantidad": 200
+      },
+      {
+        "id": "tomate",
+        "cantidad": 250
+      },
+      {
+        "id": "pepino",
+        "cantidad": 250
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 80
+      },
+      {
+        "id": "limon",
+        "cantidad": 120
+      },
+      {
+        "id": "aceite",
+        "cantidad": 40
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.25
+      },
+      {
+        "id": "pimienta",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Lava la quinua hasta que el agua salga clara. Cocínala con 700 ml de agua y un tercio de la sal, tapada, por 18 minutos. Extiéndela en una fuente para que se enfríe.",
+      "Sazona la pechuga en filetes con la pimienta y otro tercio de la sal. Ásala en 10 ml del aceite unos 5 minutos por lado, hasta que no quede rosada por dentro. Deja enfriar y córtala en cubos.",
+      "Pica el tomate, el pepino y la cebolla.",
+      "Mezcla todo con el choclo, el jugo de limón, el cilantro y el resto del aceite y de la sal. Guarda en la refrigeradora hasta servir."
+    ]
+  },
+  {
+    "id": "ensalada-fideo-atun",
+    "nombre": "Ensalada de fideo con atún",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 30,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Fideo frío con atún, arveja y choclo.",
+    "ingredientes": [
+      {
+        "id": "fideo-tornillo",
+        "cantidad": 350
+      },
+      {
+        "id": "atun",
+        "cantidad": 360
+      },
+      {
+        "id": "arveja",
+        "cantidad": 150
+      },
+      {
+        "id": "choclo",
+        "cantidad": 150
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "mayonesa",
+        "cantidad": 80
+      },
+      {
+        "id": "limon",
+        "cantidad": 60
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 60
+      },
+      {
+        "id": "sal",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Cocina el fideo en 3 litros de agua con la mitad de la sal por 7 minutos. Agrega la arveja y cocina 4 minutos más.",
+      "Escurre, enjuaga con agua fría y deja que se enfríe por completo.",
+      "Pica el tomate y la cebolla, y escurre el atún.",
+      "Mezcla todo con el choclo, la mayonesa, el jugo de limón y el resto de la sal. Guarda en la refrigeradora hasta servir."
+    ]
+  },
+  {
+    "id": "ensalada-lenteja-huevo",
+    "nombre": "Ensalada de lenteja con huevo",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 40,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Lenteja fría con verduras frescas y huevo duro.",
+    "ingredientes": [
+      {
+        "id": "lenteja",
+        "cantidad": 350
+      },
+      {
+        "id": "huevo",
+        "cantidad": 6
+      },
+      {
+        "id": "tomate",
+        "cantidad": 300
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 80
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 100
+      },
+      {
+        "id": "limon",
+        "cantidad": 120
+      },
+      {
+        "id": "aceite",
+        "cantidad": 45
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.15
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Cocina la lenteja en agua, unos 3 dedos por encima, por 25 minutos, hasta que esté suave sin deshacerse. Escúrrela y deja que se enfríe.",
+      "Cocina los huevos 10 minutos en agua hirviendo, enfríalos y pélalos.",
+      "Pica el tomate, el pimiento, la cebolla y el perejil, y ralla la zanahoria.",
+      "Mezcla la lenteja con las verduras, el jugo de limón, el aceite, el comino y la sal. Sirve con el huevo partido y guarda en la refrigeradora lo que sobre."
+    ]
+  },
+  {
+    "id": "ensalada-garbanzo-queso",
+    "nombre": "Ensalada de garbanzo con queso",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 55,
+    "equipo": [
+      "olla-presion"
+    ],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Garbanzo, queso fresco y verduras.",
+    "ingredientes": [
+      {
+        "id": "garbanzo",
+        "cantidad": 350
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 200
+      },
+      {
+        "id": "tomate",
+        "cantidad": 300
+      },
+      {
+        "id": "pepino",
+        "cantidad": 250
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 80
+      },
+      {
+        "id": "aceitunas",
+        "cantidad": 80
+      },
+      {
+        "id": "limon",
+        "cantidad": 120
+      },
+      {
+        "id": "aceite",
+        "cantidad": 40
+      },
+      {
+        "id": "oregano",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 7
+      }
+    ],
+    "pasos": [
+      "Deja el garbanzo en remojo desde la noche anterior. Escúrrelo y enjuágalo.",
+      "Cocínalo en olla de presión cubierto con agua, unos 3 dedos por encima, por 30 minutos desde que suene. Espera a que pierda la presión, comprueba que esté suave, escurre y deja enfriar.",
+      "Corta en cubos el queso, el tomate y el pepino, y pica la cebolla. Escurre las aceitunas y pártelas.",
+      "Mezcla todo con el jugo de limón, el aceite, el orégano y la sal. Guarda en la refrigeradora hasta servir."
+    ]
+  },
+  {
+    "id": "ensalada-papa-vainita",
+    "nombre": "Ensalada de papa, vainita y huevo",
+    "tipo": "segundo",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Papa y vainita con huevo y salsa de mostaza.",
+    "ingredientes": [
+      {
+        "id": "papa-chola",
+        "cantidad": 1200
+      },
+      {
+        "id": "vainita",
+        "cantidad": 300
+      },
+      {
+        "id": "huevo",
+        "cantidad": 6
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 80
+      },
+      {
+        "id": "mostaza",
+        "cantidad": 40
+      },
+      {
+        "id": "limon",
+        "cantidad": 60
+      },
+      {
+        "id": "aceite",
+        "cantidad": 45
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.15
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Cocina la papa en cubos en agua con la mitad de la sal por 12 minutos. Agrega la vainita en trozos y cocina 6 minutos más. Escurre y deja enfriar.",
+      "Cocina los huevos 10 minutos en agua hirviendo, enfríalos, pélalos y córtalos en cuartos.",
+      "Bate la mostaza con el jugo de limón, el aceite y el resto de la sal.",
+      "Mezcla la papa y la vainita con la cebolla y el perejil picados y la salsa. Sirve con el huevo encima y guarda en la refrigeradora lo que sobre."
+    ]
+  },
+  {
+    "id": "ensalada-frejol-choclo",
+    "nombre": "Ensalada de fréjol negro y choclo",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 55,
+    "equipo": [
+      "olla-presion"
+    ],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Fréjol negro, choclo y aguacate, sin carne ni lácteos.",
+    "ingredientes": [
+      {
+        "id": "frejol-negro",
+        "cantidad": 350
+      },
+      {
+        "id": "choclo",
+        "cantidad": 300
+      },
+      {
+        "id": "tomate",
+        "cantidad": 300
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 100
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 100
+      },
+      {
+        "id": "aguacate",
+        "cantidad": 250
+      },
+      {
+        "id": "limon",
+        "cantidad": 120
+      },
+      {
+        "id": "aceite",
+        "cantidad": 30
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.3
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Deja el fréjol en remojo desde la noche anterior. Escúrrelo y enjuágalo.",
+      "Cocínalo en olla de presión cubierto con agua, unos 3 dedos por encima, por 25 minutos desde que suene. Espera a que pierda la presión, comprueba que esté suave, escurre y deja enfriar.",
+      "Pica el tomate, el pimiento, la cebolla y el cilantro.",
+      "Mezcla todo con el choclo, el jugo de limón, el aceite, el comino y la sal. Agrega el aguacate en cubos justo antes de comer."
+    ]
+  },
+  {
+    "id": "pollo-horno-papas",
+    "nombre": "Pollo al horno con papas",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 75,
+    "equipo": [
+      "horno"
+    ],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Muslitos dorados al horno con papa y zanahoria.",
+    "ingredientes": [
+      {
+        "id": "muslo-pollo",
+        "cantidad": 900
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 1000
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 150
+      },
+      {
+        "id": "ajo",
+        "cantidad": 15
+      },
+      {
+        "id": "limon",
+        "cantidad": 60
+      },
+      {
+        "id": "mostaza",
+        "cantidad": 20
+      },
+      {
+        "id": "aceite",
+        "cantidad": 30
+      },
+      {
+        "id": "oregano",
+        "cantidad": 2
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "lechuga",
+        "cantidad": 150
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "sal",
+        "cantidad": 11
+      }
+    ],
+    "pasos": [
+      "Calienta el horno a 200 grados. Mezcla el ajo picado, la mostaza, el orégano, el comino, la mitad del jugo de limón, la mitad del aceite y la mitad de la sal, y unta el pollo.",
+      "Corta la papa, la zanahoria y la cebolla en trozos. Mézclalas en una bandeja con el resto del aceite y un tercio de la sal.",
+      "Pon el pollo encima y hornea 50 minutos, volteando a la mitad, hasta que esté dorado y no quede rosado junto al hueso.",
+      "Sirve con la lechuga y el tomate picados, aliñados con el resto del limón y de la sal."
+    ]
+  },
+  {
+    "id": "pescado-horno-verduras",
+    "nombre": "Pescado al horno con verduras",
+    "tipo": "segundo",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 45,
+    "equipo": [
+      "horno"
+    ],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Tilapia al horno sobre papa y tomate.",
+    "ingredientes": [
+      {
+        "id": "tilapia",
+        "cantidad": 700
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 900
+      },
+      {
+        "id": "tomate",
+        "cantidad": 250
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 120
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 100
+      },
+      {
+        "id": "limon",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "aceite",
+        "cantidad": 35
+      },
+      {
+        "id": "oregano",
+        "cantidad": 1
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Calienta el horno a 200 grados. Corta la papa en rodajas finas, mézclala con la mitad del aceite y un tercio de la sal, y hornéala 20 minutos en una bandeja.",
+      "Sazona el pescado con el ajo picado, el jugo de limón, el orégano y otro tercio de la sal.",
+      "Pon sobre la papa el tomate, la cebolla y el pimiento en rodajas, y el pescado encima. Riega el resto del aceite y de la sal.",
+      "Hornea 15 minutos, hasta que el pescado se separe en lajas. Sirve con perejil picado."
+    ]
+  },
+  {
+    "id": "estofado-carne-papas",
+    "nombre": "Estofado de carne con papas",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 90,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Carne en salsa de tomate con papa y arveja.",
+    "ingredientes": [
+      {
+        "id": "res-estofado",
+        "cantidad": 600
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 700
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "id": "arveja",
+        "cantidad": 100
+      },
+      {
+        "id": "tomate",
+        "cantidad": 300
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 150
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "laurel",
+        "cantidad": 0.5
+      },
+      {
+        "id": "aceite",
+        "cantidad": 25
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "arroz",
+        "cantidad": 300
+      },
+      {
+        "id": "sal",
+        "cantidad": 12
+      }
+    ],
+    "pasos": [
+      "Dora la carne en trozos en 15 ml del aceite por 6 minutos. Agrega la cebolla, el pimiento, el tomate y el ajo picados con el comino, y sofríe 6 minutos.",
+      "Añade el laurel, un tercio de la sal y 1 litro de agua. Cocina tapado a fuego medio 50 minutos, hasta que la carne esté suave.",
+      "Agrega la papa y la zanahoria en cubos con otro tercio de la sal. Cocina 15 minutos, añade la arveja y cocina 7 minutos más.",
+      "Mientras tanto, cocina el arroz lavado con 600 ml de agua, 10 ml del aceite y el resto de la sal, tapado, por 20 minutos.",
+      "Retira el laurel y sirve el estofado con el arroz."
+    ]
+  },
+  {
+    "id": "pescado-sudado-yuca",
+    "nombre": "Pescado sudado con yuca",
+    "tipo": "segundo",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Corvina al vapor en su jugo, con yuca.",
+    "ingredientes": [
+      {
+        "id": "corvina",
+        "cantidad": 650
+      },
+      {
+        "id": "yuca",
+        "cantidad": 900
+      },
+      {
+        "id": "tomate",
+        "cantidad": 300
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 150
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 100
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "limon",
+        "cantidad": 80
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 25
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.3
+      },
+      {
+        "id": "sal",
+        "cantidad": 11
+      }
+    ],
+    "pasos": [
+      "Cocina la yuca en agua con un tercio de la sal por 25 minutos, hasta que se abra. Escúrrela.",
+      "Sazona el pescado con la mitad del jugo de limón y otro tercio de la sal.",
+      "Sofríe la cebolla, el tomate y el pimiento en tiras con el ajo picado en el aceite con achiote, con el comino y el resto de la sal, por 7 minutos.",
+      "Agrega 150 ml de agua y el pescado. Tapa y cocina 10 minutos a fuego bajo, hasta que se separe en lajas.",
+      "Termina con el cilantro y el resto del limón, y sirve con la yuca."
+    ]
+  },
+  {
+    "id": "arroz-con-pollo",
+    "nombre": "Arroz con pollo",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 55,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Arroz amarillo con pollo, arveja y zanahoria.",
+    "ingredientes": [
+      {
+        "id": "arroz",
+        "cantidad": 400
+      },
+      {
+        "id": "pechuga-pollo",
+        "cantidad": 550
+      },
+      {
+        "id": "arveja",
+        "cantidad": 120
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 100
+      },
+      {
+        "id": "tomate",
+        "cantidad": 150
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 150
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 35
+      },
+      {
+        "id": "comino",
+        "cantidad": 2
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.25
+      },
+      {
+        "id": "aguacate",
+        "cantidad": 250
+      },
+      {
+        "id": "sal",
+        "cantidad": 11
+      }
+    ],
+    "pasos": [
+      "Sazona el pollo en cubos con el comino y un tercio de la sal. Dóralo en el aceite con achiote por 6 minutos y retíralo.",
+      "En la misma olla sofríe la cebolla, el pimiento, el tomate y el ajo picados por 6 minutos.",
+      "Agrega el arroz lavado, la zanahoria en cubos pequeños, 850 ml de agua y el resto de la sal. Cuando hierva, devuelve el pollo, tapa y cocina 15 minutos a fuego bajo.",
+      "Añade la arveja y cocina tapado 8 minutos más. Comprueba que el pollo no esté rosado por dentro.",
+      "Mezcla con el cilantro y sirve con aguacate."
+    ]
+  },
+  {
+    "id": "chuleta-ensalada-papa",
+    "nombre": "Chuleta con papa y ensalada",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Chuleta asada con papa cocinada y ensalada fresca.",
+    "ingredientes": [
+      {
+        "id": "chuleta-cerdo",
+        "cantidad": 4
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 1000
+      },
+      {
+        "id": "lechuga",
+        "cantidad": 150
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "pepino",
+        "cantidad": 200
+      },
+      {
+        "id": "limon",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "aceite",
+        "cantidad": 35
+      },
+      {
+        "id": "oregano",
+        "cantidad": 1
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 11
+      }
+    ],
+    "pasos": [
+      "Cocina las papas en trozos en agua con un tercio de la sal por 18 minutos. Escúrrelas y mézclalas con el perejil picado y 10 ml del aceite.",
+      "Sazona las chuletas con el ajo picado, el orégano, el comino y otro tercio de la sal.",
+      "Ásalas en 15 ml del aceite unos 5 minutos por lado, hasta que no queden rosadas junto al hueso.",
+      "Mezcla la lechuga, el tomate y el pepino picados con el jugo de limón y el resto del aceite y de la sal. Sirve todo junto."
+    ]
+  },
+  {
+    "id": "bistec-salsa",
+    "nombre": "Bistec de carne en salsa",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Carne en salsa de cebolla y tomate con arroz.",
+    "ingredientes": [
+      {
+        "id": "res-bistec",
+        "cantidad": 600
+      },
+      {
+        "id": "arroz",
+        "cantidad": 400
+      },
+      {
+        "id": "tomate",
+        "cantidad": 350
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 250
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 100
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "aceite",
+        "cantidad": 35
+      },
+      {
+        "id": "comino",
+        "cantidad": 2
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "sal",
+        "cantidad": 12
+      }
+    ],
+    "pasos": [
+      "Cocina el arroz lavado con 800 ml de agua, 15 ml del aceite y un tercio de la sal, tapado, por 20 minutos.",
+      "Sazona la carne con la mitad del ajo picado, el comino y otro tercio de la sal. Dórala en el resto del aceite 2 minutos por lado y retírala.",
+      "En la misma sartén cocina la cebolla y el pimiento en tiras, el tomate picado y el resto del ajo y de la sal por 8 minutos.",
+      "Agrega 150 ml de agua y devuelve la carne. Tapa y cocina 8 minutos a fuego bajo. Sirve con el arroz y cilantro."
+    ]
+  },
+  {
+    "id": "albondigas-salsa",
+    "nombre": "Albóndigas en salsa de tomate",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 50,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Albóndigas de res en salsa casera con arroz.",
+    "ingredientes": [
+      {
+        "id": "res-molida",
+        "cantidad": 450
+      },
+      {
+        "id": "huevo",
+        "cantidad": 1
+      },
+      {
+        "id": "apanadura",
+        "cantidad": 50
+      },
+      {
+        "id": "arroz",
+        "cantidad": 400
+      },
+      {
+        "id": "tomate",
+        "cantidad": 500
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 150
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "id": "aceite",
+        "cantidad": 35
+      },
+      {
+        "id": "oregano",
+        "cantidad": 1
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 12
+      }
+    ],
+    "pasos": [
+      "Mezcla la carne con el huevo, la apanadura, la mitad del ajo picado, el comino y un tercio de la sal. Forma 16 bolas.",
+      "Dóralas en 20 ml del aceite por 6 minutos, girándolas, y retíralas.",
+      "En la misma sartén sofríe la cebolla picada, la zanahoria rallada y el resto del ajo por 4 minutos. Agrega el tomate picado, el orégano, otro tercio de la sal y 200 ml de agua, y cocina 8 minutos.",
+      "Devuelve las albóndigas, tapa y cocina 12 minutos, hasta que no queden rosadas por dentro.",
+      "Mientras tanto, cocina el arroz lavado con 800 ml de agua, 15 ml del aceite y el resto de la sal, tapado, por 20 minutos. Sirve todo con perejil picado."
+    ]
+  },
+  {
+    "id": "papas-salsa-mani",
+    "nombre": "Papas con salsa de maní y huevo",
+    "tipo": "segundo",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Papa cocinada con salsa de maní, huevo y lechuga.",
+    "ingredientes": [
+      {
+        "id": "papa-chola",
+        "cantidad": 1300
+      },
+      {
+        "id": "pasta-mani",
+        "cantidad": 100
+      },
+      {
+        "id": "leche",
+        "cantidad": 250
+      },
+      {
+        "id": "huevo",
+        "cantidad": 4
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 100
+      },
+      {
+        "id": "ajo",
+        "cantidad": 4
+      },
+      {
+        "id": "lechuga",
+        "cantidad": 150
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 25
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Cocina las papas en trozos en agua con la mitad de la sal por 20 minutos. Escúrrelas.",
+      "Cocina los huevos 10 minutos en agua hirviendo, enfríalos y pélalos.",
+      "Sofríe la cebolla y el ajo picados en el aceite con achiote, con el comino, por 4 minutos. Agrega la leche, la pasta de maní y el resto de la sal, y revuelve 5 minutos a fuego bajo, hasta que espese.",
+      "Sirve las papas bañadas con la salsa, con el huevo, la lechuga y el tomate picados."
+    ]
+  },
+  {
+    "id": "habas-choclo-papas",
+    "nombre": "Habas, choclo y papas con queso",
+    "tipo": "segundo",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Plato serrano sencillo, con ají y queso fresco.",
+    "ingredientes": [
+      {
+        "id": "haba",
+        "cantidad": 600
+      },
+      {
+        "id": "choclo",
+        "cantidad": 500
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 900
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 250
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 60
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "aji",
+        "cantidad": 20
+      },
+      {
+        "id": "limon",
+        "cantidad": 40
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Cocina las papas en trozos en agua con la mitad de la sal por 10 minutos. Agrega las habas y cocina 12 minutos más. Escurre.",
+      "Calienta el choclo en agua hirviendo por 4 minutos y escúrrelo.",
+      "Mezcla la cebolla, el tomate, el ají sin semillas y el cilantro picados con el jugo de limón y el resto de la sal.",
+      "Sirve las papas, las habas y el choclo con el queso en tajadas y la salsa."
+    ]
+  },
+  {
+    "id": "camaron-ajillo-patacones",
+    "nombre": "Camarones al ajillo con patacones",
+    "tipo": "segundo",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 45,
+    "equipo": [],
+    "llevar": "no",
+    "probada": false,
+    "descripcion": "Camarón con mucho ajo y verde frito.",
+    "ingredientes": [
+      {
+        "id": "camaron",
+        "cantidad": 550
+      },
+      {
+        "id": "platano-verde",
+        "cantidad": 1000
+      },
+      {
+        "id": "ajo",
+        "cantidad": 24
+      },
+      {
+        "id": "mantequilla",
+        "cantidad": 40
+      },
+      {
+        "id": "limon",
+        "cantidad": 80
+      },
+      {
+        "id": "aceite",
+        "cantidad": 90
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.15
+      },
+      {
+        "id": "lechuga",
+        "cantidad": 150
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "pimienta",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Corta el verde en rodajas de 3 centímetros. Fríelas en 75 ml del aceite a fuego medio por 4 minutos por lado y retíralas.",
+      "Aplástalas y fríelas otra vez 2 minutos por lado, hasta que estén crujientes. Escúrrelas y ponles un tercio de la sal.",
+      "Derrite la mantequilla con el resto del aceite y cocina el ajo picado 1 minuto, sin que se queme. Agrega los camarones, la pimienta y otro tercio de la sal, y cocina 5 minutos, hasta que estén rosados y firmes.",
+      "Añade la mitad del jugo de limón y el perejil picado.",
+      "Sirve con los patacones y la lechuga y el tomate, aliñados con el resto del limón y de la sal."
+    ]
+  },
+  {
+    "id": "arroz-atun",
+    "nombre": "Arroz con atún y verduras",
+    "tipo": "segundo",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Arroz de despensa, listo en poco tiempo.",
+    "ingredientes": [
+      {
+        "id": "arroz",
+        "cantidad": 400
+      },
+      {
+        "id": "atun",
+        "cantidad": 360
+      },
+      {
+        "id": "arveja",
+        "cantidad": 120
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 80
+      },
+      {
+        "id": "tomate",
+        "cantidad": 150
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 120
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 30
+      },
+      {
+        "id": "limon",
+        "cantidad": 40
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "sal",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla, el pimiento, el tomate y el ajo picados en el aceite con achiote por 5 minutos.",
+      "Agrega el arroz lavado, la zanahoria en cubos pequeños, 850 ml de agua y la sal. Tapa y cocina 15 minutos a fuego bajo.",
+      "Añade la arveja y cocina tapado 7 minutos más.",
+      "Mezcla con el atún escurrido, el jugo de limón y el cilantro, y sirve."
+    ]
+  },
+  {
+    "id": "fideos-sardina",
+    "nombre": "Fideos con sardina en salsa de tomate",
+    "tipo": "segundo",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 30,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Pasta económica con sardina en salsa.",
+    "ingredientes": [
+      {
+        "id": "fideo-spaghetti",
+        "cantidad": 400
+      },
+      {
+        "id": "sardina",
+        "cantidad": 425
+      },
+      {
+        "id": "tomate",
+        "cantidad": 250
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 150
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 80
+      },
+      {
+        "id": "ajo",
+        "cantidad": 12
+      },
+      {
+        "id": "aceite",
+        "cantidad": 25
+      },
+      {
+        "id": "oregano",
+        "cantidad": 1
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.15
+      },
+      {
+        "id": "limon",
+        "cantidad": 40
+      },
+      {
+        "id": "sal",
+        "cantidad": 9
+      }
+    ],
+    "pasos": [
+      "Cocina el fideo en 3 litros de agua con dos tercios de la sal, el tiempo que indique el paquete. Escúrrelo.",
+      "Sofríe la cebolla, el pimiento y el ajo picados en el aceite por 5 minutos. Agrega el tomate picado, el orégano y el resto de la sal, y cocina 6 minutos.",
+      "Añade la sardina con su salsa, desmenúzala y cocina 4 minutos.",
+      "Mezcla con el fideo y el jugo de limón, y sirve con perejil picado."
+    ]
+  },
+  {
+    "id": "quinua-verduras-huevo",
+    "nombre": "Quinua salteada con verduras y huevo",
+    "tipo": "segundo",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Quinua con brócoli, zanahoria y huevo.",
+    "ingredientes": [
+      {
+        "id": "quinua",
+        "cantidad": 350
+      },
+      {
+        "id": "huevo",
+        "cantidad": 6
+      },
+      {
+        "id": "brocoli",
+        "cantidad": 1
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "id": "arveja",
+        "cantidad": 120
+      },
+      {
+        "id": "pimiento-verde",
+        "cantidad": 80
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 120
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite",
+        "cantidad": 40
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "pimienta",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Lava la quinua hasta que el agua salga clara. Cocínala con 800 ml de agua y un tercio de la sal, tapada, por 18 minutos. Déjala reposar 5 minutos y sepárala con un tenedor.",
+      "Sofríe la cebolla, el pimiento y el ajo picados en 25 ml del aceite, con el comino, por 4 minutos. Agrega la zanahoria y el brócoli en trozos pequeños, la arveja, otro tercio de la sal y 100 ml de agua. Tapa y cocina 8 minutos.",
+      "Bate los huevos con la pimienta y el resto de la sal. Cocínalos en el resto del aceite, revolviendo, hasta que cuajen por completo.",
+      "Mezcla la quinua con las verduras y el huevo, y sirve."
+    ]
+  },
+  {
+    "id": "tortilla-papa",
+    "nombre": "Tortilla de papa y cebolla",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Tortilla gruesa de huevo con papa.",
+    "ingredientes": [
+      {
+        "id": "huevo",
+        "cantidad": 6
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 600
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 150
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "aceite",
+        "cantidad": 40
+      },
+      {
+        "id": "pimienta",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 6
+      }
+    ],
+    "pasos": [
+      "Corta la papa en láminas finas y cocínala con la cebolla en tiras en 30 ml del aceite, tapada y a fuego bajo, por 15 minutos.",
+      "Bate los huevos con la pimienta y la sal, y mézclalos con la papa.",
+      "Cocina la mezcla en una sartén con el resto del aceite 6 minutos por un lado y 5 por el otro, hasta que el centro esté cuajado.",
+      "Sirve con el tomate en rodajas."
+    ]
+  },
+  {
+    "id": "bolon-queso",
+    "nombre": "Bolón de verde con queso",
+    "tipo": "merienda",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Verde majado con queso, dorado en sartén.",
+    "ingredientes": [
+      {
+        "id": "platano-verde",
+        "cantidad": 900
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 180
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 50
+      },
+      {
+        "id": "aceite-achiote",
+        "cantidad": 30
+      },
+      {
+        "id": "aceite",
+        "cantidad": 15
+      },
+      {
+        "id": "sal",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Cocina el verde pelado y en trozos en agua con la mitad de la sal por 22 minutos, hasta que esté suave. Escúrrelo.",
+      "Májalo caliente con el aceite con achiote, la cebolla picada y el resto de la sal.",
+      "Agrega el queso desmenuzado y forma 4 bolas.",
+      "Dóralas en el aceite por 6 minutos, girándolas, y sirve."
+    ]
+  },
+  {
+    "id": "empanadas-verde",
+    "nombre": "Empanadas de verde con queso",
+    "tipo": "merienda",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 55,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Masa de verde rellena de queso.",
+    "ingredientes": [
+      {
+        "id": "platano-verde",
+        "cantidad": 900
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 200
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 60
+      },
+      {
+        "id": "aceite",
+        "cantidad": 60
+      },
+      {
+        "id": "sal",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Cocina el verde pelado y en trozos en agua con la sal por 22 minutos. Escúrrelo y májalo caliente hasta tener una masa lisa.",
+      "Mezcla el queso desmenuzado con la cebolla picada.",
+      "Forma 8 bolas de masa, aplástalas entre dos plásticos, rellénalas con el queso y ciérralas presionando los bordes.",
+      "Fríelas en el aceite a fuego medio unos 4 minutos por lado, hasta que estén doradas. Escúrrelas y sirve."
+    ]
+  },
+  {
+    "id": "sanduche-pollo",
+    "nombre": "Sánduche de pollo",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Pollo desmenuzado con lechuga y tomate.",
+    "ingredientes": [
+      {
+        "id": "pan-molde",
+        "cantidad": 220
+      },
+      {
+        "id": "pechuga-pollo",
+        "cantidad": 350
+      },
+      {
+        "id": "mayonesa",
+        "cantidad": 50
+      },
+      {
+        "id": "lechuga",
+        "cantidad": 80
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 30
+      },
+      {
+        "id": "sal",
+        "cantidad": 4
+      }
+    ],
+    "pasos": [
+      "Cocina la pechuga en agua con la sal por 20 minutos, hasta que no quede rosada por dentro. Deja entibiar y desmenúzala.",
+      "Mezcla el pollo con la mayonesa y la cebolla picada.",
+      "Arma los sánduches con el pan, el pollo, la lechuga y el tomate en rodajas. Si no los comes enseguida, guárdalos en la refrigeradora."
+    ]
+  },
+  {
+    "id": "sanduche-queso-tomate",
+    "nombre": "Sánduche caliente de queso y tomate",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 15,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Pan dorado con queso derretido.",
+    "ingredientes": [
+      {
+        "id": "pan-molde",
+        "cantidad": 220
+      },
+      {
+        "id": "queso-mozzarella",
+        "cantidad": 160
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "mantequilla",
+        "cantidad": 20
+      },
+      {
+        "id": "oregano",
+        "cantidad": 1
+      }
+    ],
+    "pasos": [
+      "Reparte el queso en tajadas y el tomate en rodajas sobre la mitad del pan. Espolvorea el orégano y tapa con el resto del pan.",
+      "Unta la mantequilla por fuera.",
+      "Dora los sánduches en una sartén a fuego bajo unos 3 minutos por lado, hasta que el queso se derrita."
+    ]
+  },
+  {
+    "id": "colada-avena-naranjilla",
+    "nombre": "Colada de avena con naranjilla y tostadas",
+    "tipo": "merienda",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Colada tibia con tostadas de queso.",
+    "ingredientes": [
+      {
+        "id": "avena",
+        "cantidad": 100
+      },
+      {
+        "id": "naranjilla",
+        "cantidad": 3
+      },
+      {
+        "id": "panela",
+        "cantidad": 80
+      },
+      {
+        "id": "canela",
+        "cantidad": 3
+      },
+      {
+        "id": "pan-molde",
+        "cantidad": 200
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 120
+      }
+    ],
+    "pasos": [
+      "Cocina la avena con la canela en 1,2 litros de agua por 15 minutos, revolviendo.",
+      "Licúa la pulpa de la naranjilla con un poco de agua y cuélala sobre la avena. Agrega la panela y cocina 8 minutos más.",
+      "Retira la canela. Tuesta el pan en una sartén y cúbrelo con el queso en tajadas.",
+      "Sirve la colada tibia con las tostadas."
+    ]
+  },
+  {
+    "id": "morocho-leche",
+    "nombre": "Morocho con leche",
+    "tipo": "merienda",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 95,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Morocho dulce con canela y pasas.",
+    "ingredientes": [
+      {
+        "id": "morocho",
+        "cantidad": 200
+      },
+      {
+        "id": "leche",
+        "cantidad": 1000
+      },
+      {
+        "id": "panela",
+        "cantidad": 80
+      },
+      {
+        "id": "canela",
+        "cantidad": 4
+      },
+      {
+        "id": "pasas",
+        "cantidad": 40
+      }
+    ],
+    "pasos": [
+      "Deja el morocho en remojo desde la noche anterior. Escúrrelo y enjuágalo.",
+      "Cocínalo con la canela en 1,5 litros de agua a fuego medio por 60 minutos, revolviendo de vez en cuando, hasta que esté suave.",
+      "Agrega la leche y la panela, y cocina 20 minutos a fuego bajo, revolviendo para que no se pegue.",
+      "Añade las pasas, cocina 5 minutos más, retira la canela y sirve."
+    ]
+  },
+  {
+    "id": "huevos-tomate-pan",
+    "nombre": "Huevos revueltos con tomate y pan",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 15,
+    "equipo": [],
+    "llevar": "no",
+    "probada": false,
+    "descripcion": "Huevos con sofrito de tomate y cebolla.",
+    "ingredientes": [
+      {
+        "id": "huevo",
+        "cantidad": 8
+      },
+      {
+        "id": "tomate",
+        "cantidad": 250
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 80
+      },
+      {
+        "id": "pan-molde",
+        "cantidad": 200
+      },
+      {
+        "id": "aceite",
+        "cantidad": 20
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el tomate picados en el aceite por 5 minutos.",
+      "Bate los huevos con la sal, viértelos y revuelve a fuego bajo hasta que cuajen por completo.",
+      "Tuesta el pan y sirve los huevos con cilantro."
+    ]
+  },
+  {
+    "id": "ensalada-pollo-aguacate",
+    "nombre": "Ensalada tibia de pollo y aguacate",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 30,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Pollo asado con lechuga, tomate y aguacate.",
+    "ingredientes": [
+      {
+        "id": "pechuga-pollo",
+        "cantidad": 500
+      },
+      {
+        "id": "aguacate",
+        "cantidad": 300
+      },
+      {
+        "id": "lechuga",
+        "cantidad": 200
+      },
+      {
+        "id": "tomate",
+        "cantidad": 250
+      },
+      {
+        "id": "pepino",
+        "cantidad": 250
+      },
+      {
+        "id": "limon",
+        "cantidad": 80
+      },
+      {
+        "id": "aceite",
+        "cantidad": 30
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 7
+      }
+    ],
+    "pasos": [
+      "Sazona la pechuga en filetes con el comino y la mitad de la sal. Ásala en 10 ml del aceite unos 5 minutos por lado, hasta que no quede rosada por dentro.",
+      "Pica la lechuga, el tomate y el pepino, y alíñalos con el jugo de limón y el resto del aceite y de la sal.",
+      "Corta el pollo en tiras y sírvelo sobre la ensalada con el aguacate en cubos."
+    ]
+  },
+  {
+    "id": "sopa-ligera-huevo",
+    "nombre": "Sopa ligera de fideo y huevo",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 25,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Caldo de verduras con fideo fino y huevo.",
+    "ingredientes": [
+      {
+        "id": "fideo-cabello",
+        "cantidad": 120
+      },
+      {
+        "id": "huevo",
+        "cantidad": 4
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 80
+      },
+      {
+        "id": "tomate",
+        "cantidad": 100
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite",
+        "cantidad": 15
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 7
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla, el tomate y el ajo picados en el aceite por 4 minutos.",
+      "Agrega la zanahoria rallada, 1,4 litros de agua y la sal. Cocina 10 minutos.",
+      "Añade el fideo y cocina 4 minutos. Vierte los huevos batidos en hilo, revolviendo, y cocina 2 minutos, hasta que cuajen.",
+      "Sirve con perejil picado."
+    ]
+  },
+  {
+    "id": "tortillas-maiz-queso",
+    "nombre": "Tortillas de maíz con queso",
+    "tipo": "merienda",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Tortillas de harina de maíz rellenas de queso.",
+    "ingredientes": [
+      {
+        "id": "harina-maiz",
+        "cantidad": 300
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 180
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 50
+      },
+      {
+        "id": "mantequilla",
+        "cantidad": 30
+      },
+      {
+        "id": "aceite",
+        "cantidad": 20
+      },
+      {
+        "id": "sal",
+        "cantidad": 4
+      }
+    ],
+    "pasos": [
+      "Mezcla la harina de maíz con la sal y la mantequilla. Agrega 400 ml de agua tibia poco a poco y amasa hasta que no se pegue. Deja reposar 10 minutos.",
+      "Mezcla el queso desmenuzado con la cebolla picada.",
+      "Forma 8 bolas, rellénalas con el queso y aplástalas.",
+      "Dóralas en una sartén con el aceite a fuego medio, unos 5 minutos por lado."
+    ]
+  },
+  {
+    "id": "choclo-queso",
+    "nombre": "Choclo salteado con queso",
+    "tipo": "merienda",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 15,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Choclo dorado con mantequilla y queso fresco.",
+    "ingredientes": [
+      {
+        "id": "choclo",
+        "cantidad": 700
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 180
+      },
+      {
+        "id": "mantequilla",
+        "cantidad": 25
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 60
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 3
+      }
+    ],
+    "pasos": [
+      "Derrite la mantequilla y sofríe la cebolla picada por 3 minutos.",
+      "Agrega el choclo escurrido y la sal, y saltea 6 minutos, hasta que se dore un poco.",
+      "Sirve con el queso en cubos y cilantro."
+    ]
+  },
+  {
+    "id": "patacones-queso",
+    "nombre": "Patacones con queso y ensalada",
+    "tipo": "merienda",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [],
+    "llevar": "no",
+    "probada": false,
+    "descripcion": "Verde frito con queso fresco y tomate.",
+    "ingredientes": [
+      {
+        "id": "platano-verde",
+        "cantidad": 900
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 180
+      },
+      {
+        "id": "tomate",
+        "cantidad": 200
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 60
+      },
+      {
+        "id": "limon",
+        "cantidad": 40
+      },
+      {
+        "id": "aceite",
+        "cantidad": 70
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Corta el verde en rodajas de 3 centímetros. Fríelas en el aceite a fuego medio por 4 minutos por lado y retíralas.",
+      "Aplástalas y fríelas otra vez 2 minutos por lado, hasta que estén crujientes. Escúrrelas y ponles la mitad de la sal.",
+      "Mezcla el tomate, la cebolla y el cilantro picados con el jugo de limón y el resto de la sal.",
+      "Sirve los patacones con el queso en tajadas y la ensalada."
+    ]
+  },
+  {
+    "id": "muchines-yuca",
+    "nombre": "Muchines de yuca con queso",
+    "tipo": "merienda",
+    "region": "costa",
+    "porciones": 4,
+    "minutos": 45,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Yuca rallada con relleno de queso, dorada.",
+    "ingredientes": [
+      {
+        "id": "yuca",
+        "cantidad": 750
+      },
+      {
+        "id": "queso-fresco",
+        "cantidad": 160
+      },
+      {
+        "id": "huevo",
+        "cantidad": 1
+      },
+      {
+        "id": "cebolla-blanca",
+        "cantidad": 40
+      },
+      {
+        "id": "aceite",
+        "cantidad": 60
+      },
+      {
+        "id": "sal",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Ralla la yuca fina y exprímela en un paño para quitarle el exceso de líquido.",
+      "Mézclala con el huevo batido y la sal. Aparte, mezcla el queso desmenuzado con la cebolla picada.",
+      "Forma 8 bolas alargadas, rellénalas con el queso y ciérralas bien.",
+      "Fríelas en el aceite a fuego medio unos 12 minutos en total, girándolas, hasta que estén doradas y cocinadas por dentro."
+    ]
+  },
+  {
+    "id": "fruta-avena",
+    "nombre": "Fruta con avena tostada",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 15,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Piña y naranja con avena dorada, sin lácteos.",
+    "ingredientes": [
+      {
+        "id": "pina",
+        "cantidad": 1
+      },
+      {
+        "id": "naranja",
+        "cantidad": 4
+      },
+      {
+        "id": "avena",
+        "cantidad": 150
+      },
+      {
+        "id": "pasas",
+        "cantidad": 50
+      },
+      {
+        "id": "panela",
+        "cantidad": 30
+      },
+      {
+        "id": "limon",
+        "cantidad": 30
+      }
+    ],
+    "pasos": [
+      "Tuesta la avena en una sartén seca a fuego bajo por 6 minutos, revolviendo. Agrega la panela rallada y las pasas, y retira del fuego.",
+      "Pela y corta la piña y la naranja en cubos, y mézclalas con el jugo de limón.",
+      "Sirve la fruta con la avena encima."
+    ]
+  },
+  {
+    "id": "crema-zanahoria",
+    "nombre": "Crema ligera de zanahoria",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 35,
+    "equipo": [
+      "licuadora"
+    ],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Crema de zanahoria con papa, sin lácteos.",
+    "ingredientes": [
+      {
+        "id": "zanahoria",
+        "cantidad": 700
+      },
+      {
+        "id": "papa-chola",
+        "cantidad": 400
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 120
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite",
+        "cantidad": 30
+      },
+      {
+        "id": "comino",
+        "cantidad": 1
+      },
+      {
+        "id": "perejil",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 7
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el ajo picados en el aceite, con el comino, por 4 minutos.",
+      "Agrega la zanahoria y la papa en rodajas, 1,2 litros de agua y la sal. Cocina 20 minutos.",
+      "Deja entibiar 5 minutos y licúa con cuidado, sin llenar el vaso y con la tapa entreabierta.",
+      "Calienta otra vez y sirve con perejil picado."
+    ]
+  },
+  {
+    "id": "pollo-vainitas",
+    "nombre": "Pollo salteado con vainitas",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 30,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Tiras de pollo con vainita y zanahoria.",
+    "ingredientes": [
+      {
+        "id": "pechuga-pollo",
+        "cantidad": 500
+      },
+      {
+        "id": "vainita",
+        "cantidad": 400
+      },
+      {
+        "id": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "id": "cebolla-perla",
+        "cantidad": 120
+      },
+      {
+        "id": "ajo",
+        "cantidad": 8
+      },
+      {
+        "id": "aceite",
+        "cantidad": 30
+      },
+      {
+        "id": "limon",
+        "cantidad": 40
+      },
+      {
+        "id": "pimienta",
+        "cantidad": 1
+      },
+      {
+        "id": "sal",
+        "cantidad": 7
+      }
+    ],
+    "pasos": [
+      "Sazona el pollo en tiras con la pimienta y la mitad de la sal. Dóralo en la mitad del aceite por 7 minutos, hasta que no quede rosado por dentro, y retíralo.",
+      "En la misma sartén saltea la cebolla en tiras y el ajo picado en el resto del aceite por 2 minutos. Agrega la vainita en trozos, la zanahoria en bastones, 100 ml de agua y el resto de la sal. Tapa y cocina 9 minutos.",
+      "Devuelve el pollo, añade el jugo de limón, cocina 1 minuto y sirve."
+    ]
+  },
+  {
+    "id": "aguacate-atun",
+    "nombre": "Aguacate relleno de atún",
+    "tipo": "merienda",
+    "region": "nacional",
+    "porciones": 4,
+    "minutos": 15,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Aguacate con atún, tomate y limón.",
+    "ingredientes": [
+      {
+        "id": "aguacate",
+        "cantidad": 600
+      },
+      {
+        "id": "atun",
+        "cantidad": 360
+      },
+      {
+        "id": "tomate",
+        "cantidad": 150
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 60
+      },
+      {
+        "id": "limon",
+        "cantidad": 60
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.1
+      },
+      {
+        "id": "sal",
+        "cantidad": 3
+      }
+    ],
+    "pasos": [
+      "Escurre el atún y mézclalo con el tomate, la cebolla y el cilantro picados, la mitad del jugo de limón y la sal.",
+      "Parte los aguacates por la mitad, quítales la semilla y báñalos con el resto del limón.",
+      "Rellénalos con el atún y sirve enseguida."
+    ]
+  },
+  {
+    "id": "chochos-tomate",
+    "nombre": "Chochos con tomate y tostado",
+    "tipo": "merienda",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 15,
+    "equipo": [],
+    "llevar": "frio",
+    "probada": false,
+    "descripcion": "Chochos con ensalada fresca, sin carne ni lácteos.",
+    "ingredientes": [
+      {
+        "id": "chochos",
+        "cantidad": 500
+      },
+      {
+        "id": "tomate",
+        "cantidad": 300
+      },
+      {
+        "id": "cebolla-colorada",
+        "cantidad": 100
+      },
+      {
+        "id": "limon",
+        "cantidad": 100
+      },
+      {
+        "id": "cilantro",
+        "cantidad": 0.2
+      },
+      {
+        "id": "tostado",
+        "cantidad": 100
+      },
+      {
+        "id": "aceite",
+        "cantidad": 15
+      },
+      {
+        "id": "sal",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Enjuaga los chochos y escúrrelos.",
+      "Pica el tomate, la cebolla y el cilantro, y mézclalos con el jugo de limón, el aceite y la sal.",
+      "Agrega los chochos, deja reposar 5 minutos y sirve con el tostado."
+    ]
+  },
+  {
+    "id": "quinua-leche",
+    "nombre": "Quinua con leche y canela",
+    "tipo": "merienda",
+    "region": "sierra",
+    "porciones": 4,
+    "minutos": 40,
+    "equipo": [],
+    "llevar": "microondas",
+    "probada": false,
+    "descripcion": "Quinua dulce con leche, canela y pasas.",
+    "ingredientes": [
+      {
+        "id": "quinua",
+        "cantidad": 200
+      },
+      {
+        "id": "leche",
+        "cantidad": 800
+      },
+      {
+        "id": "panela",
+        "cantidad": 60
+      },
+      {
+        "id": "canela",
+        "cantidad": 3
+      },
+      {
+        "id": "pasas",
+        "cantidad": 40
+      }
+    ],
+    "pasos": [
+      "Lava la quinua hasta que el agua salga clara. Cocínala con la canela en 600 ml de agua, tapada, por 15 minutos.",
+      "Agrega la leche y la panela, y cocina 15 minutos a fuego bajo, revolviendo, hasta que espese.",
+      "Añade las pasas, cocina 2 minutos más, retira la canela y sirve tibia."
     ]
   }
 ]

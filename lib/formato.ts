@@ -76,6 +76,11 @@ export function medidaCocina(id: string, n: number, unidad: Ingrediente["unidadB
     const dientes = Math.max(1, Math.round(n / 4));
     return `${dientes} ${dientes === 1 ? "diente" : "dientes"}`;
   }
+  if (id === "laurel" || id === "canela") {
+    const piezas = Math.max(1, Math.round(n / (id === "laurel" ? 0.25 : 3)));
+    const pieza = id === "laurel" ? "hoja" : "rama";
+    return `${piezas} ${pieza}${piezas === 1 ? "" : "s"}`;
+  }
   const cdta = CUCHARADITA[id];
   if (cdta) {
     const cucharaditas = n / cdta;
@@ -130,6 +135,13 @@ export const NOMBRE_EQUIPO: Record<Equipo, string> = {
   horno: "Horno",
   licuadora: "Licuadora",
   "olla-presion": "Olla de presión",
+};
+
+/** Cómo llega el plato a un almuerzo fuera de casa. */
+export const TEXTO_LLEVAR: Record<Receta["llevar"], string> = {
+  frio: "Se come frío. Llévalo en un recipiente cerrado con algo congelado al lado y guárdalo en refrigeración si puedes.",
+  microondas: "Aguanta bien en vianda. Refrigéralo apenas se enfríe y caliéntalo por completo antes de comer.",
+  no: "Es mejor comerlo recién hecho.",
 };
 
 export const NOMBRE_TIPO: Record<Tipo, string> = { sopa: "Sopa", segundo: "Segundo", merienda: "Merienda" };
