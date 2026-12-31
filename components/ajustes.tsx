@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useState } from "react";
 import {
-  CampoBasicos, CampoDias, CampoDieta, CampoEquipo, CampoEvitar, CampoNoGustan, CampoPersonas, CampoPresupuesto, CampoSopa,
+  CampoBasicos, CampoComidas, CampoDias, CampoDieta, CampoEquipo, CampoEvitar, CampoLlevar, CampoNoGustan, CampoPersonas, CampoPresupuesto, CampoSopa,
   CampoTiempo, ERROR_PRESUPUESTO, Grupo, Opciones, PlatosQueQuedan, leerPresupuesto, textoPresupuesto,
 } from "@/components/campos";
 import { Dialogo } from "@/components/dialogo";
@@ -66,6 +66,8 @@ function Formulario({ estado }: { estado: Estado }) {
           />
           <CampoPersonas {...campos} />
           <CampoDias {...campos} />
+          <CampoComidas {...campos} />
+          <CampoLlevar {...campos} />
           <CampoSopa {...campos} />
           <Grupo titulo="Región preferida" ayuda="Le damos prioridad, sin dejar fuera los demás platos.">
             <Opciones

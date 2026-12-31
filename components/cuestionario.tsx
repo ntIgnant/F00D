@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import {
-  CampoBasicos, CampoDias, CampoDieta, CampoEquipo, CampoEvitar, CampoPersonas, CampoPresupuesto, CampoSopa, CampoTiempo,
+  CampoBasicos, CampoComidas, CampoDias, CampoDieta, CampoEquipo, CampoEvitar, CampoLlevar, CampoPersonas, CampoPresupuesto, CampoSopa, CampoTiempo,
   ERROR_PRESUPUESTO, PlatosQueQuedan, leerPresupuesto, textoPresupuesto,
 } from "@/components/campos";
 import { useIrASemana } from "@/components/portada";
@@ -102,6 +102,8 @@ function Pasos({ estado }: { estado: Estado }) {
           <>
             <CampoPersonas {...campos} />
             <CampoDias {...campos} />
+            <CampoComidas {...campos} />
+            <CampoLlevar {...campos} />
             <CampoSopa {...campos} />
           </>
         )}

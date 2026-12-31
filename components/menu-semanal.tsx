@@ -21,7 +21,7 @@ import { cocinar, descocinar, estaCocinado, reemplazar, sumarADespensa } from "@
 export function MenuSemanal() {
   const estado = useEstado();
   if (!estado) return <Cargando />;
-  if (!estado.plan) return <SinMenu texto="Responde unas preguntas cortas y armamos los almuerzos de tu semana." />;
+  if (!estado.plan) return <SinMenu texto="Responde unas preguntas cortas y armamos tu semana." />;
   return <Contenido estado={estado} plan={estado.plan} />;
 }
 
@@ -194,7 +194,8 @@ function Alertas({ estado: { prefs }, plan, faltan }: { estado: Estado; plan: Pl
             {!plan.buscado && "Arma otro menú para buscar uno más barato. También puedes "}
             {plan.buscado && conservados > 0 && "Suelta algún plato fijado y arma otro menú. También puedes "}
             {plan.buscado && conservados === 0 && "Puedes "}
-            {prefs.conSopa ? "quitar la sopa o " : ""}
+            {prefs.comidas === "ambos" ? "elegir solo una comida, " : ""}
+            {tiposDe(prefs).includes("sopa") ? "quitar la sopa o " : ""}
             {prefs.dias === 7 ? "elegir menos días" : "subir el presupuesto"} en{" "}
             <Link href="/ajustes" className={ENLACE}>
               Ajustes

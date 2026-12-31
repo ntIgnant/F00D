@@ -12,8 +12,8 @@ import { TicketPlato } from "@/components/ticket";
 import { guardar, useEstado } from "@/lib/almacen";
 import type { Receta } from "@/lib/datos";
 import { motivos } from "@/lib/filtros";
-import { DIAS, NOMBRE_EQUIPO, NOMBRE_REGION, enumerar } from "@/lib/formato";
-import { caloriasPorPorcion, costoPlato, lugaresDe } from "@/lib/menu";
+import { DIAS, NOMBRE_EQUIPO, NOMBRE_REGION, TEXTO_LLEVAR, enumerar } from "@/lib/formato";
+import { costoPlato, lugaresDe, nutricionPorPorcion } from "@/lib/menu";
 import { escalarPaso } from "@/lib/pasos";
 import { cocinar, estaCocinado } from "@/lib/semana";
 
@@ -47,7 +47,7 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
       </div>
       <p className="mt-3 max-w-[60ch]">{r.descripcion}</p>
       <p className="mt-2 text-tinta-suave">
-        {r.minutos} min, {NOMBRE_REGION[r.region]}, unas {caloriasPorPorcion(r)} kcal por porción
+        {r.minutos} min, {NOMBRE_REGION[r.region]}
         {r.equipo.length > 0 && `. Necesitas ${enumerar(r.equipo.map((e) => NOMBRE_EQUIPO[e].toLowerCase()))}`}
       </p>
       {problemas && problemas.comida.length + problemas.cocina.length > 0 && (
@@ -80,8 +80,9 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
           </div>
           <TicketPlato completo resaltar titulo={r.nombre} costo={costo} personas={personas} />
           <p className="mt-3 text-base text-tinta-suave">
-            Cuenta solo la parte que usa la receta; en la tienda pagas paquetes completos. Las calorías son aproximadas.
+            Cuenta solo la parte que usa la receta; en la tienda pagas paquetes completos.
           </p>
+          <TablaNutricion r={r} />
         </section>
         <section aria-labelledby="preparacion">
           <h2 id="preparacion" className="text-2xl leading-tight font-bold">
@@ -102,6 +103,19 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
               </li>
             ))}
           </ol>
+          {!r.probada && (
+            <p className="mt-6 border-l-4 border-corte pl-4 text-base text-tinta-suave">
+              Todavía no hemos cocinado esta receta. Las cantidades y los tiempos pueden necesitar ajustes.
+            </p>
+          )}
+          {r.tipo !== "merienda" && (
+            <section aria-labelledby="llevar" className="mt-10">
+              <h2 id="llevar" className="text-2xl leading-tight font-bold">
+                Para llevar
+              </h2>
+              <p className="mt-2 max-w-[60ch]">{TEXTO_LLEVAR[r.llevar]}</p>
+            </section>
+          )}
           <section aria-labelledby="notas" className="mt-10">
             <label id="notas" htmlFor="nota" className="text-2xl leading-tight font-bold">
               Tus notas
@@ -133,6 +147,29 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
       )}
       <Aviso texto={aviso} alCerrar={() => setAviso("")} />
     </article>
+  );
+}
+
+function TablaNutricion({ r }: { r: Receta }) {
+  const n = nutricionPorPorcion(r);
+  const valores = [["Calorías", `${n.kcal} kcal`], ["Proteína", `${n.proteina} g`], ["Carbohidratos", `${n.carbohidratos} g`], ["Grasa", `${n.grasa} g`]];
+  return (
+    <section aria-labelledby="nutricion" className="mt-8">
+      <h2 id="nutricion" className="text-2xl leading-tight font-bold">
+        Por porción
+      </h2>
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 rounded-[8px] bg-papel px-4 py-2">
+        {valores.map(([nombre, valor]) => (
+          <div key={nombre} className="py-2">
+            <dt className="text-base text-tinta-suave">{nombre}</dt>
+            <dd className="text-xl font-bold">{valor}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-base text-tinta-suave">
+        Valores aproximados, según la tabla de alimentos del Departamento de Agricultura de Estados Unidos (USDA).
+      </p>
+    </section>
   );
 }
 

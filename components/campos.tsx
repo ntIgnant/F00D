@@ -134,7 +134,38 @@ export function CampoDias({ prefs, cambiar }: PropsCampo) {
   );
 }
 
+export function CampoComidas({ prefs, cambiar }: PropsCampo) {
+  return (
+    <Grupo titulo="Comidas" ayuda="Las meriendas son platos más livianos.">
+      <Opciones
+        nombre="comidas"
+        valor={prefs.comidas}
+        opciones={[["almuerzo", "Almuerzos"], ["merienda", "Meriendas"], ["ambos", "Las dos"]] as const}
+        alElegir={(comidas) => cambiar({ comidas })}
+      />
+    </Grupo>
+  );
+}
+
+export function CampoLlevar({ prefs, cambiar }: PropsCampo) {
+  if (prefs.comidas === "merienda") return null;
+  return (
+    <Grupo titulo="¿Dónde almuerzas?" ayuda="Si lo llevas, elegimos platos que aguantan bien el viaje.">
+      <Opciones
+        nombre="llevar"
+        valor={prefs.llevar}
+        opciones={[["casa", "En casa"], ["microondas", "Fuera, con microondas"], ["frio", "Fuera, sin microondas"]] as const}
+        alElegir={(llevar) => cambiar({ llevar })}
+      />
+      {prefs.llevar === "frio" && (
+        <p className="mt-3 text-base">Son platos que se comen fríos, así que esta semana va sin sopa.</p>
+      )}
+    </Grupo>
+  );
+}
+
 export function CampoSopa({ prefs, cambiar }: PropsCampo) {
+  if (prefs.comidas === "merienda" || prefs.llevar === "frio") return null;
   return (
     <Interruptor
       marcado={prefs.conSopa}
