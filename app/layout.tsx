@@ -18,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="es-EC" className={`${texto.variable} ${ticket.variable}`}>
-      <body className="min-h-dvh pb-20 font-sans text-[1.0625rem] leading-normal antialiased sm:pb-0">
+      <body className="min-h-dvh pb-24 font-sans text-[1.0625rem] leading-normal antialiased md:pb-0">
         <Navegacion />
         <main>{children}</main>
       </body>

@@ -2,30 +2,70 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Aviso } from "@/components/aviso";
+import { BotonFavorito } from "@/components/datos-plato";
 import { FotoPlato } from "@/components/foto-plato";
-import { BOTON } from "@/components/sin-menu";
+import { ModoCocina } from "@/components/modo-cocina";
+import { BOTON, BOTON_PRINCIPAL, ENLACE } from "@/components/sin-menu";
+import { PonerEnSemana } from "@/components/tarjeta-receta";
 import { TicketPlato } from "@/components/ticket";
-import { useEstado } from "@/lib/almacen";
+import { guardar, useEstado } from "@/lib/almacen";
 import type { Receta } from "@/lib/datos";
-import { NOMBRE_REGION } from "@/lib/formato";
-import { caloriasPorPorcion, costoPlato } from "@/lib/menu";
+import { motivos } from "@/lib/filtros";
+import { DIAS, NOMBRE_EQUIPO, NOMBRE_REGION, enumerar } from "@/lib/formato";
+import { caloriasPorPorcion, costoPlato, lugaresDe } from "@/lib/menu";
 import { escalarPaso } from "@/lib/pasos";
+import { cocinar, estaCocinado } from "@/lib/semana";
 
 export function DetalleReceta({ receta: r }: { receta: Receta }) {
   const estado = useEstado();
   const [elegidas, setElegidas] = useState<number | null>(null);
+  const [cocinando, setCocinando] = useState(false);
+  const [aviso, setAviso] = useState("");
   const personas = elegidas ?? estado?.prefs.personas ?? r.porciones;
   const factor = personas / r.porciones;
   const costo = costoPlato(r, { personas, basicosEnCasa: estado?.prefs.basicosEnCasa ?? true });
 
+  const problemas = estado ? motivos(r, estado.prefs) : null;
+  const plan = estado?.plan;
+  const enSemana = plan ? lugaresDe(plan).filter((x) => x.id === r.id) : [];
+  const pendiente = plan && enSemana.find((x) => !estaCocinado(plan, x.lugar));
+
+  function marcarCocinado() {
+    if (!estado || !plan || !pendiente) return;
+    guardar(cocinar({ plan, despensa: estado.despensa }, pendiente.lugar, personas));
+    setCocinando(false);
+    setAviso(`${r.nombre} del ${DIAS[pendiente.dia]!.toLowerCase()}, cocinado.`);
+  }
+
   return (
-    <article className="mx-auto max-w-5xl px-5 pt-8 pb-12 lg:pt-12">
-      <FotoPlato receta={r} principal />
-      <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">{r.nombre}</h1>
+    <article className="mx-auto max-w-5xl px-5 pt-6 pb-12 lg:pt-10">
+      <FotoPlato receta={r} principal className="mb-5" />
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">{r.nombre}</h1>
+        <BotonFavorito r={r} className="border border-borde bg-papel" />
+      </div>
       <p className="mt-3 max-w-[60ch]">{r.descripcion}</p>
       <p className="mt-2 text-tinta-suave">
         {r.minutos} min, {NOMBRE_REGION[r.region]}, unas {caloriasPorPorcion(r)} kcal por porción
+        {r.equipo.length > 0 && `. Necesitas ${enumerar(r.equipo.map((e) => NOMBRE_EQUIPO[e].toLowerCase()))}`}
       </p>
+      {problemas && problemas.comida.length + problemas.cocina.length > 0 && (
+        <p className="mt-3 border-l-4 border-rojo bg-papel px-4 py-3 font-bold">
+          No va con tus ajustes: {enumerar([...problemas.comida, ...problemas.cocina])}.
+        </p>
+      )}
+      {enSemana.length > 0 && (
+        <p className="mt-3">
+          En tu semana: {enumerar(enSemana.map((x) => `${DIAS[x.dia]!.toLowerCase()}${estaCocinado(plan!, x.lugar) ? " (cocinado)" : ""}`))}.
+        </p>
+      )}
+      <div className="no-imprimir mt-5 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={() => setCocinando(true)} className={`${BOTON_PRINCIPAL} w-full sm:w-auto`}>
+          Empezar a cocinar
+        </button>
+        <PonerEnSemana r={r} alAvisar={setAviso} />
+      </div>
       <div className="mt-8 grid gap-10 lg:grid-cols-[24rem_1fr] lg:gap-14">
         <section aria-labelledby="ingredientes">
           <h2 id="ingredientes" className="text-2xl leading-tight font-bold">
@@ -62,11 +102,36 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
               </li>
             ))}
           </ol>
-          <Link href="/menu" className="mt-8 inline-flex min-h-11 items-center font-bold text-azul underline underline-offset-4">
-            Volver al menú
+          <section aria-labelledby="notas" className="mt-10">
+            <label id="notas" htmlFor="nota" className="text-2xl leading-tight font-bold">
+              Tus notas
+            </label>
+            <textarea
+              id="nota"
+              rows={4}
+              maxLength={2000}
+              disabled={!estado}
+              value={estado?.notas[r.id] ?? ""}
+              onChange={(e) => {
+                const { [r.id]: _, ...otras } = estado!.notas;
+                guardar({ notas: e.target.value ? { ...otras, [r.id]: e.target.value } : otras });
+              }}
+              aria-describedby="ayuda-nota"
+              className="mt-3 block w-full rounded-[4px] border border-borde bg-papel p-3"
+            />
+            <p id="ayuda-nota" className="mt-1 text-base text-tinta-suave">
+              Se guardan solas en este navegador.
+            </p>
+          </section>
+          <Link href="/menu" className={`${ENLACE} mt-8 inline-flex min-h-11 items-center`}>
+            Ir a tu semana
           </Link>
         </section>
       </div>
+      {cocinando && (
+        <ModoCocina r={r} personas={personas} alCocinar={pendiente ? marcarCocinado : undefined} alCerrar={() => setCocinando(false)} />
+      )}
+      <Aviso texto={aviso} alCerrar={() => setAviso("")} />
     </article>
   );
 }

@@ -2,7 +2,9 @@
 
 import { type ReactNode, useSyncExternalStore } from "react";
 import type { Precio } from "@/lib/datos";
-import { DIAS_VIGENCIA_PRECIO, dolares, fechaCorta, hoyEnEcuador, medidaCocina, monto, precioVencido } from "@/lib/formato";
+import {
+  DIAS_VIGENCIA_PRECIO, dolares, enumerar, fechaCorta, hoyEnEcuador, medidaCocina, monto, precioVencido,
+} from "@/lib/formato";
 import type { Compra, CostoPlato, LineaPlato } from "@/lib/menu";
 
 const sinSuscripcion = () => () => {};
@@ -126,19 +128,56 @@ function Producto({ l, enCasa }: { l: LineaPlato; enCasa?: boolean }) {
   );
 }
 
-export function enumerar(cosas: readonly string[]): string {
-  return new Intl.ListFormat("es", { type: "conjunction" }).format(cosas);
-}
-
-/** Por qué la compra cuesta más que los platos. Las tres cifras cuadran: usado + sobrante = total. */
+/** Por qué la compra cuesta más que los platos. Las cifras cuadran: usado + sobrante = total. */
 export function Explicacion({ compra: c }: { compra: Compra }) {
   if (c.centavosTotal === 0) return null;
   return (
-    <p className="mt-4">
-      Tus platos usan <strong>{dolares(c.centavosUsados)}</strong>. La compra cuesta <strong>{dolares(c.centavosTotal)}</strong>{" "}
-      porque los paquetes vienen completos; te sobran <strong>{dolares(c.centavosSobrantes)}</strong> en productos.
-      {c.yaTengo.length > 0 &&
-        ` No contamos ${c.yaTengo.length === 1 ? "el producto que ya tienes" : `los ${c.yaTengo.length} productos que ya tienes`}.`}
+    <p>
+      Tus platos usan <strong>{dolares(c.centavosUsados)}</strong>
+      {c.centavosDespensa > 0 && " de lo que compras"}. La compra cuesta <strong>{dolares(c.centavosTotal)}</strong> porque
+      los paquetes vienen completos; te sobran <strong>{dolares(c.centavosSobrantes)}</strong> en productos.
+      {c.centavosDespensa > 0 && (
+        <>
+          {" "}
+          Además usas <strong>{dolares(c.centavosDespensa)}</strong> de tu despensa, que no se pagan otra vez.
+        </>
+      )}
     </p>
+  );
+}
+
+/** Cuentas de la semana: lo que usan los platos, lo que sale de la despensa, lo que sobra y lo que se paga. */
+export function TicketSemana({ compra, presupuesto }: { compra: Compra; presupuesto: number }) {
+  const diferencia = presupuesto - compra.centavosTotal;
+  const lineas = compra.secciones.flatMap((s) => s.lineas);
+  return (
+    <Ticket>
+      <div key={compra.centavosTotal} className="imprimiendo">
+        <h2 className="font-bold">Cuentas de la semana</h2>
+        <dl className="mt-2 border-t-2 border-dashed border-corte pt-2">
+          <Renglon nombre="Lo que usan tus platos" valor={monto(compra.centavosUsados + compra.centavosDespensa)} />
+          {compra.centavosDespensa > 0 && <Renglon nombre="De tu despensa" valor={`−${monto(compra.centavosDespensa)}`} />}
+          <Renglon nombre="Lo que te sobra" valor={monto(compra.centavosSobrantes)} />
+        </dl>
+        <dl className="mt-2 border-t-2 border-tinta pt-2">
+          <Renglon fuerte nombre="Total, estimado" valor={dolares(compra.centavosTotal)} />
+          <Renglon nombre="Tu presupuesto" valor={monto(presupuesto)} />
+          <Renglon
+            fuerte
+            alerta={diferencia < 0}
+            nombre={diferencia < 0 ? "Te faltan" : "Te quedan"}
+            valor={monto(Math.abs(diferencia))}
+          />
+        </dl>
+        <div className="mt-2">
+          {compra.enCasa.length > 0 && (
+            <p className="text-[0.8125rem] text-tinta-suave">
+              Sin básicos: {enumerar(compra.enCasa.map((l) => l.ingrediente.nombre.toLowerCase()))}
+            </p>
+          )}
+          <Fuente precios={lineas.map((l) => l.precio)} />
+        </div>
+      </div>
+    </Ticket>
   );
 }

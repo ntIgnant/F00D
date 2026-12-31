@@ -1,8 +1,10 @@
 import Image from "next/image";
 import type { Receta } from "@/lib/datos";
 
+type Props = { receta: Receta; principal?: boolean; className?: string };
+
 /** Mientras un plato no tenga foto propia no se muestra nada en su lugar. */
-export function FotoPlato({ receta: { foto }, principal }: { receta: Receta; principal?: boolean }) {
+export function FotoPlato({ receta: { foto }, principal, className = "" }: Props) {
   if (!foto) return null;
   return (
     <Image
@@ -12,7 +14,7 @@ export function FotoPlato({ receta: { foto }, principal }: { receta: Receta; pri
       height={foto.alto}
       sizes="(min-width: 1024px) 40rem, 100vw"
       loading={principal ? "eager" : "lazy"}
-      className="mb-4 aspect-[3/2] w-full object-cover"
+      className={`aspect-[3/2] w-full object-cover ${className}`}
     />
   );
 }

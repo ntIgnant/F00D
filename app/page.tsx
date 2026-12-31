@@ -1,5 +1,5 @@
-import { FormularioPreferencias } from "@/components/formulario-preferencias";
+import { Portada } from "@/components/portada";
 
 export default function Inicio() {
-  return <FormularioPreferencias />;
+  return <Portada />;
 }

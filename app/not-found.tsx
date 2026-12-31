@@ -7,11 +7,11 @@ export default function NoEncontrada() {
       <p className="mt-3">
         Puede que el enlace esté incompleto. Vuelve a{" "}
         <Link href="/menu" className="font-bold text-azul underline underline-offset-4">
-          tu menú
+          tu semana
         </Link>{" "}
-        o empieza en{" "}
-        <Link href="/" className="font-bold text-azul underline underline-offset-4">
-          Preferencias
+        o mira todas las{" "}
+        <Link href="/recetas" className="font-bold text-azul underline underline-offset-4">
+          recetas
         </Link>
         .
       </p>
