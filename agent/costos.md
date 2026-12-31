@@ -40,7 +40,7 @@ El motivo principal para no usar IA en el MVP es la fiabilidad de cantidades y c
 ## Costos que no son servicios
 
 - **Actualizar precios:** el mayor costo recurrente será el tiempo. Revisar 120 ingredientes a 1 minuto cada uno toma unas 2 horas por ronda (supuesto sin medir).
-- **Revisar recetas:** una lectura de los 40 platos antes de lanzar.
+- **Revisar recetas:** una lectura de los 89 platos antes de lanzar.
 
 ## Por investigar
 

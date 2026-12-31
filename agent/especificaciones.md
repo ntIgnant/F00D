@@ -1,6 +1,6 @@
 # Especificaciones del MVP
 
-Última actualización: 2027-01-01. Estado: aprobadas por el dueño y construidas en la rama `mvp`, incluidas las mejoras del 2026-12-31. La sección "Paridad con Pimzi" (2027-01-01) amplía el MVP y prevalece donde contradiga lo anterior.
+Última actualización: 2027-01-01. Estado: aprobadas por el dueño y construidas en la rama `mvp`, incluidas las mejoras del 2026-12-31. La sección "Paridad con Pimzi" (2027-01-01) amplía el MVP y prevalece donde contradiga lo anterior; sus fases A y B están construidas en local.
 
 ## Decisiones
 
@@ -10,8 +10,8 @@
 
 ## Alcance
 
-- Almuerzos para 5 o 7 días, para 1 a 6 personas, con sopa opcional.
-- 40 recetas (16 sopas y 24 segundos) de Costa, Sierra y Amazonía, escritas por el agente y pendientes de revisión del dueño.
+- Almuerzos, meriendas o ambos, para 5 o 7 días y de 1 a 6 personas, con sopa opcional en el almuerzo.
+- 89 recetas (25 sopas, 44 segundos y 20 meriendas) de Costa, Sierra y Amazonía, escritas por el agente y pendientes de revisión del dueño.
 - La región es una preferencia: da prioridad a sus platos, no excluye los demás.
 - Alimentos que se evitan: cerdo, res, pollo, pescado, mariscos, lácteos, huevo, maní y gluten. Estos sí excluyen recetas.
 - Precios de Tía, siempre con fuente y fecha. "Estimado" queda para el total y el costo por plato; en cada producto va "Precio en tia.com.ec, visto el…".
@@ -20,10 +20,15 @@
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Preferencias y botón para armar el menú |
-| `/menu` | Platos por día, costo por plato, total y cambio de plato |
-| `/receta/[id]` | Ingredientes según las personas, pasos, tiempo y calorías |
-| `/lista` | Compras por sección, casillas y total por paquetes |
+| `/` | Portada con el precio de un plato y un botón. Con menú guardado, pasa a `/menu` |
+| `/empezar` | Cuestionario de cinco pasos |
+| `/menu` | Semana: presupuesto y avance fijos arriba, tarjeta por plato, cambio de plato, otro menú y otra semana |
+| `/lista` | Compras por sección, casillas, "Ya lo tengo" y total por paquetes |
+| `/recetas` | Todas las recetas, con buscador y filtros; poner un plato en un día |
+| `/receta/[id]` | Ticket según las personas, pasos, modo cocina, macros, para llevar y notas |
+| `/despensa` | Productos que hay en casa, con cantidad editable |
+| `/favoritos` | Platos guardados |
+| `/ajustes` | Todas las preferencias y borrar mis datos |
 
 ## Reglas de cálculo
 
@@ -34,7 +39,7 @@
 5. Los frescos llevan subtotal propio, porque mucha gente los compra en el mercado.
 6. Un plato no se repite en la semana, salvo que las restricciones no dejen suficientes; en ese caso se avisa.
 7. Si ningún menú encontrado entra en el presupuesto, se muestra el más barato encontrado y cuánto falta.
-8. Las calorías se calculan con valores aproximados por ingrediente.
+8. Las calorías y los macros suman los ingredientes crudos con valores del USDA; ver "Decisiones al construir A y B".
 
 ## Mejoras aprobadas el 2026-12-31
 
@@ -50,7 +55,7 @@ Salen del análisis de Pimzi en [referencias.md](referencias.md). Construidas el
 
 **2. Explicación con cifras.** En el menú y en la lista, mostrar "Tus platos usan $X. La compra cuesta $Y porque los paquetes vienen completos; te sobran $Z en productos". Los tres valores deben cuadrar: X + Z = Y, con el mismo criterio de básicos.
 
-**3. Ya lo tengo.** Quita el producto del total y lo pasa a una sección aparte, desde donde se puede devolver. Es distinto de la casilla, que marca lo que ya se compró y no cambia el total. Se guarda en el navegador y se borra al armar otro menú; recordarlo entre semanas queda para después.
+**3. Ya lo tengo.** Quita el producto del total y lo pasa a una sección aparte, desde donde se puede devolver. Es distinto de la casilla, que marca lo que ya se compró y no cambia el total. Se guarda en el navegador. Desde el 2027-01-01 agrega el producto a la despensa y se recuerda entre semanas.
 
 **4. Fijar.** Cada plato, sopa o segundo, se fija por separado. "Armar otro menú" conserva los fijados en su día y cambia los demás. "Cambiar plato" se desactiva en los fijados, indicando por qué. Si todos están fijados, avisar en vez de regenerar. Si cambian las preferencias y un plato fijado deja de estar permitido, se suelta y se avisa: los alimentos que se evitan siempre mandan.
 
@@ -77,7 +82,7 @@ Para una persona, el sobrante de frescos sigue siendo alto: cerca de 40 % de la 
 
 - **Sobrantes:** de los 24 menús que ya se calculan, se elige el de menos sobrante entre los que están a 2 puntos del mejor y tienen al menos la misma variedad de proteínas. Se descartó restarlo directamente del puntaje, porque reducía la variedad en algunos casos.
 - **Cifras:** los centavos se redondean por producto y por plato. X + Z = Y cuadra siempre; la suma de los tickets de plato puede diferir de X en uno o dos centavos.
-- **"Ya lo tengo":** baja también el total del menú, para que las dos pantallas digan lo mismo, y cuenta al cambiar un plato. El costo de cada plato no cambia.
+- **"Ya lo tengo"** (ampliado por la despensa): baja también el total del menú, para que las dos pantallas digan lo mismo, y cuenta al cambiar un plato. El costo de cada plato no cambia.
 - **"Armar otro menú"** procura no repetir los platos del anterior, y avisa si no encuentra uno distinto que convenga más.
 - **Preferencias:** volver a armar la semana desde ahí también conserva los fijados. Se sueltan, con aviso, si contienen algo que se evita, si se quita la sopa o si su día ya no existe.
 - **Guardado:** se mantiene la clave `f00d:v1`. Los campos nuevos tienen valor por defecto, así que los menús anteriores se abren.
@@ -90,6 +95,8 @@ Para una persona, el sobrante de frescos sigue siendo alto: cerca de 40 % de la 
 Se toma la estructura: secciones, orden de la información y funciones. No se toman su nombre, logo, textos, fotos, recetas, código, datos ni su combinación de colores, tipografías y toldo. La identidad sigue siendo ticket de caja.
 
 ### Fase A: estructura y funciones, sin cuentas
+
+**Estado:** A1 a A9 construidas y probadas el 2027-01-01.
 
 **Navegación:** cinco secciones, abajo en el celular y arriba en escritorio: Semana (`/menu`), Compras (`/lista`), Recetas (`/recetas`), Despensa (`/despensa`) y Favoritos (`/favoritos`). Ajustes (`/ajustes`) se abre desde la cabecera. Las rutas que ya existen se conservan.
 
@@ -115,6 +122,8 @@ Reglas:
 
 ### Fase B: más contenido
 
+**Estado:** B1 a B4 construidas y probadas el 2027-01-01. Ninguna receta se ha cocinado.
+
 | # | Tema | Alcance |
 |---|---|---|
 | B1 | Recetas | De 40 a 80 o más, ecuatorianas y escritas desde cero, solo con ingredientes que ya tienen precio. Quedan marcadas como no cocinadas |
@@ -131,6 +140,43 @@ Reglas:
 | Pago | Decidir modelo y precio; cuenta en una pasarela que pague en Ecuador. Reemplazaría la decisión de lanzar gratis |
 | Fotos | Las 5 primeras, tomadas por el dueño, y el origen de las demás |
 
+### Decisiones al construir A y B
+
+Tomadas por el agente; el dueño puede cambiarlas.
+
+**Despensa y cocinado**
+
+- La compra de la semana se calcula con la despensa actual más lo que ya restaron los platos cocinados. Así, marcar un plato como cocinado no cambia la lista ni el total.
+- Cada plato cocinado guarda cuánto restó de cada producto. Al desmarcarlo se devuelve justo eso, aunque hayan cambiado las personas o la despensa.
+- Cocinar resta de lo que hay en la despensa. Lo recién comprado no entra solo; por eso, si la despensa está vacía, no resta nada.
+- El ticket de la semana muestra lo que usan los platos, menos la despensa, más lo que sobra. En el texto, "tus platos usan $X de lo que compras": X + Z = Y sigue cuadrando.
+- "Ya lo tengo" agrega la cantidad que falta para la semana. "Ya no lo tengo" quita el producto entero de la despensa.
+- "Empezar otra semana" lista lo que sobraría de lo marcado como comprado, sin nada preseleccionado. Solo entra a la despensa lo que la persona marque.
+
+**Menú y filtros**
+
+- Un plato cocinado no se cambia ni se regenera. Si se empieza a evitar un alimento que lleva, se quita de la semana y se avisa.
+- El tiempo y el equipo no quitan un plato fijado o cocinado; los alimentos que se evitan, la dieta y los ingredientes que no gustan, sí.
+- A mano no se puede poner un plato que lleve algo que se evita; la app dice por qué. Si ya está en otro día, los dos se intercambian. El plato puesto queda fijado.
+- Guardar Ajustes conserva el menú y cambia solo lo que ya no cumple. Si no queda ningún plato posible, no guarda y dice qué filtro limita más.
+- "El menú más barato que encontramos" solo aparece si el menú salió completo de la búsqueda; después de un cambio a mano ya no sería cierto.
+- Favoritos: +1,5 puntos al armar el menú, menos que los 4 que se restan por repetir la semana anterior.
+- Los productos procesados dudosos se marcan con el alérgeno: pan de molde (lácteos), tallarín (huevo) y salchicha de pollo (cerdo).
+
+**Meriendas y para llevar**
+
+- La merienda tiene recetas propias, de 230 a 560 kcal, y no se mezcla con los segundos.
+- Llevar el almuerzo no limita la merienda. Sin microondas no hay sopa, y quedan 8 segundos fríos.
+
+**Macros**
+
+- Fuente: USDA FoodData Central, SR Legacy, de dominio público. Cada ingrediente guarda el código `fdc` del alimento más parecido; no son valores de la marca de Tía.
+- Los gramos por pieza o atado y la parte comestible (hueso, cáscara) son estimaciones del agente.
+- Se cuenta todo el aceite de freír y no se descuentan pérdidas al cocinar, así que las frituras salen algo altas.
+- Las calorías de las recetas anteriores cambiaron un poco: ahora usan la misma fuente. El verde tenía el valor del maduro.
+
+**Rendimiento:** armar un menú toma unos 100 ms en una computadora, y 250 ms con las dos comidas y siete días. No se ha medido en un celular.
+
 ## Datos
 
 - `data/ingredientes.json`, `data/precios-tia.json` y `data/recetas.json`, validados con Zod en las pruebas.
@@ -139,7 +185,7 @@ Reglas:
 
 ## Pendiente antes de lanzar
 
-- Revisión de las 40 recetas por el dueño: cantidades, pasos y autenticidad. No se han cocinado.
+- Revisión de las 89 recetas por el dueño: cantidades, pasos y autenticidad. No se han cocinado; al confirmar una, poner `probada: true` en sus datos y desaparece el aviso.
 - Autorización de Tía o consulta legal sobre el uso de sus precios y su nombre.
 - Repetir la consulta de precios en enero de 2027, por posibles ofertas navideñas, y definir cada cuánto se actualizan.
 - Plátano maduro no aparece en Tía; camote y albahaca no tienen una presentación confirmada.

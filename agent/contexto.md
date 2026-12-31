@@ -107,7 +107,7 @@ Términos: [Supermaxi](https://www.supermaxi.com/terminos-y-condiciones), [Akí]
 
 Tareas del dueño:
 
-- Revisar las 40 recetas; ninguna se ha cocinado todavía.
+- Revisar las 89 recetas; ninguna se ha cocinado todavía.
 - Consultar con un abogado sobre Tía.
 - Elegir el nombre definitivo, buscarlo en SENADI y comprar el dominio.
 - Conseguir las fotos de los 5 platos elegidos.

@@ -11,7 +11,7 @@
 | Estilos | Tailwind CSS | Rápido para una interfaz pensada primero para el celular |
 | Validación | Zod | Detecta recetas con ingredientes inexistentes o precios mal escritos |
 | Pruebas | Vitest | Cubre el algoritmo del menú y los totales de la lista |
-| Datos | Archivos en el repo | Unos 120 ingredientes y 40 recetas no necesitan base de datos |
+| Datos | Archivos en el repo | Unos 120 ingredientes y 89 recetas no necesitan base de datos |
 | Datos del usuario | `localStorage` | Sin cuentas ni datos personales en un servidor |
 | Hosting | Vercel | Despliegue directo para Next.js |
 
@@ -21,7 +21,7 @@ Versiones publicadas en npm el 2026-12-23: Next.js 16.5.3, React 19.3.1, TypeScr
 
 - **Ingrediente:** nombre, sección, unidad base y si es fresco.
 - **Precio:** ingrediente, supermercado, presentación (por ejemplo, 500 g), precio en USD, enlace y fecha de consulta.
-- **Receta:** nombre, tipo (sopa o segundo), región, porciones, tiempo, ingredientes con cantidad, pasos y calorías aproximadas.
+- **Receta:** nombre, tipo (sopa, segundo o merienda), región, porciones, tiempo, ingredientes con cantidad, pasos, equipo, si se puede llevar y si alguien la probó.
 - **Plan semanal:** preferencias y platos elegidos por día.
 
 El precio va separado del ingrediente para poder agregar otro supermercado sin tocar las recetas.
