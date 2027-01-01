@@ -2,6 +2,7 @@
   {
     "id": "locro-papa",
     "nombre": "Locro de papa",
+    "ingredientePrincipal": "papa-chola",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -63,6 +64,7 @@
   {
     "id": "sopa-quinua",
     "nombre": "Sopa de quinua",
+    "ingredientePrincipal": "quinua",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -132,6 +134,7 @@
   {
     "id": "aguado-pollo",
     "nombre": "Aguado de pollo",
+    "ingredientePrincipal": "pollo-presas",
     "tipo": "sopa",
     "region": "costa",
     "porciones": 4,
@@ -201,6 +204,7 @@
   {
     "id": "caldo-bolas-verde",
     "nombre": "Caldo de bolas de verde",
+    "ingredientePrincipal": "platano-verde",
     "tipo": "sopa",
     "region": "costa",
     "porciones": 4,
@@ -287,6 +291,7 @@
   {
     "id": "sopa-lenteja",
     "nombre": "Sopa de lenteja",
+    "ingredientePrincipal": "lenteja",
     "tipo": "sopa",
     "region": "nacional",
     "porciones": 4,
@@ -352,6 +357,7 @@
   {
     "id": "crema-zapallo",
     "nombre": "Crema de zapallo",
+    "ingredientePrincipal": "zapallo",
     "tipo": "sopa",
     "region": "nacional",
     "porciones": 4,
@@ -415,6 +421,7 @@
   {
     "id": "repe",
     "nombre": "Repe lojano",
+    "ingredientePrincipal": "platano-verde",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -472,6 +479,7 @@
   {
     "id": "arroz-cebada-cerdo",
     "nombre": "Sopa de arroz de cebada con cerdo",
+    "ingredientePrincipal": "cerdo-asadero",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -537,6 +545,7 @@
   {
     "id": "encebollado",
     "nombre": "Encebollado de albacora",
+    "ingredientePrincipal": "albacora",
     "tipo": "sopa",
     "region": "costa",
     "porciones": 4,
@@ -609,6 +618,7 @@
   {
     "id": "chupe-pescado",
     "nombre": "Chupe de pescado",
+    "ingredientePrincipal": "corvina",
     "tipo": "sopa",
     "region": "costa",
     "porciones": 4,
@@ -682,6 +692,7 @@
   {
     "id": "biche-pescado",
     "nombre": "Biche de pescado",
+    "ingredientePrincipal": "tilapia",
     "tipo": "sopa",
     "region": "costa",
     "porciones": 4,
@@ -755,6 +766,7 @@
   {
     "id": "caldo-pollo-fideo",
     "nombre": "Sopa de pollo con fideo",
+    "ingredientePrincipal": "pollo-presas",
     "tipo": "sopa",
     "region": "nacional",
     "porciones": 4,
@@ -811,6 +823,7 @@
   {
     "id": "menestron",
     "nombre": "Menestrón",
+    "ingredientePrincipal": "frejol-canario",
     "tipo": "sopa",
     "region": "nacional",
     "porciones": 4,
@@ -886,6 +899,7 @@
   {
     "id": "locro-acelga",
     "nombre": "Locro de acelga",
+    "ingredientePrincipal": "acelga",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -943,6 +957,7 @@
   {
     "id": "caldo-tilapia-yuca",
     "nombre": "Caldo de tilapia con yuca",
+    "ingredientePrincipal": "tilapia",
     "tipo": "sopa",
     "region": "amazonia",
     "porciones": 4,
@@ -999,6 +1014,7 @@
   {
     "id": "sopa-pollo-yuca",
     "nombre": "Sopa de pollo con yuca y verde",
+    "ingredientePrincipal": "pollo-presas",
     "tipo": "sopa",
     "region": "amazonia",
     "porciones": 4,
@@ -1059,6 +1075,7 @@
   {
     "id": "seco-pollo",
     "nombre": "Seco de pollo",
+    "ingredientePrincipal": "pollo-presas",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -1139,6 +1156,7 @@
   {
     "id": "seco-carne",
     "nombre": "Seco de carne",
+    "ingredientePrincipal": "res-estofado",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -1215,6 +1233,7 @@
   {
     "id": "menestra-lenteja-carne",
     "nombre": "Arroz con menestra y carne asada",
+    "ingredientePrincipal": "lenteja",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -1289,6 +1308,7 @@
   {
     "id": "llapingachos",
     "nombre": "Llapingachos con chorizo",
+    "ingredientePrincipal": "papa-chola",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -1364,6 +1384,7 @@
   {
     "id": "guatita",
     "nombre": "Guatita",
+    "ingredientePrincipal": "papa-chola",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -1450,6 +1471,7 @@
   {
     "id": "encocado-pescado",
     "nombre": "Encocado de pescado",
+    "ingredientePrincipal": "corvina",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -1524,6 +1546,7 @@
   {
     "id": "arroz-camaron",
     "nombre": "Arroz con camarón",
+    "ingredientePrincipal": "camaron",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -1593,6 +1616,7 @@
   {
     "id": "arroz-marinero",
     "nombre": "Arroz marinero",
+    "ingredientePrincipal": "mariscos",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -1662,6 +1686,7 @@
   {
     "id": "fritada-mote",
     "nombre": "Fritada con mote",
+    "ingredientePrincipal": "fritada-cerdo",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -1729,6 +1754,7 @@
   {
     "id": "churrasco",
     "nombre": "Churrasco ecuatoriano",
+    "ingredientePrincipal": "res-bistec",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -1799,6 +1825,7 @@
   {
     "id": "tallarin-pollo",
     "nombre": "Tallarín con pollo",
+    "ingredientePrincipal": "fideo-spaghetti",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -1867,6 +1894,7 @@
   {
     "id": "apanado-pollo",
     "nombre": "Apanado de pollo con ensalada",
+    "ingredientePrincipal": "pechuga-pollo",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -1940,6 +1968,7 @@
   {
     "id": "menestra-frejol-chuleta",
     "nombre": "Menestra de fréjol con chuleta",
+    "ingredientePrincipal": "frejol-rojo",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -2021,6 +2050,7 @@
   {
     "id": "tigrillo",
     "nombre": "Tigrillo",
+    "ingredientePrincipal": "platano-verde",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -2074,6 +2104,7 @@
   {
     "id": "cazuela-pescado",
     "nombre": "Cazuela de pescado",
+    "ingredientePrincipal": "corvina",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -2148,6 +2179,7 @@
   {
     "id": "mote-pillo",
     "nombre": "Mote pillo",
+    "ingredientePrincipal": "mote",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -2205,6 +2237,7 @@
   {
     "id": "maito-tilapia",
     "nombre": "Tilapia estilo maito",
+    "ingredientePrincipal": "tilapia",
     "tipo": "segundo",
     "region": "amazonia",
     "porciones": 4,
@@ -2267,6 +2300,7 @@
   {
     "id": "pollo-ayampaco",
     "nombre": "Pollo estilo ayampaco",
+    "ingredientePrincipal": "pechuga-pollo",
     "tipo": "segundo",
     "region": "amazonia",
     "porciones": 4,
@@ -2324,6 +2358,7 @@
   {
     "id": "tortillas-yuca",
     "nombre": "Tortillas de yuca con ensalada",
+    "ingredientePrincipal": "yuca",
     "tipo": "segundo",
     "region": "amazonia",
     "porciones": 4,
@@ -2382,6 +2417,7 @@
   {
     "id": "chaulafan",
     "nombre": "Chaulafán",
+    "ingredientePrincipal": "pechuga-pollo",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -2451,6 +2487,7 @@
   {
     "id": "ensalada-atun",
     "nombre": "Ensalada rusa con atún",
+    "ingredientePrincipal": "atun",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -2516,6 +2553,7 @@
   {
     "id": "menestra-negra-huevo",
     "nombre": "Menestra de fréjol negro con huevo",
+    "ingredientePrincipal": "frejol-negro",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -2592,6 +2630,7 @@
   {
     "id": "tortilla-espinaca",
     "nombre": "Tortilla de espinaca con arroz",
+    "ingredientePrincipal": "espinaca",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -2657,6 +2696,7 @@
   {
     "id": "cevichochos",
     "nombre": "Cevichochos",
+    "ingredientePrincipal": "chochos",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -2726,6 +2766,7 @@
   {
     "id": "sancocho-res",
     "nombre": "Sancocho de res",
+    "ingredientePrincipal": "res-estofado",
     "tipo": "sopa",
     "region": "costa",
     "porciones": 4,
@@ -2794,6 +2835,7 @@
   {
     "id": "sopa-haba",
     "nombre": "Sopa de habas con queso",
+    "ingredientePrincipal": "haba",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -2854,6 +2896,7 @@
   {
     "id": "crema-brocoli",
     "nombre": "Crema de brócoli",
+    "ingredientePrincipal": "brocoli",
     "tipo": "sopa",
     "region": "nacional",
     "porciones": 4,
@@ -2912,6 +2955,7 @@
   {
     "id": "sopa-fideo-queso",
     "nombre": "Sopa de fideo con papa y queso",
+    "ingredientePrincipal": "fideo-cabello",
     "tipo": "sopa",
     "region": "nacional",
     "porciones": 4,
@@ -2976,6 +3020,7 @@
   {
     "id": "sopa-garbanzo-espinaca",
     "nombre": "Sopa de garbanzo con espinaca",
+    "ingredientePrincipal": "garbanzo",
     "tipo": "sopa",
     "region": "nacional",
     "porciones": 4,
@@ -3035,6 +3080,7 @@
   {
     "id": "sopa-camaron-verde",
     "nombre": "Sopa de camarón con verde y maní",
+    "ingredientePrincipal": "camaron",
     "tipo": "sopa",
     "region": "costa",
     "porciones": 4,
@@ -3103,6 +3149,7 @@
   {
     "id": "timbushca",
     "nombre": "Timbushca",
+    "ingredientePrincipal": "res-estofado",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -3167,6 +3214,7 @@
   {
     "id": "sopa-avena-pollo",
     "nombre": "Sopa de avena con pollo",
+    "ingredientePrincipal": "avena",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -3227,6 +3275,7 @@
   {
     "id": "locro-zapallo-choclo",
     "nombre": "Locro de zapallo con choclo",
+    "ingredientePrincipal": "zapallo",
     "tipo": "sopa",
     "region": "sierra",
     "porciones": 4,
@@ -3287,6 +3336,7 @@
   {
     "id": "ensalada-quinua-pollo",
     "nombre": "Ensalada de quinua con pollo",
+    "ingredientePrincipal": "quinua",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -3351,6 +3401,7 @@
   {
     "id": "ensalada-fideo-atun",
     "nombre": "Ensalada de fideo con atún",
+    "ingredientePrincipal": "fideo-tornillo",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -3407,6 +3458,7 @@
   {
     "id": "ensalada-lenteja-huevo",
     "nombre": "Ensalada de lenteja con huevo",
+    "ingredientePrincipal": "lenteja",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -3471,6 +3523,7 @@
   {
     "id": "ensalada-garbanzo-queso",
     "nombre": "Ensalada de garbanzo con queso",
+    "ingredientePrincipal": "garbanzo",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -3533,6 +3586,7 @@
   {
     "id": "ensalada-papa-vainita",
     "nombre": "Ensalada de papa, vainita y huevo",
+    "ingredientePrincipal": "papa-chola",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -3589,6 +3643,7 @@
   {
     "id": "ensalada-frejol-choclo",
     "nombre": "Ensalada de fréjol negro y choclo",
+    "ingredientePrincipal": "frejol-negro",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -3655,6 +3710,7 @@
   {
     "id": "pollo-horno-papas",
     "nombre": "Pollo al horno con papas",
+    "ingredientePrincipal": "muslo-pollo",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -3729,6 +3785,7 @@
   {
     "id": "pescado-horno-verduras",
     "nombre": "Pescado al horno con verduras",
+    "ingredientePrincipal": "tilapia",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -3795,6 +3852,7 @@
   {
     "id": "estofado-carne-papas",
     "nombre": "Estofado de carne con papas",
+    "ingredientePrincipal": "res-estofado",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -3868,6 +3926,7 @@
   {
     "id": "pescado-sudado-yuca",
     "nombre": "Pescado sudado con yuca",
+    "ingredientePrincipal": "corvina",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -3933,6 +3992,7 @@
   {
     "id": "arroz-con-pollo",
     "nombre": "Arroz con pollo",
+    "ingredientePrincipal": "pechuga-pollo",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -4006,6 +4066,7 @@
   {
     "id": "chuleta-ensalada-papa",
     "nombre": "Chuleta con papa y ensalada",
+    "ingredientePrincipal": "chuleta-cerdo",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -4074,6 +4135,7 @@
   {
     "id": "bistec-salsa",
     "nombre": "Bistec de carne en salsa",
+    "ingredientePrincipal": "res-bistec",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -4134,6 +4196,7 @@
   {
     "id": "albondigas-salsa",
     "nombre": "Albóndigas en salsa de tomate",
+    "ingredientePrincipal": "res-molida",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -4207,6 +4270,7 @@
   {
     "id": "papas-salsa-mani",
     "nombre": "Papas con salsa de maní y huevo",
+    "ingredientePrincipal": "papa-chola",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -4271,6 +4335,7 @@
   {
     "id": "habas-choclo-papas",
     "nombre": "Habas, choclo y papas con queso",
+    "ingredientePrincipal": "haba",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -4331,6 +4396,7 @@
   {
     "id": "camaron-ajillo-patacones",
     "nombre": "Camarones al ajillo con patacones",
+    "ingredientePrincipal": "camaron",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -4396,6 +4462,7 @@
   {
     "id": "arroz-atun",
     "nombre": "Arroz con atún y verduras",
+    "ingredientePrincipal": "atun",
     "tipo": "segundo",
     "region": "nacional",
     "porciones": 4,
@@ -4464,6 +4531,7 @@
   {
     "id": "fideos-sardina",
     "nombre": "Fideos con sardina en salsa de tomate",
+    "ingredientePrincipal": "sardina",
     "tipo": "segundo",
     "region": "costa",
     "porciones": 4,
@@ -4528,6 +4596,7 @@
   {
     "id": "quinua-verduras-huevo",
     "nombre": "Quinua salteada con verduras y huevo",
+    "ingredientePrincipal": "quinua",
     "tipo": "segundo",
     "region": "sierra",
     "porciones": 4,
@@ -4596,6 +4665,7 @@
   {
     "id": "tortilla-papa",
     "nombre": "Tortilla de papa y cebolla",
+    "ingredientePrincipal": "huevo",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -4644,6 +4714,7 @@
   {
     "id": "bolon-queso",
     "nombre": "Bolón de verde con queso",
+    "ingredientePrincipal": "platano-verde",
     "tipo": "merienda",
     "region": "costa",
     "porciones": 4,
@@ -4688,6 +4759,7 @@
   {
     "id": "empanadas-verde",
     "nombre": "Empanadas de verde con queso",
+    "ingredientePrincipal": "platano-verde",
     "tipo": "merienda",
     "region": "costa",
     "porciones": 4,
@@ -4728,6 +4800,7 @@
   {
     "id": "sanduche-pollo",
     "nombre": "Sánduche de pollo",
+    "ingredientePrincipal": "pan-molde",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -4775,6 +4848,7 @@
   {
     "id": "sanduche-queso-tomate",
     "nombre": "Sánduche caliente de queso y tomate",
+    "ingredientePrincipal": "pan-molde",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -4814,6 +4888,7 @@
   {
     "id": "colada-avena-naranjilla",
     "nombre": "Colada de avena con naranjilla y tostadas",
+    "ingredientePrincipal": "avena",
     "tipo": "merienda",
     "region": "sierra",
     "porciones": 4,
@@ -4860,6 +4935,7 @@
   {
     "id": "morocho-leche",
     "nombre": "Morocho con leche",
+    "ingredientePrincipal": "morocho",
     "tipo": "merienda",
     "region": "sierra",
     "porciones": 4,
@@ -4900,6 +4976,7 @@
   {
     "id": "huevos-tomate-pan",
     "nombre": "Huevos revueltos con tomate y pan",
+    "ingredientePrincipal": "huevo",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -4947,6 +5024,7 @@
   {
     "id": "ensalada-pollo-aguacate",
     "nombre": "Ensalada tibia de pollo y aguacate",
+    "ingredientePrincipal": "aguacate",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -5002,6 +5080,7 @@
   {
     "id": "sopa-ligera-huevo",
     "nombre": "Sopa ligera de fideo y huevo",
+    "ingredientePrincipal": "huevo",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -5058,6 +5137,7 @@
   {
     "id": "tortillas-maiz-queso",
     "nombre": "Tortillas de maíz con queso",
+    "ingredientePrincipal": "harina-maiz",
     "tipo": "merienda",
     "region": "sierra",
     "porciones": 4,
@@ -5102,6 +5182,7 @@
   {
     "id": "choclo-queso",
     "nombre": "Choclo salteado con queso",
+    "ingredientePrincipal": "choclo",
     "tipo": "merienda",
     "region": "sierra",
     "porciones": 4,
@@ -5145,6 +5226,7 @@
   {
     "id": "patacones-queso",
     "nombre": "Patacones con queso y ensalada",
+    "ingredientePrincipal": "platano-verde",
     "tipo": "merienda",
     "region": "costa",
     "porciones": 4,
@@ -5197,6 +5279,7 @@
   {
     "id": "muchines-yuca",
     "nombre": "Muchines de yuca con queso",
+    "ingredientePrincipal": "yuca",
     "tipo": "merienda",
     "region": "costa",
     "porciones": 4,
@@ -5241,6 +5324,7 @@
   {
     "id": "fruta-avena",
     "nombre": "Fruta con avena tostada",
+    "ingredientePrincipal": "pina",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -5284,6 +5368,7 @@
   {
     "id": "crema-zanahoria",
     "nombre": "Crema ligera de zanahoria",
+    "ingredientePrincipal": "zanahoria",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -5338,6 +5423,7 @@
   {
     "id": "pollo-vainitas",
     "nombre": "Pollo salteado con vainitas",
+    "ingredientePrincipal": "pechuga-pollo",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -5393,6 +5479,7 @@
   {
     "id": "aguacate-atun",
     "nombre": "Aguacate relleno de atún",
+    "ingredientePrincipal": "aguacate",
     "tipo": "merienda",
     "region": "nacional",
     "porciones": 4,
@@ -5440,6 +5527,7 @@
   {
     "id": "chochos-tomate",
     "nombre": "Chochos con tomate y tostado",
+    "ingredientePrincipal": "chochos",
     "tipo": "merienda",
     "region": "sierra",
     "porciones": 4,
@@ -5491,6 +5579,7 @@
   {
     "id": "quinua-leche",
     "nombre": "Quinua con leche y canela",
+    "ingredientePrincipal": "quinua",
     "tipo": "merienda",
     "region": "sierra",
     "porciones": 4,

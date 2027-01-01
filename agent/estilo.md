@@ -15,7 +15,7 @@ La app muestra las cuentas claras: cada plato trae su ticket, con el precio de c
 | Token | Valor | Uso |
 |---|---|---|
 | `mostrador` | `#F3F5FA` | Fondo general |
-| `papel` | `#FFFFFF` | Menú lateral, tarjetas, tickets y formularios |
+| `papel` | `#FFFFFF` | Tarjetas, tickets y formularios |
 | `panel` | `#E3EAFB` | Opción activa del menú y espacio de la foto que falta |
 | `tinta` | `#14203A` | Texto principal |
 | `tinta-suave` | `#4A5670` | Texto secundario, fuentes y fechas |
@@ -35,11 +35,49 @@ La app muestra las cuentas claras: cada plato trae su ticket, con el precio de c
 
 Por ahora solo modo claro.
 
+## Más vida, sin fotos (2027-01-01)
+
+Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: por aplicar.** Prevalece sobre el resto de este documento.
+
+**Color por tipo de plato.** Cada plato tiene un color de fondo y una ilustración según su ingrediente principal:
+
+| Token | Valor | Ingrediente principal |
+|---|---|---|
+| `durazno` | `#F6B49B` | Fréjol, lenteja, garbanzo, carne de res |
+| `celeste` | `#8CCBEF` | Pescado, atún, camarón |
+| `hoja` | `#BFE0A0` | Zapallo, verduras, aguacate, verde |
+| `naranja` | `#FFC27A` | Pollo, huevo, queso |
+| `rosado` | `#F3B6CC` | Cerdo, fideo, fruta |
+| `arena` | `#E2D3B5` | Papa, yuca, choclo, mote, quinua, avena, pan |
+
+`tinta` supera 9:1 sobre los seis. Solo se usan en platos, portada y pantallas vacías; nunca en botones ni avisos.
+
+**Ilustraciones**
+
+- Unas 15, propias, en SVG: formas planas, grandes y recortadas por el borde, de 2 a 4 tonos y sin contorno, degradado ni cara. Un solo estilo para todas.
+- Muestran el **ingrediente**, no el plato terminado, para no prometer cómo queda.
+- Cada receta indica su ingrediente principal en los datos; no se adivina por el nombre. El mismo ingrediente se ve siempre igual.
+- Son decorativas para lectores de pantalla y no pasan por detrás del nombre.
+- Cuando un plato tenga foto, la foto reemplaza a la ilustración.
+
+**Marca y jerarquía**
+
+- Menú lateral en `azul` sólido con texto blanco; opción activa en `papel` con texto `azul`; buscador en `azul-oscuro`; contador de Compras sobre `resaltador`. El foco del teclado debe verse sobre el azul.
+- Nombre de la app y títulos en Archivo ancha y gruesa (ancho 110 a 118, peso 850). Texto normal sin cambios.
+- Tarjeta de presupuesto en `azul`, más ancha que la de compras, con el total sobre `resaltador`.
+- Tarjeta de plato: etiqueta del día en `tinta` sobre el color, nombre grande, y debajo el precio por persona en Space Mono de unos 25 px junto a las cuatro acciones. Después, tiempo, kcal y proteína. Las macros completas van en la receta.
+- Tarjetas blancas sin borde sobre el fondo gris, con esquinas de 20 px. Botones y campos con 12 px. Los tickets siguen con esquinas rectas.
+- Campos y casillas conservan su borde visible.
+
+**Portada:** fondo de color con ilustraciones grandes alrededor del ticket, título grande y un solo botón. Que no queden zonas vacías.
+
+**Movimiento:** breve, de 150 a 300 ms, y solo como respuesta a una acción: marcar un producto, guardar un favorito, cambiar un plato y completar la lista. Se desactiva con `prefers-reduced-motion`.
+
 ## Tipografía
 
 | Uso | Fuente | Detalle |
 |---|---|---|
-| Títulos | Archivo 700 | 28 a 36 px en celular, interlineado 1,1 |
+| Títulos | Archivo ancha 850 | 28 a 36 px en celular, interlineado 1,1 |
 | Texto y botones | Archivo 400 y 700 | 16 a 18 px, interlineado 1,5 |
 | Tickets y precios | Space Mono 400 y 700 | 14 a 16 px, 13 px como mínimo |
 
@@ -48,7 +86,7 @@ Por ahora solo modo claro.
 
 ## Formas
 
-- Esquinas: 4 px en botones y campos, 0 en tickets.
+- Esquinas: 20 px en tarjetas, 12 px en botones y campos, 0 en tickets.
 - Sin sombras ni degradados. El ticket se separa por el blanco sobre el gris.
 - Ticket: borde superior e inferior punteado de 2 px en `corte`, y línea sólida antes del total.
 - Sin rotaciones, papel arrugado, manchas ni códigos de barras falsos.
@@ -102,9 +140,8 @@ La suma de los platos es menor que el total de la compra. La lista debe explicar
 Pedido del dueño. Detalle por pantalla en [especificaciones.md](especificaciones.md#paridad-con-pimzi). Se adopta la estructura, con nuestros colores, tipografías y ticket:
 
 - **Menú a la izquierda en escritorio**; en el celular, barra inferior de cinco secciones. Distribución completa en [Layout como Pimzi](especificaciones.md#layout-como-pimzi-2027-01-01). Es lo vigente si algo de este documento lo contradice.
-- Menú lateral en `papel`, contenido sobre `mostrador`, opción activa con borde y texto `azul`.
-- Tarjetas y fotos con esquinas de 16 px, sin sombra o con una muy leve; botones de acción redondos de 44 px con icono y nombre accesible.
-- Sin foto, un panel liso con la misma proporción lleva el nombre en grande, para que la rejilla quede alineada. El nombre no se repite debajo.
+- Botones de acción redondos de 44 px con icono y nombre accesible.
+- Sin foto, el panel de color con ilustración lleva el nombre en grande. El nombre no se repite debajo.
 - Presupuesto y lista de compras en dos tarjetas sobre los platos, en lugar de la barra fija.
 - El ticket se conserva en receta, total de compras y resumen de la semana.
 - No usar verde con coral, fondo crema, toldo a rayas, Baloo ni letra manuscrita.
@@ -122,7 +159,7 @@ Pedido del dueño. Detalle por pantalla en [especificaciones.md](especificacione
 
 - Comida servida en casa, luz natural, tomada desde arriba o a 45°. La foto es lo que da color a la pantalla.
 - El plato debe ser el de la receta. No usar fotos de otras apps, supermercados o blogs sin licencia.
-- Mientras no haya foto, mostrar solo texto; no usar un dibujo ni una foto genérica de relleno.
+- Mientras no haya foto, mostrar la ilustración del ingrediente principal. No usar fotos genéricas.
 
 ## Tono
 
@@ -169,4 +206,4 @@ Actualizar también `app/icon.svg` con los colores nuevos.
 ## Por decidir
 
 - Nombre definitivo y logo. Por ahora se usa **yatecomo**, en minúsculas, en lugar de "F00D".
-- Quién toma las fotos de los 5 primeros platos (lista en [contexto.md](contexto.md)). El resto se muestra solo con texto.
+- Quién toma las fotos de los 5 primeros platos (lista en [contexto.md](contexto.md)). El resto lleva la ilustración de su ingrediente.

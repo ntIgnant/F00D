@@ -120,7 +120,7 @@ Pedido del dueño: "el mismo layout de Pimzi, las opciones a la izquierda, no ar
 - Encabezado en una línea: supermercado, "5 almuerzos en Tía", "Esta semana, para 4 personas" y flechas de semana anterior y siguiente a la derecha.
 - Debajo, dos tarjetas en la misma rejilla de los platos: **Presupuesto** (anillo de avance, total y "de $65") y **Lista de compras** ("0/24 marcados", barra y flecha que lleva a Compras). Reemplazan a la barra fija.
 - Platos en rejilla: 3 columnas en escritorio, 2 en tableta, 1 en celular.
-- Cada plato, en este orden: foto grande; fila con la etiqueta ("Almuerzo 1") a la izquierda y los botones redondos fijar, favorito, cambiar y cocinado a la derecha; nombre; tiempo y costo por persona; franja de cuatro cifras (kcal, proteína, carbohidratos y grasa).
+- Cada plato, en este orden: foto grande; fila con la etiqueta ("Almuerzo 1") a la izquierda y los botones redondos fijar, favorito, cambiar y cocinado a la derecha; nombre; tiempo y costo por persona; kcal y proteína. **Cambio del 2027-01-01:** el orden visual y los datos de la tarjeta siguen [Más vida, sin fotos](estilo.md#más-vida-sin-fotos-2027-01-01); las cuatro macros se ven en la receta.
 - Si un almuerzo tiene sopa y segundo, son dos tarjetas seguidas con etiquetas "Lunes, sopa" y "Lunes, segundo".
 - El ticket de la semana y la explicación del total van debajo de los platos. El ticket de cada plato se ve en su receta.
 
@@ -188,7 +188,7 @@ Reglas:
 - **Cifras:** "platos usan X + sobra Z = compra Y" debe seguir cuadrando. Lo que sale de la despensa se muestra en su propia línea.
 - **Filtros sin platos suficientes:** decir cuál filtro limita más; nunca ignorar en silencio un alimento que se evita.
 - **Sin datos inventados:** no mostrar ahorro contra una "semana promedio", opiniones ni cantidad de usuarios.
-- **Fotos:** donde falten, la tarjeta se ve completa solo con texto.
+- **Fotos:** donde falten, la tarjeta muestra la ilustración del ingrediente principal.
 
 ### Fase B: más contenido
 

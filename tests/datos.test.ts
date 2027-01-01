@@ -1,3 +1,4 @@
+import { COLOR_DE, dibujoDe } from "@/lib/dibujos";
 import { describe, expect, it } from "vitest";
 import { ingrediente, ingredientes, precio, precios, recetas } from "@/lib/datos";
 import type { Evitable } from "@/lib/datos";
@@ -92,5 +93,19 @@ describe("datos", () => {
     const kcal = caloriasPorPorcion(r);
     expect(kcal).toBeGreaterThan(120);
     expect(kcal).toBeLessThan(1100);
+  });
+});
+
+describe("color e ilustración", () => {
+  it("cada receta tiene los suyos", () => {
+    for (const r of recetas) expect(COLOR_DE[dibujoDe(r)], r.id).toBeTruthy();
+  });
+
+  it("no sobra ninguna ilustración", () => {
+    expect([...new Set(recetas.map(dibujoDe))].toSorted()).toEqual(Object.keys(COLOR_DE).toSorted());
+  });
+
+  it("avisa si un ingrediente principal no tiene ilustración", () => {
+    expect(() => dibujoDe({ id: "prueba", ingredientePrincipal: "sal" })).toThrow(/sal/);
   });
 });

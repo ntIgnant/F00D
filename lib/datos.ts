@@ -76,6 +76,8 @@ const precioSchema = z.object({
 const recetaSchema = z.object({
   id: z.string().regex(/^[a-z-]+$/),
   nombre: z.string().min(1),
+  /** El que da color e ilustración al plato. Se elige a mano: no siempre es el de más peso. */
+  ingredientePrincipal: z.string().min(1),
   tipo: z.enum(TIPOS),
   region: z.enum([...REGIONES, "nacional"]),
   porciones: z.number().int().positive(),
@@ -89,7 +91,7 @@ const recetaSchema = z.object({
   descripcion: z.string().min(1),
   ingredientes: z.array(z.object({ id: z.string(), cantidad: z.number().positive() })).min(3),
   pasos: z.array(z.string().min(10)).min(3),
-  /** Foto propia del plato servido, guardada en public/platos/. Sin foto se muestra solo texto. */
+  /** Foto propia del plato servido, guardada en public/platos/. Sin foto se muestra la ilustración. */
   foto: z
     .object({
       archivo: z.string().regex(/^\/platos\/[a-z0-9-]+\.(jpg|webp|avif)$/),
@@ -98,6 +100,9 @@ const recetaSchema = z.object({
       alto: z.number().int().positive(),
     })
     .optional(),
+}).refine((r) => r.ingredientes.some((i) => i.id === r.ingredientePrincipal), {
+  path: ["ingredientePrincipal"],
+  error: "No está entre los ingredientes de la receta",
 });
 
 export type Ingrediente = z.infer<typeof ingredienteSchema>;
