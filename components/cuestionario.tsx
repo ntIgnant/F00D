@@ -77,7 +77,7 @@ function Pasos({ estado }: { estado: Estado }) {
       </h1>
       <div className="mt-6 space-y-8">
         {paso === 0 && (
-          <div className="rounded-2xl bg-papel p-5">
+          <div className="rounded-2xl border border-corte bg-papel p-5">
             <p className="text-2xl leading-tight font-bold">Tía</p>
             <p className="mt-2">
               Usamos los precios publicados en tia.com.ec, con la fecha en que los vimos. Por ahora es el único supermercado

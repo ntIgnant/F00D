@@ -7,6 +7,7 @@ import {
   CampoTiempo, ERROR_PRESUPUESTO, Grupo, Opciones, PlatosQueQuedan, leerPresupuesto, textoPresupuesto,
 } from "@/components/campos";
 import { Dialogo } from "@/components/dialogo";
+import { Independiente } from "@/components/independiente";
 import { BOTON, BOTON_PRINCIPAL, Cargando } from "@/components/sin-menu";
 import { type Estado, borrarTodo, guardar, useEstado } from "@/lib/almacen";
 import { REGIONES } from "@/lib/datos";
@@ -92,6 +93,7 @@ function Formulario({ estado }: { estado: Estado }) {
           </Grupo>
           <Grupo titulo="Supermercado">
             <p>Tía, con los precios publicados en tia.com.ec. Por ahora es el único disponible.</p>
+            <Independiente className="mt-2" />
           </Grupo>
         </Bloque>
         <Bloque titulo="Tu comida">
@@ -130,7 +132,7 @@ function Formulario({ estado }: { estado: Estado }) {
           Tus menús, despensa, favoritos y notas se guardan solo en este navegador. Si borras sus datos o cambias de teléfono,
           se pierden.
         </p>
-        <button type="button" onClick={() => setBorrando(true)} className={`${BOTON} mt-4 text-rojo`}>
+        <button type="button" onClick={() => setBorrando(true)} className={`${BOTON} mt-4`}>
           Borrar mis datos
         </button>
       </section>
@@ -147,7 +149,7 @@ function Formulario({ estado }: { estado: Estado }) {
                 borrarTodo();
                 router.replace("/");
               }}
-              className={`${BOTON} border-rojo text-rojo`}
+              className={BOTON}
             >
               Borrar todo
             </button>
@@ -160,7 +162,7 @@ function Formulario({ estado }: { estado: Estado }) {
 
 function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="mt-6 rounded-2xl bg-papel p-5 sm:p-7">
+    <section className="mt-6 rounded-2xl border border-corte bg-papel p-5 sm:p-7">
       <h2 className="border-b border-corte pb-2 text-2xl leading-tight font-bold">{titulo}</h2>
       <div className="mt-5 space-y-7">{children}</div>
     </section>

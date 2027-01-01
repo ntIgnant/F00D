@@ -17,7 +17,7 @@ type PropsEncabezado = {
 export function EncabezadoSemana({ icono = "tienda", titulo, detalle, anterior, siguiente }: PropsEncabezado) {
   return (
     <div className="flex items-center gap-4">
-      <span aria-hidden className="hidden size-13 shrink-0 place-items-center rounded-2xl bg-papel sm:grid">
+      <span aria-hidden className="hidden size-13 shrink-0 place-items-center rounded-2xl border border-corte bg-papel sm:grid">
         <Icono nombre={icono} />
       </span>
       <div className="grow">
@@ -56,10 +56,10 @@ export function TarjetaPresupuesto({ centavos, presupuesto }: { centavos: number
   const parte = centavos / presupuesto;
   const pasado = centavos > presupuesto;
   return (
-    <section aria-labelledby="presupuesto-semana" className="flex items-center gap-4 rounded-2xl bg-papel p-4">
+    <section aria-labelledby="presupuesto-semana" className="flex items-center gap-4 rounded-2xl border border-corte bg-papel p-4">
       <div className="relative grid size-18 shrink-0 place-items-center">
         <svg aria-hidden viewBox="0 0 64 64" fill="none" strokeWidth="7" className="absolute inset-0 -rotate-90">
-          <circle cx="32" cy="32" r={RADIO} className="stroke-mostrador" />
+          <circle cx="32" cy="32" r={RADIO} className="stroke-panel" />
           <circle
             cx="32"
             cy="32"
@@ -88,7 +88,7 @@ export function TarjetaPresupuesto({ centavos, presupuesto }: { centavos: number
 export function TarjetaLista({ compra, comprados, href }: { compra: Compra; comprados: readonly string[]; href: string }) {
   const { listos, total } = avanceDe(compra, comprados);
   return (
-    <Link href={href} className="group flex items-center gap-4 rounded-2xl bg-papel p-4 hover:text-azul">
+    <Link href={href} className="group flex items-center gap-4 rounded-2xl border border-corte bg-papel p-4 hover:text-azul">
       <span className="grow">
         <span className="block text-base text-tinta-suave">Lista de compras</span>
         <span className="block text-lg font-bold">{total === 0 ? "Nada que comprar" : `${listos}/${total} marcados`}</span>
@@ -101,7 +101,7 @@ export function TarjetaLista({ compra, comprados, href }: { compra: Compra; comp
 
 export function Medida({ parte, alerta }: { parte: number; alerta?: boolean }) {
   return (
-    <span aria-hidden className="mt-2 block h-2 overflow-hidden rounded-full bg-mostrador">
+    <span aria-hidden className="mt-2 block h-2 overflow-hidden rounded-full bg-panel">
       <span className={`block h-full rounded-full ${alerta ? "bg-rojo" : "bg-azul"}`} style={{ width: `${Math.min(100, parte * 100)}%` }} />
     </span>
   );

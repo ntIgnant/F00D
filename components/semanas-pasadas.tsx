@@ -58,7 +58,7 @@ function Contenido({ estado }: { estado: Estado }) {
         <ul className={`${REJILLA} mt-6`}>
           {pasadas.map((s, n) => (
             <li key={`${s.lunes}-${n}`} className="grid">
-              <article className="flex flex-col rounded-2xl bg-papel p-5">
+              <article className="flex flex-col rounded-2xl border border-corte bg-papel p-5">
                 <h2 className="text-xl leading-tight font-bold">Semana {rangoSemana(s.lunes, s.dias.length)}</h2>
                 <p className="mt-1">
                   <strong className="font-ticket tabular-nums">{dolares(s.centavos)}</strong> estimado, {contarPersonas(s.personas)}

@@ -190,7 +190,7 @@ function Opciones({ ruta, lateral, alBuscar, alElegir }: PropsOpciones) {
           type="button"
           onClick={alBuscar}
           title={lateral ? "Buscar receta" : undefined}
-          className={`${fila} w-full border-corte text-tinta-suave hover:border-azul hover:text-azul`}
+          className={`${fila} w-full border-borde text-tinta-suave hover:border-azul hover:text-azul`}
         >
           <Icono nombre="buscar" className="size-5" />
           <span className={texto}>Buscar receta</span>
@@ -211,7 +211,7 @@ function Opciones({ ruta, lateral, alBuscar, alElegir }: PropsOpciones) {
                       onClick={alElegir}
                       title={lateral ? nombre : undefined}
                       aria-current={ruta === href ? "page" : undefined}
-                      className={`${fila} ${activa ? "border-azul bg-papel font-bold text-azul" : "border-transparent hover:text-azul"}`}
+                      className={`${fila} ${activa ? "border-azul bg-panel font-bold text-azul" : "border-transparent hover:text-azul"}`}
                     >
                       <Icono nombre={icono} className="size-5" />
                       <span className={texto}>{nombre}</span>
@@ -239,7 +239,7 @@ function Opciones({ ruta, lateral, alBuscar, alElegir }: PropsOpciones) {
           onClick={alElegir}
           title={lateral ? "Ajustes" : undefined}
           aria-current={ruta === "/ajustes" ? "page" : undefined}
-          className={`${fila} py-2 ${ruta === "/ajustes" ? "border-azul text-azul" : "border-corte hover:border-azul hover:text-azul"}`}
+          className={`${fila} py-2 ${ruta === "/ajustes" ? "border-azul bg-panel text-azul" : "border-borde hover:border-azul hover:text-azul"}`}
         >
           <Icono nombre="ajustes" className="size-5" />
           <span className={texto}>

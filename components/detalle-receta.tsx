@@ -104,7 +104,7 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
             ))}
           </ol>
           {!r.probada && (
-            <p className="mt-6 border-l-4 border-corte pl-4 text-base text-tinta-suave">
+            <p className="mt-6 border-l-4 border-borde pl-4 text-base text-tinta-suave">
               Todavía no hemos cocinado esta receta. Las cantidades y los tiempos pueden necesitar ajustes.
             </p>
           )}
@@ -158,7 +158,7 @@ function TablaNutricion({ r }: { r: Receta }) {
       <h2 id="nutricion" className="text-2xl leading-tight font-bold">
         Por porción
       </h2>
-      <dl className="mt-3 grid grid-cols-2 gap-x-6 rounded-2xl bg-papel px-4 py-2">
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 rounded-2xl border border-corte bg-papel px-4 py-2">
         {valores.map(([nombre, valor]) => (
           <div key={nombre} className="py-2">
             <dt className="text-base text-tinta-suave">{nombre}</dt>

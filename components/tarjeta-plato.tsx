@@ -39,7 +39,7 @@ export function TarjetaPlato({ r, prefs, etiqueta, acciones, children }: Props) 
     </h2>
   );
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-papel">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-corte bg-papel">
       {r.foto ? (
         <FotoPlato receta={r} />
       ) : (
@@ -82,7 +82,7 @@ export function BotonRedondo({ icono, etiqueta, activo, inactivo, titulo, alToca
       aria-label={etiqueta}
       title={titulo}
       className={`grid size-11 shrink-0 place-items-center rounded-full border focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:border-transparent disabled:text-borde ${
-        activo ? "border-azul bg-panel text-azul" : "border-corte bg-papel enabled:hover:border-azul enabled:hover:text-azul"
+        activo ? "border-azul bg-panel text-azul" : "border-borde bg-papel enabled:hover:border-azul enabled:hover:text-azul"
       }`}
     >
       <Icono nombre={icono} lleno={activo && icono !== "cocinado"} className="size-5" />

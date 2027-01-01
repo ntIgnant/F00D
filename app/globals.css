@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mostrador: #e9ecf1;
+  --color-mostrador: #f3f5fa;
   --color-papel: #ffffff;
-  --color-panel: #dce2f2;
-  --color-tinta: #15181e;
-  --color-tinta-suave: #4a5160;
-  --color-azul: #1f3fe0;
-  --color-azul-oscuro: #1730b0;
-  --color-resaltador: #ffe45c;
-  --color-rojo: #c2261c;
-  --color-borde: #7a8394;
-  --color-corte: #a9b0bd;
+  --color-panel: #e3eafb;
+  --color-tinta: #14203a;
+  --color-tinta-suave: #4a5670;
+  --color-azul: #1b3fa0;
+  --color-azul-oscuro: #142f7a;
+  --color-resaltador: #ffd02e;
+  --color-rojo: #b3261e;
+  --color-borde: #6f7c96;
+  --color-corte: #d5dcea;
   --font-sans: var(--fuente-texto), system-ui, sans-serif;
   --font-ticket: var(--fuente-ticket), ui-monospace, monospace;
 }
@@ -36,7 +36,7 @@
     overflow: hidden;
   }
   dialog::backdrop {
-    background: rgb(21 24 30 / 0.6);
+    background: color-mix(in srgb, var(--color-tinta) 60%, transparent);
   }
   h1,
   h2,

@@ -10,20 +10,28 @@ La app muestra las cuentas claras: cada plato trae su ticket, con el precio de c
 
 ## Colores
 
+**Paleta A, azul y amarillo de precio, elegida por el dueño el 2027-01-01.** Toma el lenguaje de un supermercado (color fuerte, fondo claro, precio resaltado) sin copiar a una cadena. Estado: aplicada en la app el 2027-01-01.
+
 | Token | Valor | Uso |
 |---|---|---|
-| `mostrador` | `#E9ECF1` | Fondo general |
-| `papel` | `#FFFFFF` | Tickets y formularios |
-| `tinta` | `#15181E` | Texto principal |
-| `tinta-suave` | `#4A5160` | Texto secundario, fuentes y fechas |
-| `azul` | `#1F3FE0` | Botón principal, enlaces, selección y foco |
-| `azul-oscuro` | `#1730B0` | Botón principal al pasar o presionar |
-| `resaltador` | `#FFE45C` | Marcar una sola cifra clave por pantalla |
-| `rojo` | `#C2261C` | Presupuesto superado y errores |
-| `borde` | `#7A8394` | Bordes de campos y controles |
-| `corte` | `#A9B0BD` | Líneas punteadas decorativas |
+| `mostrador` | `#F3F5FA` | Fondo general |
+| `papel` | `#FFFFFF` | Menú lateral, tarjetas, tickets y formularios |
+| `panel` | `#E3EAFB` | Opción activa del menú y espacio de la foto que falta |
+| `tinta` | `#14203A` | Texto principal |
+| `tinta-suave` | `#4A5670` | Texto secundario, fuentes y fechas |
+| `azul` | `#1B3FA0` | Botón principal, enlaces, selección y foco |
+| `azul-oscuro` | `#142F7A` | Botón principal al pasar o presionar |
+| `resaltador` | `#FFD02E` | Fondo de la cifra clave de cada pantalla |
+| `rojo` | `#B3261E` | Solo presupuesto superado y errores |
+| `borde` | `#6F7C96` | Bordes de campos y controles, y líneas punteadas del ticket |
+| `corte` | `#D5DCEA` | Bordes de tarjetas y separadores |
 
-Contraste comprobado: todos los textos superan 4,5:1 sobre `mostrador` y `papel`; el blanco sobre `azul` da 7,4:1 y `borde`, más de 3:1. `corte` es solo decorativo. No usar `resaltador` como color de texto.
+- Contraste calculado: los textos superan 4,5:1 sobre `mostrador`, `papel` y `panel`; `borde` supera 3:1. `tinta` sobre `resaltador` da 11:1.
+- El amarillo nunca es color de texto ni de botón. No poner `rojo` sobre `resaltador`.
+- **`corte` no alcanza en los tickets:** sobre `papel` da 1,4:1 y el punteado casi desaparecía, así que el ticket usa `borde`. Las tarjetas blancas llevan borde `corte`, porque sobre `mostrador` casi no se distinguían.
+- `rojo` marca también el aviso de que una receta no va con los ajustes, porque puede tratarse de un alimento que se evita. El aviso de precios viejos y "Borrar mis datos" van en `tinta`; así la portada no junta los tres colores.
+- **Distancia con Tía:** su web también usa azul, amarillo y rojo. No juntar los tres en el logo, el icono ni la portada, y no usar logos de supermercados.
+- Texto visible en la portada y en Ajustes: "yatecomo es independiente y no está afiliada a ningún supermercado."
 
 Por ahora solo modo claro.
 
@@ -107,7 +115,7 @@ Pedido del dueño. Detalle por pantalla en [especificaciones.md](especificacione
 - La cifra resaltada en Semana y Compras es el total de la compra; en Receta, el costo por persona.
 - Las ventanas (cambiar plato, elegir día, otra semana) suben desde abajo en el celular y van centradas en escritorio. El modo cocina ocupa toda la pantalla.
 - La portada y el cuestionario no muestran las secciones.
-- Color nuevo `panel` (`#DCE2F2`): fondo del plato sin foto y del botón redondo activo.
+- `panel` también es el fondo del botón redondo activo y de la parte vacía del anillo y las barras.
 - En una tarjeta de plato, los botones son solo icono; el nombre va como etiqueta accesible y al pasar el cursor.
 
 ## Fotos

@@ -17,7 +17,7 @@ export function useHoy(): string | null {
 /** Papel del ticket: solo se usa donde hay precios. */
 export function Ticket({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`border-y-2 border-dashed border-corte bg-papel px-4 py-4 font-ticket text-[0.9375rem] leading-normal ${className}`}>
+    <div className={`border-y-2 border-dashed border-borde bg-papel px-4 py-4 font-ticket text-[0.9375rem] leading-normal ${className}`}>
       {children}
     </div>
   );
@@ -47,7 +47,7 @@ export function Fuente({ precios }: { precios: readonly Precio[] }) {
         Precios de tia.com.ec, {primera === ultima ? fechaCorta(primera) : `del ${fechaCorta(primera)} al ${fechaCorta(ultima)}`}
       </p>
       {vencidos > 0 && (
-        <p className="mt-1 font-bold text-rojo">
+        <p className="mt-1 font-bold text-tinta">
           {vencidos === 1
             ? `1 precio tiene más de ${DIAS_VIGENCIA_PRECIO} días. Puede haber cambiado.`
             : `${vencidos} precios tienen más de ${DIAS_VIGENCIA_PRECIO} días. Pueden haber cambiado.`}
@@ -81,7 +81,7 @@ export function TicketPlato({ titulo, costo, personas, completo, resaltar }: Pro
       <p>
         {personas} {personas === 1 ? "persona" : "personas"}
       </p>
-      <ul className="mt-2 border-t-2 border-dashed border-corte pt-2">
+      <ul className="mt-2 border-t-2 border-dashed border-borde pt-2">
         {lineas.slice(0, corte).map((l) => (
           <Producto key={l.ingrediente.id} l={l} />
         ))}
@@ -154,7 +154,7 @@ export function TicketSemana({ compra, presupuesto }: { compra: Compra; presupue
     <Ticket>
       <div key={compra.centavosTotal} className="imprimiendo">
         <h2 className="font-bold">Cuentas de la semana</h2>
-        <dl className="mt-2 border-t-2 border-dashed border-corte pt-2">
+        <dl className="mt-2 border-t-2 border-dashed border-borde pt-2">
           <Renglon nombre="Lo que usan tus platos" valor={monto(compra.centavosUsados + compra.centavosDespensa)} />
           {compra.centavosDespensa > 0 && <Renglon nombre="De tu despensa" valor={`−${monto(compra.centavosDespensa)}`} />}
           <Renglon nombre="Lo que te sobra" valor={monto(compra.centavosSobrantes)} />

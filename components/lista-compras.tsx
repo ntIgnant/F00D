@@ -85,7 +85,7 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
         )}
       </p>
 
-      <section aria-label="Total y avance" className="mt-5 rounded-2xl bg-papel p-5">
+      <section aria-label="Total y avance" className="mt-5 rounded-2xl border border-corte bg-papel p-5">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
           <p>
             <span className="block text-base text-tinta-suave">Total, estimado</span>
@@ -139,7 +139,7 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
             </p>
             <ul className="mt-3 space-y-3">
               {compra.yaTengo.map((l) => (
-                <li key={l.ingrediente.id} className="flex items-center justify-between gap-4 rounded-2xl bg-papel p-4">
+                <li key={l.ingrediente.id} className="flex items-center justify-between gap-4 rounded-2xl border border-corte bg-papel p-4">
                   <span>
                     <span className="block font-bold">{l.ingrediente.nombre}</span>
                     <span className="block text-base">Necesitas {cantidad(l.necesario, l.ingrediente.unidadBase)}</span>
@@ -164,7 +164,7 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
               Revisa que tengas en casa
             </h2>
             <p className="text-base text-tinta-suave">Son tus básicos. No están sumados al total.</p>
-            <ul className="mt-3 rounded-2xl bg-papel px-4">
+            <ul className="mt-3 rounded-2xl border border-corte bg-papel px-4">
               {compra.enCasa.map((l) => (
                 <li key={l.ingrediente.id} className="flex justify-between gap-4 border-b border-corte py-3 last:border-b-0">
                   <span>{l.ingrediente.nombre}</span>
@@ -212,7 +212,7 @@ function Linea({ l, lista, alMarcar, alTener }: PropsLinea) {
     ? cantidad(l.paquetes, unidad)
     : `${l.paquetes} ${l.paquetes === 1 ? "paquete" : "paquetes"} de ${paquete}`;
   return (
-    <li className="rounded-2xl bg-papel p-4">
+    <li className="rounded-2xl border border-corte bg-papel p-4">
       <label className={`flex items-start gap-3 ${lista ? "text-tinta-suave" : ""}`}>
         <input
           type="checkbox"
@@ -232,7 +232,7 @@ function Linea({ l, lista, alMarcar, alTener }: PropsLinea) {
       <div className="mt-1 ml-10 text-[0.9375rem]">
         <p className="text-tinta-suave">{nombreProducto(l.precio.producto)}</p>
         {hoy && precioVencido(l.precio.consultado, hoy) && (
-          <p className="font-bold text-rojo">
+          <p className="font-bold">
             Este precio tiene más de {DIAS_VIGENCIA_PRECIO} días. Puede haber cambiado.
           </p>
         )}

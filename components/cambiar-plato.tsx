@@ -30,7 +30,7 @@ export function CambiarPlato({ estado, plan, dia, tipo, alElegir, alCerrar }: Pr
       {opciones.length === 0 && <p className="mt-3">No quedan otros platos que vayan con tus ajustes.</p>}
       <ul className="mt-4 space-y-3">
         {opciones.slice(0, cuantas).map(({ receta: r, diferencia }) => (
-          <li key={r.id} className="rounded-2xl bg-papel p-4">
+          <li key={r.id} className="rounded-2xl border border-corte bg-papel p-4">
             <FotoPlato receta={r} className="mb-3" />
             <div className="flex items-start justify-between gap-4">
               <div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { Independiente } from "@/components/independiente";
 import { BOTON_PRINCIPAL } from "@/components/sin-menu";
 import { TicketPlato } from "@/components/ticket";
 import { useEstado } from "@/lib/almacen";
@@ -40,6 +41,7 @@ export function Portada() {
         <TicketPlato resaltar titulo={EJEMPLO.nombre} costo={COSTO_EJEMPLO} personas={EJEMPLO.porciones} />
         <p className="mt-2 text-base text-tinta-suave">Así se ve el costo de un plato: solo la parte que usa de cada producto.</p>
       </div>
+      <Independiente className="lg:col-span-2" />
     </div>
   );
 }

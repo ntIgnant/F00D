@@ -293,7 +293,7 @@ export function PlatosQueQuedan({ prefs }: { prefs: Preferencias }) {
   const corto = tipos.find(({ n }) => n < prefs.dias);
   const limita = corto && filtroQueMasLimita(corto.tipo, prefs);
   return (
-    <div role="status" className={`border-l-4 bg-papel px-4 py-3 text-base ${corto ? "border-rojo" : "border-corte"}`}>
+    <div role="status" className={`border-l-4 bg-papel px-4 py-3 text-base ${corto ? "border-rojo" : "border-borde"}`}>
       <p>Para elegir quedan {enumerar(tipos.map(({ tipo, n }) => `${n} ${PLURAL[tipo][n === 1 ? 0 : 1]}`))}.</p>
       {corto && (
         <p className="mt-1 font-bold">

@@ -107,7 +107,7 @@ function Agregar({ alAgregar }: { alAgregar: (id: string, n: number) => void }) 
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="mt-5 max-w-3xl rounded-2xl bg-papel p-5">
+    <form onSubmit={enviar} noValidate className="mt-5 max-w-3xl rounded-2xl border border-corte bg-papel p-5">
       <div className="grid gap-4 sm:grid-cols-[1fr_11rem]">
         <label className="block">
           <span className="font-bold">Producto</span>
@@ -179,7 +179,7 @@ function Producto({ i, n, uso, alCambiar, alQuitar }: PropsProducto) {
     setBorrador(null);
   }
   return (
-    <li className="flex flex-col justify-between gap-3 rounded-2xl bg-papel p-4">
+    <li className="flex flex-col justify-between gap-3 rounded-2xl border border-corte bg-papel p-4">
       <div>
         <p className="font-bold">{i.nombre}</p>
         {uso !== undefined && <p className="text-base text-tinta-suave">Tu semana usa {cantidad(uso, i.unidadBase)}</p>}
