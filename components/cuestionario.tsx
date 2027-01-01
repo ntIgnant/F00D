@@ -6,7 +6,7 @@ import {
   ERROR_PRESUPUESTO, PlatosQueQuedan, leerPresupuesto, textoPresupuesto,
 } from "@/components/campos";
 import { Ilustracion } from "@/components/ilustracion";
-import { useIrASemana } from "@/components/portada";
+import { useIrASemana } from "@/components/ir-a-semana";
 import { BOTON, BOTON_PRINCIPAL, Cargando } from "@/components/sin-menu";
 import { type Estado, guardar } from "@/lib/almacen";
 import type { Preferencias } from "@/lib/filtros";

@@ -69,7 +69,7 @@ Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: apli
 - Tarjetas blancas sin borde sobre el fondo gris, con esquinas de 20 px. Botones y campos con 12 px. Los tickets siguen con esquinas rectas.
 - Campos y casillas conservan su borde visible.
 
-**Portada:** fondo de color con ilustraciones grandes alrededor del ticket, título grande y un solo botón. Que no queden zonas vacías.
+**Portada:** reemplazada el 2027-01-01 por la [landing](especificaciones.md#landing-2027-01-01), con fotos en lugar de ilustraciones. Conserva el fondo `hoja`.
 
 **Movimiento:** breve, de 150 a 300 ms, y solo como respuesta a una acción: marcar un producto, guardar un favorito, cambiar un plato y completar la lista. Se desactiva con `prefers-reduced-motion`.
 

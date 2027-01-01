@@ -103,6 +103,34 @@
   }
 }
 
+/* Inicio: la foto y su precio entran una vez. Sin animaciones quedan en su sitio. */
+@keyframes entrar-foto {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes entrar-precio {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@utility entra-foto {
+  @media (prefers-reduced-motion: no-preference) {
+    & > img {
+      animation: entrar-foto 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+}
+
+@utility entra-precio {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: entrar-precio 300ms 350ms ease-out backwards;
+  }
+}
+
 @media print {
   .no-imprimir {
     display: none !important;

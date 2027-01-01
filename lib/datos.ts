@@ -31,6 +31,8 @@ export const TIPOS = ["sopa", "segundo", "merienda"] as const;
 
 export const EQUIPOS = ["horno", "licuadora", "olla-presion"] as const;
 
+export const SUPERMERCADOS = { tia: { nombre: "Tía", sitio: "tia.com.ec" } } as const;
+
 /** Valores por 100 g comestibles, de USDA FoodData Central (SR Legacy, dominio público). */
 const nutricionSchema = z.object({
   /** Alimento de la tabla: https://fdc.nal.usda.gov/food-details/{fdc}/nutrients. Es el más parecido, no la marca. */
@@ -61,7 +63,7 @@ const ingredienteSchema = z.object({
 
 const precioSchema = z.object({
   ingredienteId: z.string(),
-  supermercado: z.literal("tia"),
+  supermercado: z.enum(["tia"]),
   sku: z.string().nullable(),
   producto: z.string().nullable(),
   cantidad: z.number().positive().nullable(),

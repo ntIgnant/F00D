@@ -1,5 +1,5 @@
-import { Portada } from "@/components/portada";
+import { Inicio } from "@/components/inicio";
 
-export default function Inicio() {
-  return <Portada />;
+export default function Pagina() {
+  return <Inicio />;
 }

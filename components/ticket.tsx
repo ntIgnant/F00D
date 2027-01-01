@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useSyncExternalStore } from "react";
-import type { Precio } from "@/lib/datos";
+import { type Precio, SUPERMERCADOS } from "@/lib/datos";
 import {
   DIAS_VIGENCIA_PRECIO, dolares, enumerar, fechaCorta, hoyEnEcuador, medidaCocina, monto, precioVencido,
 } from "@/lib/formato";
@@ -40,11 +40,12 @@ export function Fuente({ precios }: { precios: readonly Precio[] }) {
   const primera = fechas[0];
   const ultima = fechas.at(-1);
   if (!primera || !ultima) return null;
+  const sitios = enumerar([...new Set(precios.map((p) => SUPERMERCADOS[p.supermercado].sitio))]);
   const vencidos = hoy ? fechas.filter((f) => precioVencido(f, hoy)).length : 0;
   return (
     <div className="text-[0.8125rem] text-tinta-suave">
       <p>
-        Precios de tia.com.ec, {primera === ultima ? fechaCorta(primera) : `del ${fechaCorta(primera)} al ${fechaCorta(ultima)}`}
+        Precios de {sitios}, {primera === ultima ? fechaCorta(primera) : `del ${fechaCorta(primera)} al ${fechaCorta(ultima)}`}
       </p>
       {vencidos > 0 && (
         <p className="mt-1 font-bold text-tinta">

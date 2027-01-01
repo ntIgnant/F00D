@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useState } from "react";
 import {
@@ -8,7 +9,8 @@ import {
 } from "@/components/campos";
 import { Dialogo } from "@/components/dialogo";
 import { Independiente } from "@/components/independiente";
-import { BOTON, BOTON_PRINCIPAL, Cargando } from "@/components/sin-menu";
+import { RUTA_VER_INICIO } from "@/components/ir-a-semana";
+import { BOTON, BOTON_PRINCIPAL, Cargando, ENLACE } from "@/components/sin-menu";
 import { type Estado, borrarTodo, guardar, useEstado } from "@/lib/almacen";
 import { REGIONES } from "@/lib/datos";
 import type { Preferencias } from "@/lib/filtros";
@@ -136,6 +138,11 @@ function Formulario({ estado }: { estado: Estado }) {
           Borrar mis datos
         </button>
       </section>
+      <p className="mt-8">
+        <Link href={RUTA_VER_INICIO} className={`${ENLACE} inline-flex min-h-11 items-center`}>
+          Ver la página de inicio
+        </Link>
+      </p>
       {borrando && (
         <Dialogo titulo="¿Borrar tus datos?" alCerrar={() => setBorrando(false)}>
           <p>Se borran tus menús, ajustes, despensa, favoritos y notas de este navegador. No se pueden recuperar.</p>

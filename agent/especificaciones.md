@@ -20,7 +20,7 @@
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Portada con el precio de un plato y un botón. Con menú guardado, pasa a `/menu` |
+| `/` | [Landing](#landing-2027-01-01). Con menú guardado, pasa a `/menu` |
 | `/empezar` | Cuestionario de cinco pasos |
 | `/menu` | Semana: tarjetas de presupuesto y compras, rejilla de platos, cambio de plato, otro menú y otra semana |
 | `/proxima` | Armar y editar el menú de la semana siguiente |
@@ -247,6 +247,46 @@ Tomadas por el agente; el dueño puede cambiarlas.
 - Las calorías de las recetas anteriores cambiaron un poco: ahora usan la misma fuente. El verde tenía el valor del maduro.
 
 **Rendimiento:** armar un menú toma unos 100 ms en una computadora, y 250 ms con las dos comidas y siete días. No se ha medido en un celular.
+
+## Landing (2027-01-01)
+
+Pedido del dueño: simple, para el mercado ecuatoriano, fácil de entender, que no parezca genérica ni hecha con IA, con animaciones básicas y los precios de los supermercados disponibles (por ahora solo Tía). Estructura y textos propuestos por el agente. **Estado: construida y probada el 2027-01-01 a 320, 390, 820, 1280 y 1920 px; falta verla en un celular físico.** Reemplazó la portada de `/`.
+
+**Idea:** se parece más a una hoja de precios del súper que a la web de una empresa de software. Convencen la comida y los precios, no las frases.
+
+Se diseña primero para el celular. Cuatro bloques, en este orden:
+
+| # | Bloque | Textos | Contenido |
+|---|---|---|---|
+| 1 | Inicio | Título: "¿Qué cocinamos esta semana?" Texto: "Dinos cuánto quieres gastar. Te armamos los almuerzos y la lista de compras con precios de Tía." Botón: "Armar mi semana". Debajo: "Gratis y sin crear cuenta." | Foto grande del seco de pollo, con una etiqueta de precio encima: "Seco de pollo" y su costo por persona. En el celular, el botón se ve sin desplazarse |
+| 2 | Platos | Título: "Comida de aquí, con su precio" | Encebollado, locro de papa, menestra con carne y llapingachos: foto, nombre y costo por persona. Cada uno abre su receta |
+| 3 | Precios | Título: "Los precios salen de Tía". Texto: "Anotamos lo que cuesta cada producto en tia.com.ec y la fecha en que lo vimos. Por ahora trabajamos solo con Tía." | Ticket largo con 10 productos: nombre, presentación y precio, cada uno con enlace a su página. Al pie, la fecha de consulta y "El precio puede cambiar según el local" |
+| 4 | Cómo funciona | Título: "Tú pones el presupuesto". Pasos: "Nos dices cuánto quieres gastar y para cuántos cocinas." "Te damos el menú. Si un plato no te gusta, lo cambias." "Vas a Tía con la lista y sabes más o menos cuánto vas a pagar." Repite el botón | Tres líneas numeradas grandes, sin tarjetas ni iconos. Al pie, el aviso de independencia |
+
+**Productos del ticket** (`ingredienteId`): arroz, huevo, pollo-presas, papa-chola, leche, queso-fresco, lenteja, platano-verde, cebolla-colorada, tomate. Si uno deja de estar disponible, no se muestra.
+
+**Reglas**
+
+- Precios, costos y fecha salen de los datos y de las funciones que ya existen; nunca escritos a mano. Si los precios vencen, aparece el mismo aviso que en la app.
+- "Imagen ilustrativa" visible junto a las fotos de IA, una vez por bloque.
+- Costo por persona siempre con "estimado", y una nota de que no incluye básicos.
+- El nombre de Tía va en texto: sin logo ni sus colores juntos. Si se suma otro supermercado, el bloque 3 y los textos lo leen de los datos.
+- Paleta, letras y ticket de [estilo.md](estilo.md). El amarillo solo resalta el precio del seco de pollo en el inicio.
+- Evitar lo que la haría genérica: degradados, tarjetas idénticas con iconos, insignias sobre el título, todo centrado, opiniones, cifras de usuarios o ahorro, emojis y frases como "revoluciona", "sin esfuerzo" o "todo en un solo lugar".
+
+**Movimiento:** la foto y la etiqueta del inicio entran una vez; el ticket "se imprime" línea por línea al aparecer en pantalla; los platos reaccionan un poco al pasar o tocar. Nada en bucle ni ligado al desplazamiento. Con movimiento reducido o sin JavaScript, todo el contenido se ve desde el inicio.
+
+**Quien ya tiene menú** sigue pasando directo a Semana. Ajustes lleva un enlace "Ver la página de inicio" que la abre sin redirigir, para poder revisarla.
+
+**Decisiones al construirla**
+
+- Los textos quedaron como estaban. La nota de los platos dice: "Costo estimado por persona, cocinando para 4. No incluye básicos como aceite, sal y comino. Imágenes ilustrativas."
+- En el celular, los cuatro platos van de dos en dos; desde 768 px alternan dos anchos, como una hoja de ofertas.
+- El bloque de precios va sobre `naranja`, no sobre azul, para no acercarse a los colores de Tía.
+- Ajustes la abre con `/?ver=inicio`. Con menú guardado, el botón "Armar mi semana" lleva a Semana.
+- Qué platos y productos salen está en `lib/inicio.ts`; el nombre y el sitio de cada supermercado, en `SUPERMERCADOS` de `lib/datos.ts`.
+
+Quedan fuera por ahora: preguntas frecuentes, app instalable, analítica y cobro.
 
 ## Datos
 
