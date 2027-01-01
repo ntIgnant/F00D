@@ -10,6 +10,14 @@ const TRAZOS = {
   cambiar: "M4 8h14l-3.5-3.5M20 16H6l3.5 3.5",
   cocinado: "M4 12.5l5.5 5.5L20 7",
   cerrar: "M6 6l12 12M18 6L6 18",
+  proxima: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15h6M13 13l2 2-2 2",
+  pasadas: "M4.5 9A8 8 0 1112 20a8 8 0 01-7.5-5.2M4 4.5V9h4.5M12 8v4.5l3 2",
+  agregar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M12 12.5v5M9.5 15h5",
+  menu: "M4 7h16M4 12h16M4 17h16",
+  lateral: "M4 5h16v14H4zM9.5 5v14",
+  tienda: "M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5",
+  anterior: "M14.5 5l-7 7 7 7",
+  siguiente: "M9.5 5l7 7-7 7",
   buscar: "M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.5 15.5L20 20",
 } as const;
 

@@ -39,11 +39,11 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
   }
 
   return (
-    <article className="mx-auto max-w-5xl px-5 pt-6 pb-12 lg:pt-10">
+    <article className="mx-auto max-w-5xl px-5 pt-6 pb-12 lg:px-8 lg:pt-8">
       <FotoPlato receta={r} principal className="mb-5" />
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">{r.nombre}</h1>
-        <BotonFavorito r={r} className="border border-borde bg-papel" />
+        <BotonFavorito r={r} />
       </div>
       <p className="mt-3 max-w-[60ch]">{r.descripcion}</p>
       <p className="mt-2 text-tinta-suave">
@@ -66,7 +66,7 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
         </button>
         <PonerEnSemana r={r} alAvisar={setAviso} />
       </div>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[24rem_1fr] lg:gap-14">
+      <div className="mt-8 grid gap-10 xl:grid-cols-[24rem_1fr] xl:gap-14">
         <section aria-labelledby="ingredientes">
           <h2 id="ingredientes" className="text-2xl leading-tight font-bold">
             Ingredientes y costo
@@ -158,7 +158,7 @@ function TablaNutricion({ r }: { r: Receta }) {
       <h2 id="nutricion" className="text-2xl leading-tight font-bold">
         Por porción
       </h2>
-      <dl className="mt-3 grid grid-cols-2 gap-x-6 rounded-[8px] bg-papel px-4 py-2">
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 rounded-2xl bg-papel px-4 py-2">
         {valores.map(([nombre, valor]) => (
           <div key={nombre} className="py-2">
             <dt className="text-base text-tinta-suave">{nombre}</dt>

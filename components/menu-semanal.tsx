@@ -1,43 +1,117 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { Aviso } from "@/components/aviso";
-import { BarraSemana } from "@/components/barra-semana";
 import { CambiarPlato } from "@/components/cambiar-plato";
-import { PrecioPersona, Resumen } from "@/components/datos-plato";
-import { FotoPlato } from "@/components/foto-plato";
-import { Icono, type NombreIcono } from "@/components/icono";
-import { SemanaNueva } from "@/components/semana-nueva";
+import { Icono } from "@/components/icono";
+import { Caja, EncabezadoSemana, TarjetaLista, TarjetaPresupuesto } from "@/components/resumen-semana";
+import { GuardarSobras, SemanaNueva } from "@/components/semana-nueva";
 import { BOTON, BOTON_PRINCIPAL, Cargando, ENLACE, SinMenu } from "@/components/sin-menu";
-import { Explicacion, TicketPlato, TicketSemana } from "@/components/ticket";
+import { BotonRedondo, PANTALLA, REJILLA, TarjetaPlato } from "@/components/tarjeta-plato";
+import { Explicacion, TicketSemana } from "@/components/ticket";
 import { type Estado, alternarFavorito, guardar, useEstado } from "@/lib/almacen";
 import { type Receta, type Tipo, receta } from "@/lib/datos";
-import { filtroQueMasLimita, recetasPermitidas, tiposDe } from "@/lib/filtros";
-import { DIAS, NOMBRE_TIPO, dolares, enumerar } from "@/lib/formato";
-import { type Despensa, type Lugar, type Plan, armarMenu, compraDe, costoPlato, lugaresDe, platosDe } from "@/lib/menu";
+import { type Preferencias, filtroQueMasLimita, recetasPermitidas, tiposDe } from "@/lib/filtros";
+import { DIAS, NOMBRE_TIPO, contarPersonas, dolares, enumerar, hoyEnEcuador, rangoSemana } from "@/lib/formato";
+import { type Despensa, type Lugar, type Plan, armarMenu, compraDe, lugaresDe, platosDe } from "@/lib/menu";
 import { cocinar, descocinar, estaCocinado, reemplazar, sumarADespensa } from "@/lib/semana";
+import { type Cual, cambiosDe, empezarSemana, lunesDe, semanaDe, sumarDias, terminada } from "@/lib/semanas";
 
-export function MenuSemanal() {
+export function MenuSemanal({ cual = "actual" }: { cual?: Cual }) {
   const estado = useEstado();
   if (!estado) return <Cargando />;
   if (!estado.plan) return <SinMenu texto="Responde unas preguntas cortas y armamos tu semana." />;
-  return <Contenido estado={estado} plan={estado.plan} />;
+  const { plan } = semanaDe(estado, cual);
+  if (!plan) return <ArmarProxima estado={estado} actual={estado.plan} />;
+  return <Contenido key={cual} estado={estado} plan={plan} cual={cual} />;
 }
 
-type Abierto = { que: "cambiar"; dia: number; tipo: Tipo } | { que: "nueva" } | null;
+/** "5 almuerzos en Tía", según las comidas que lleva el menú. */
+function tituloSemana(plan: Plan): string {
+  const almuerzos = plan.dias.filter((d) => d.segundo).length;
+  const meriendas = plan.dias.filter((d) => d.merienda).length;
+  const partes = [almuerzos && `${almuerzos} almuerzos`, meriendas && `${meriendas} meriendas`].filter((x) => x !== 0);
+  return `${partes.join(" y ")} en Tía`;
+}
 
-function Contenido({ estado, plan }: { estado: Estado; plan: Plan }) {
-  const { prefs, despensa, favoritos } = estado;
+const HACIA_ACTUAL = { href: "/menu", nombre: "Ir a esta semana" };
+const HACIA_PASADAS = { href: "/pasadas", nombre: "Ir a semanas pasadas" };
+const HACIA_PROXIMA = { href: "/proxima", nombre: "Ir a la próxima semana" };
+
+function ArmarProxima({ estado, actual }: { estado: Estado; actual: Plan }) {
+  const [error, setError] = useState("");
+  const lunes = sumarDias(estado.lunes!, 7);
+  const vencida = terminada(estado, hoyEnEcuador());
+
+  function armar() {
+    const { prefs, favoritos } = estado;
+    const resultado = armarMenu(prefs, Math.random, {
+      despensa: semanaDe(estado, "proxima").despensa,
+      favoritos,
+      recientes: platosDe(actual),
+    });
+    if (resultado.ok) guardar(cambiosDe(estado, "proxima", { plan: resultado.plan, comprados: [] }));
+    else setError("No hay platos suficientes con tus ajustes.");
+  }
+
+  return (
+    <div className={PANTALLA}>
+      <EncabezadoSemana
+        titulo="Próxima semana"
+        detalle={vencida ? "Primero hay que empezar la de ahora." : rangoSemana(lunes, estado.prefs.dias)}
+        anterior={HACIA_ACTUAL}
+      />
+      {vencida ? (
+        <>
+          <p className="mt-6 max-w-[60ch]">Tu último menú es de una semana que ya pasó. Arma el de esta semana y después podrás adelantar el siguiente.</p>
+          <Link href="/menu" className={`${BOTON_PRINCIPAL} mt-6`}>
+            Ir a tu semana
+          </Link>
+        </>
+      ) : (
+        <>
+          <p className="mt-6 max-w-[60ch]">
+            Adelanta el menú que sigue sin perder el de ahora. Evitamos repetir tus platos de esta semana y, cuando llegue el
+            lunes, pasa a ser tu semana.
+          </p>
+          {error && (
+            <p role="alert" className="mt-4 font-bold text-rojo">
+              {error}
+            </p>
+          )}
+          <button type="button" onClick={armar} className={`${BOTON_PRINCIPAL} mt-6`}>
+            Armar la próxima semana
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+type Abierto = { que: "cambiar"; dia: number; tipo: Tipo } | { que: "nueva" } | { que: "sobras" } | null;
+
+function Contenido({ estado: todo, plan, cual }: { estado: Estado; plan: Plan; cual: Cual }) {
+  const { despensa, comprados } = semanaDe(todo, cual);
+  const estado = { ...todo, despensa };
+  const { prefs, favoritos } = estado;
+  const esActual = cual === "actual";
   const [aviso, setAviso] = useState("");
   const [abierto, setAbierto] = useState<Abierto>(null);
   const lugares = lugaresDe(plan);
   const compra = compraDe(plan, prefs, despensa);
   const presupuesto = Math.round(prefs.presupuesto * 100);
+  const lista = esActual ? "/lista" : "/proxima/compras";
+  const hoy = hoyEnEcuador();
+  const lunes = esActual ? todo.lunes! : sumarDias(todo.lunes!, 7);
+  const vencida = esActual && terminada(todo, hoy);
+  const cuando = !esActual ? `Próxima semana, ${rangoSemana(lunes, plan.dias.length)}` : lunes === lunesDe(hoy) ? "Esta semana" : `Semana ${rangoSemana(lunes, plan.dias.length)}`;
+
+  const guardarPlan = (nuevo: Plan) => guardar(cambiosDe(todo, cual, { plan: nuevo }));
 
   function elegir(l: Lugar, dia: number, r: Receta) {
     const nuevo = reemplazar(plan, l, r.id);
-    guardar({ plan: nuevo });
+    guardarPlan(nuevo);
     setAbierto(null);
     setAviso(`${DIAS[dia]}: ahora es ${r.nombre}. La compra queda en ${dolares(compraDe(nuevo, prefs, despensa).centavosTotal)}.`);
   }
@@ -61,12 +135,17 @@ function Contenido({ estado, plan }: { estado: Estado; plan: Plan }) {
       setAviso("Todos los platos están fijados o cocinados. Suelta alguno para armar otro menú.");
       return;
     }
-    const resultado = armarMenu(prefs, Math.random, { previo: plan, despensa, favoritos });
+    const resultado = armarMenu(prefs, Math.random, {
+      previo: plan,
+      despensa,
+      favoritos,
+      recientes: esActual ? [] : platosDe(todo.plan!),
+    });
     if (!resultado.ok) {
       setAviso("No hay platos suficientes con tus ajustes.");
       return;
     }
-    guardar({ plan: resultado.plan });
+    guardarPlan(resultado.plan);
     const antes = new Set(platosDe(plan));
     const igual = platosDe(resultado.plan).every((id) => antes.has(id));
     setAviso(
@@ -81,79 +160,126 @@ function Contenido({ estado, plan }: { estado: Estado; plan: Plan }) {
   function semanaNueva(sobras: Despensa) {
     const conSobras = sumarADespensa(despensa, sobras);
     const previo = { ...plan, fijados: [], cocinados: {} };
-    const resultado = armarMenu(prefs, Math.random, { previo, despensa: conSobras, favoritos });
+    const resultado = armarMenu(prefs, Math.random, {
+      previo,
+      despensa: conSobras,
+      favoritos,
+      recientes: todo.siguiente ? platosDe(todo.siguiente.plan) : [],
+    });
     setAbierto(null);
     if (!resultado.ok) {
       setAviso("No hay platos suficientes con tus ajustes.");
       return;
     }
-    guardar({ plan: resultado.plan, despensa: conSobras, comprados: [] });
+    guardar({ ...empezarSemana(todo, resultado.plan, hoy), despensa: conSobras });
     const n = Object.keys(sobras).length;
     setAviso(`Semana nueva lista.${n > 0 ? ` Guardamos ${contarProductos(n)} en tu despensa.` : ""}`);
     window.scrollTo({ top: 0 });
   }
 
+  function guardarSobras(sobras: Despensa) {
+    setAbierto(null);
+    guardar({ despensa: sumarADespensa(despensa, sobras), sobrantes: {} });
+    const n = Object.keys(sobras).length;
+    if (n > 0) setAviso(`Guardamos ${contarProductos(n)} en tu despensa.`);
+  }
+
   return (
-    <>
-      <BarraSemana compra={compra} estado={estado} />
-      <div className="mx-auto grid max-w-5xl gap-8 px-5 pt-6 pb-12 lg:grid-cols-[1fr_21rem] lg:gap-12 lg:pt-10">
-        <div>
-          <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">Tu semana</h1>
-          <p className="mt-1">
-            Para {prefs.personas} {prefs.personas === 1 ? "persona" : "personas"}, {prefs.dias} días.
-          </p>
-          <button type="button" onClick={otroMenu} className={`${BOTON} mt-4 w-full sm:w-auto`}>
+    <div className={PANTALLA}>
+      <EncabezadoSemana
+        titulo={tituloSemana(plan)}
+        detalle={`${cuando}, para ${contarPersonas(prefs.personas)}`}
+        anterior={esActual ? HACIA_PASADAS : HACIA_ACTUAL}
+        siguiente={esActual ? HACIA_PROXIMA : undefined}
+      />
+
+      <div className={`${REJILLA} mt-5`}>
+        <TarjetaPresupuesto centavos={compra.centavosTotal} presupuesto={presupuesto} />
+        <TarjetaLista compra={compra} comprados={comprados} href={lista} />
+        <div className="no-imprimir flex flex-wrap items-center gap-x-4 gap-y-2 @xl:col-span-2 @4xl:col-span-1 @4xl:flex-col @4xl:items-start @4xl:justify-center">
+          <button type="button" onClick={otroMenu} className={`${BOTON} w-full @xl:w-auto`}>
             <Icono nombre="cambiar" className="size-5" />
             Armar otro menú
           </button>
-          <p className="mt-2 text-base text-tinta-suave">Cambia todo menos lo que fijes o ya hayas cocinado.</p>
-
-          <Alertas estado={estado} plan={plan} faltan={compra.centavosTotal - presupuesto} />
-
-          <ol className="mt-8 space-y-10">
-            {plan.dias.map((_, dia) => (
-              <li key={DIAS[dia]}>
-                <h2 className="text-2xl leading-tight font-bold">{DIAS[dia]}</h2>
-                <div className="mt-3 space-y-4">
-                  {lugares
-                    .filter((x) => x.dia === dia)
-                    .map(({ lugar: l, tipo, id }) => (
-                      <Tarjeta
-                        key={tipo}
-                        r={receta(id)}
-                        estado={estado}
-                        dia={DIAS[dia]!.toLowerCase()}
-                        fijado={plan.fijados.includes(l)}
-                        cocinado={estaCocinado(plan, l)}
-                        alFijar={() =>
-                          guardar({
-                            plan: {
-                              ...plan,
-                              fijados: plan.fijados.includes(l) ? plan.fijados.filter((x) => x !== l) : [...plan.fijados, l],
-                            },
-                          })
-                        }
-                        alCambiar={() => setAbierto({ que: "cambiar", dia, tipo })}
-                        alCocinar={() => alternarCocinado(l, receta(id))}
-                      />
-                    ))}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <p className="text-[0.9375rem] leading-tight text-tinta-suave">
+            {esActual ? "Conserva lo que fijes o ya hayas cocinado." : "Conserva lo que fijes."}
+          </p>
         </div>
+      </div>
 
-        <div>
-          <div className="space-y-4 lg:sticky lg:top-32">
-            <TicketSemana compra={compra} presupuesto={presupuesto} />
-            <Explicacion compra={compra} />
-            <Link href="/lista" className={`${BOTON_PRINCIPAL} w-full`}>
-              Ver compras
-            </Link>
+      {vencida && (
+        <div className="mt-5">
+          <Caja color="border-azul">
+            <p className="font-bold">Esta semana ya terminó.</p>
+            <p>Arma la que sigue cuando quieras. Este menú quedará en Semanas pasadas.</p>
+            <button type="button" onClick={() => setAbierto({ que: "nueva" })} className={`${BOTON} mt-3`}>
+              Empezar otra semana
+            </button>
+          </Caja>
+        </div>
+      )}
+      {esActual && Object.keys(todo.sobrantes).length > 0 && (
+        <div className="mt-5">
+          <Caja color="border-azul">
+            <p className="font-bold">Empezó tu semana nueva. ¿Te sobró algo de la anterior?</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <button type="button" onClick={() => setAbierto({ que: "sobras" })} className={BOTON}>
+                Revisar qué sobró
+              </button>
+              <button type="button" onClick={() => guardar({ sobrantes: {} })} className={BOTON}>
+                No sobró nada
+              </button>
+            </div>
+          </Caja>
+        </div>
+      )}
+      <Alertas
+        estado={estado}
+        plan={plan}
+        faltan={compra.centavosTotal - presupuesto}
+        alEntender={() => guardarPlan({ ...plan, soltados: [] })}
+      />
+
+      <ol className={`${REJILLA} mt-5`}>
+        {lugares.map(({ lugar: l, dia, tipo, id }) => (
+          <li key={l} className="grid">
+            <Plato
+              r={receta(id)}
+              prefs={prefs}
+              dia={DIAS[dia]!}
+              numero={dia + 1}
+              solo={lugares.length === plan.dias.length}
+              fijado={plan.fijados.includes(l)}
+              favorito={favoritos.includes(id)}
+              cocinado={estaCocinado(plan, l)}
+              alFijar={() =>
+                guardarPlan({
+                  ...plan,
+                  fijados: plan.fijados.includes(l) ? plan.fijados.filter((x) => x !== l) : [...plan.fijados, l],
+                })
+              }
+              alCambiar={() => setAbierto({ que: "cambiar", dia, tipo })}
+              alCocinar={esActual ? () => alternarCocinado(l, receta(id)) : undefined}
+            />
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-10 grid gap-6 @3xl:grid-cols-2 @3xl:gap-10">
+        <TicketSemana compra={compra} presupuesto={presupuesto} />
+        <div className="space-y-4">
+          <Explicacion compra={compra} />
+          {!esActual && (
+            <p className="text-base text-tinta-suave">De tu despensa contamos solo lo que no usa esta semana.</p>
+          )}
+          <Link href={lista} className={`${BOTON_PRINCIPAL} w-full`}>
+            Ver compras
+          </Link>
+          {esActual && !vencida && (
             <button type="button" onClick={() => setAbierto({ que: "nueva" })} className={`${BOTON} w-full`}>
               Empezar otra semana
             </button>
-          </div>
+          )}
         </div>
       </div>
 
@@ -170,20 +296,25 @@ function Contenido({ estado, plan }: { estado: Estado; plan: Plan }) {
       {abierto?.que === "nueva" && (
         <SemanaNueva estado={estado} compra={compra} alEmpezar={semanaNueva} alCerrar={() => setAbierto(null)} />
       )}
+      {abierto?.que === "sobras" && (
+        <GuardarSobras sobrantes={todo.sobrantes} alGuardar={guardarSobras} alCerrar={() => setAbierto(null)} />
+      )}
       <Aviso texto={aviso} alCerrar={() => setAviso("")} />
-    </>
+    </div>
   );
 }
 
 const contarProductos = (n: number) => (n === 1 ? "1 producto" : `${n} productos`);
 
-function Alertas({ estado: { prefs }, plan, faltan }: { estado: Estado; plan: Plan; faltan: number }) {
+type PropsAlertas = { estado: Estado; plan: Plan; faltan: number; alEntender: () => void };
+
+function Alertas({ estado: { prefs }, plan, faltan, alEntender }: PropsAlertas) {
   const ids = platosDe(plan);
   const pocos = tiposDe(prefs).find((t) => recetasPermitidas(t, prefs).length < prefs.dias);
   const limita = pocos ? filtroQueMasLimita(pocos, prefs) : null;
   const conservados = plan.fijados.length + Object.keys(plan.cocinados).length;
   return (
-    <div className="mt-6 space-y-4 empty:hidden">
+    <div className="mt-5 space-y-4 empty:hidden">
       {faltan > 0 && (
         <Caja color="border-rojo">
           <p className="font-bold text-rojo">
@@ -210,7 +341,7 @@ function Alertas({ estado: { prefs }, plan, faltan }: { estado: Estado; plan: Pl
             Quitamos {enumerar(plan.soltados.map((id) => receta(id).nombre))} porque ya no{" "}
             {plan.soltados.length === 1 ? "va" : "van"} con tus ajustes.
           </p>
-          <button type="button" onClick={() => guardar({ plan: { ...plan, soltados: [] } })} className={`${BOTON} mt-3`}>
+          <button type="button" onClick={alEntender} className={`${BOTON} mt-3`}>
             Entendido
           </button>
         </Caja>
@@ -237,99 +368,78 @@ function Alertas({ estado: { prefs }, plan, faltan }: { estado: Estado; plan: Pl
   );
 }
 
-function Caja({ color, children }: { color: string; children: ReactNode }) {
-  return <div className={`border-l-4 ${color} bg-papel px-4 py-3`}>{children}</div>;
-}
-
-type PropsTarjeta = {
+type PropsPlato = {
   r: Receta;
-  estado: Estado;
+  prefs: Preferencias;
   dia: string;
+  numero: number;
+  /** El día lleva un solo plato, así que basta con numerarlo. */
+  solo: boolean;
   fijado: boolean;
+  favorito: boolean;
   cocinado: boolean;
   alFijar: () => void;
   alCambiar: () => void;
-  alCocinar: () => void;
+  /** Sin esto no se ofrece: la próxima semana todavía no se cocina. */
+  alCocinar?: () => void;
 };
 
-function Tarjeta({ r, estado: { prefs, favoritos }, dia, fijado, cocinado, alFijar, alCambiar, alCocinar }: PropsTarjeta) {
-  const favorito = favoritos.includes(r.id);
-  const de = `${r.nombre} del ${dia}`;
-  const motivo = `motivo-${dia}-${r.tipo}`;
+function Plato({ r, prefs, dia, numero, solo, fijado, favorito, cocinado, alFijar, alCambiar, alCocinar }: PropsPlato) {
+  const de = `${r.nombre} del ${dia.toLowerCase()}`;
+  const comida = r.tipo === "merienda" ? "Merienda" : "Almuerzo";
   return (
-    <article className="overflow-hidden rounded-[8px] bg-papel">
-      <FotoPlato receta={r} />
-      <div className="px-4 pt-4">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-base text-tinta-suave">
-              {NOMBRE_TIPO[r.tipo]}
-              {cocinado && <strong className="text-azul">, ya cocinado</strong>}
-            </p>
-            <h3 className="text-[1.375rem] leading-tight font-bold">
-              <Link href={`/receta/${r.id}`} className="underline decoration-corte decoration-2 underline-offset-4 hover:text-azul hover:decoration-azul">
-                {r.nombre}
-              </Link>
-            </h3>
-          </div>
-          <PrecioPersona r={r} prefs={prefs} />
-        </div>
-        <Resumen r={r} />
-        {!cocinado && r.pasos.some((p) => p.includes("remojo")) && (
-          <p className="mt-1 text-base font-bold">Deja el grano en remojo la noche anterior</p>
-        )}
-        <details>
-          <summary className="inline-flex min-h-11 items-center text-base text-azul underline underline-offset-4">
-            Ver ticket<span className="sr-only"> de {r.nombre}</span>
-          </summary>
-          <TicketPlato titulo={r.nombre} costo={costoPlato(r, prefs)} personas={prefs.personas} />
-        </details>
-      </div>
-      {(fijado || cocinado) && (
-        <p id={motivo} className="px-4 pt-2 text-base text-tinta-suave">
-          {cocinado ? "Ya lo cocinaste, por eso no se cambia." : "Está fijado. Suéltalo para poder cambiarlo."}
-        </p>
-      )}
-      <div className="no-imprimir mt-2 grid grid-cols-4 border-t border-corte">
-        <Accion icono="fijar" texto={fijado ? "Fijado" : "Fijar"} etiqueta={fijado ? `Fijado, soltar ${de}` : `Fijar ${de}`} activo={fijado} inactivo={cocinado} alTocar={alFijar} />
-        <Accion
-          icono="favorito"
-          texto="Favorito"
-          etiqueta={favorito ? `Favorito, quitar ${r.nombre}` : `Favorito, guardar ${r.nombre}`}
-          activo={favorito}
-          alTocar={() => alternarFavorito(r.id)}
-        />
-        <Accion icono="cambiar" texto="Cambiar" etiqueta={`Cambiar ${de}`} inactivo={fijado || cocinado} describe={fijado || cocinado ? motivo : undefined} alTocar={alCambiar} />
-        <Accion icono="cocinado" texto="Cocinado" etiqueta={cocinado ? `Cocinado, desmarcar ${de}` : `Cocinado, marcar ${de}`} activo={cocinado} alTocar={alCocinar} />
-      </div>
-    </article>
-  );
-}
-
-type PropsAccion = {
-  icono: NombreIcono;
-  texto: string;
-  etiqueta: string;
-  activo?: boolean;
-  inactivo?: boolean;
-  describe?: string;
-  alTocar: () => void;
-};
-
-function Accion({ icono, texto, etiqueta, activo, inactivo, describe, alTocar }: PropsAccion) {
-  return (
-    <button
-      type="button"
-      onClick={alTocar}
-      disabled={inactivo}
-      aria-label={etiqueta}
-      aria-describedby={describe}
-      className={`flex min-h-15 flex-col items-center justify-center gap-0.5 border-l border-corte text-[0.8125rem] first:border-l-0 focus-visible:-outline-offset-3 disabled:cursor-not-allowed disabled:text-tinta-suave ${
-        activo ? "font-bold text-azul" : "enabled:hover:text-azul"
-      }`}
+    <TarjetaPlato
+      r={r}
+      prefs={prefs}
+      etiqueta={
+        <>
+          {solo ? (
+            <>
+              <strong className="block">
+                {comida} {numero}
+              </strong>
+              {dia}
+            </>
+          ) : (
+            <strong>
+              {dia}, {NOMBRE_TIPO[r.tipo].toLowerCase()}
+            </strong>
+          )}
+          {cocinado && <span className="block text-azul">Ya cocinado</span>}
+        </>
+      }
+      acciones={
+        <>
+          <BotonRedondo icono="fijar" etiqueta={fijado ? `Fijado, soltar ${de}` : `Fijar ${de}`} titulo={fijado ? "Soltar" : "Fijar"} activo={fijado} inactivo={cocinado} alTocar={alFijar} />
+          <BotonRedondo
+            icono="favorito"
+            etiqueta={favorito ? `Favorito, quitar ${r.nombre}` : `Favorito, guardar ${r.nombre}`}
+            titulo={favorito ? "Quitar de favoritos" : "Guardar en favoritos"}
+            activo={favorito}
+            alTocar={() => alternarFavorito(r.id)}
+          />
+          <BotonRedondo
+            icono="cambiar"
+            etiqueta={`Cambiar ${de}${cocinado ? ": ya lo cocinaste" : fijado ? ": suéltalo primero" : ""}`}
+            titulo={cocinado ? "Ya lo cocinaste" : fijado ? "Suéltalo para poder cambiarlo" : "Cambiar"}
+            inactivo={fijado || cocinado}
+            alTocar={alCambiar}
+          />
+          {alCocinar && (
+            <BotonRedondo
+              icono="cocinado"
+              etiqueta={cocinado ? `Cocinado, desmarcar ${de}` : `Cocinado, marcar ${de}`}
+              titulo={cocinado ? "Desmarcar cocinado" : "Marcar como cocinado"}
+              activo={cocinado}
+              alTocar={alCocinar}
+            />
+          )}
+        </>
+      }
     >
-      <Icono nombre={icono} lleno={activo && icono !== "cocinado"} className="size-5" />
-      {texto}
-    </button>
+      {!cocinado && r.pasos.some((p) => p.includes("remojo")) && (
+        <p className="mt-1 text-base font-bold">Deja el grano en remojo la noche anterior</p>
+      )}
+    </TarjetaPlato>
   );
 }

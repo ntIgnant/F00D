@@ -1,6 +1,6 @@
 "use client";
 
-import { Icono } from "@/components/icono";
+import { BotonRedondo } from "@/components/tarjeta-plato";
 import { alternarFavorito, useEstado } from "@/lib/almacen";
 import type { Receta } from "@/lib/datos";
 import type { Preferencias } from "@/lib/filtros";
@@ -27,16 +27,15 @@ export function Resumen({ r }: { r: Receta }) {
   );
 }
 
-export function BotonFavorito({ r, className = "" }: { r: Receta; className?: string }) {
+export function BotonFavorito({ r }: { r: Receta }) {
   const guardado = useEstado()?.favoritos.includes(r.id) ?? false;
   return (
-    <button
-      type="button"
-      onClick={() => alternarFavorito(r.id)}
-      aria-label={guardado ? `Quitar ${r.nombre} de favoritos` : `Guardar ${r.nombre} en favoritos`}
-      className={`grid size-11 shrink-0 place-items-center rounded-[4px] hover:text-azul ${guardado ? "text-azul" : ""} ${className}`}
-    >
-      <Icono nombre="favorito" lleno={guardado} />
-    </button>
+    <BotonRedondo
+      icono="favorito"
+      etiqueta={guardado ? `Quitar ${r.nombre} de favoritos` : `Guardar ${r.nombre} en favoritos`}
+      titulo={guardado ? "Quitar de favoritos" : "Guardar en favoritos"}
+      activo={guardado}
+      alTocar={() => alternarFavorito(r.id)}
+    />
   );
 }

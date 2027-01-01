@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Space_Mono } from "next/font/google";
 import type { ReactNode } from "react";
-import { Navegacion } from "@/components/navegacion";
+import { Marco } from "@/components/marco";
+import { GUION_MENU } from "@/lib/preferencia-menu";
 import "./globals.css";
 
 const texto = Archivo({ subsets: ["latin"], variable: "--fuente-texto" });
@@ -17,10 +18,12 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-EC" className={`${texto.variable} ${ticket.variable}`}>
-      <body className="min-h-dvh pb-24 font-sans text-[1.0625rem] leading-normal antialiased md:pb-0">
-        <Navegacion />
-        <main>{children}</main>
+    <html lang="es-EC" className={`${texto.variable} ${ticket.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: GUION_MENU }} />
+      </head>
+      <body className="min-h-dvh font-sans text-[1.0625rem] leading-normal antialiased">
+        <Marco>{children}</Marco>
       </body>
     </html>
   );

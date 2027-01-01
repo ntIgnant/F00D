@@ -3,6 +3,7 @@
 @theme {
   --color-mostrador: #e9ecf1;
   --color-papel: #ffffff;
+  --color-panel: #dce2f2;
   --color-tinta: #15181e;
   --color-tinta-suave: #4a5160;
   --color-azul: #1f3fe0;
@@ -13,6 +14,15 @@
   --color-corte: #a9b0bd;
   --font-sans: var(--fuente-texto), system-ui, sans-serif;
   --font-ticket: var(--fuente-ticket), ui-monospace, monospace;
+}
+
+/* Hay lugar para el menú lateral con textos, y la persona no lo contrajo. */
+@custom-variant ancho {
+  @media (width >= 64rem) {
+    html:not([data-menu="contraido"]) & {
+      @slot;
+    }
+  }
 }
 
 @layer base {

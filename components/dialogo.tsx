@@ -12,6 +12,7 @@ export function Dialogo({ titulo, alCerrar, children, completo }: Props) {
     const d = ref.current;
     const antes = document.activeElement;
     d?.showModal();
+    d?.querySelector<HTMLElement>("[data-foco]")?.focus();
     return () => {
       d?.close();
       // La ventana ya salió de la página, así que el navegador no devuelve el foco por su cuenta.
@@ -20,7 +21,7 @@ export function Dialogo({ titulo, alCerrar, children, completo }: Props) {
   }, []);
   const forma = completo
     ? "m-0 h-dvh max-h-none w-screen max-w-none"
-    : "mx-0 mt-auto mb-0 max-h-[88dvh] w-screen max-w-none sm:m-auto sm:max-w-xl sm:rounded-[8px]";
+    : "mx-0 mt-auto mb-0 max-h-[88dvh] w-screen max-w-none sm:m-auto sm:max-w-xl sm:rounded-2xl";
   return (
     <dialog
       ref={ref}

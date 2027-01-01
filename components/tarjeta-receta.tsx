@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BotonFavorito, PrecioPersona, Resumen } from "@/components/datos-plato";
+import { BotonFavorito } from "@/components/datos-plato";
 import { Dialogo } from "@/components/dialogo";
-import { FotoPlato } from "@/components/foto-plato";
 import { BOTON, ENLACE } from "@/components/sin-menu";
+import { BotonRedondo, TarjetaPlato } from "@/components/tarjeta-plato";
 import { type Estado, guardar, useEstado } from "@/lib/almacen";
 import { type Receta, receta } from "@/lib/datos";
 import { motivos } from "@/lib/filtros";
-import { DIAS, NOMBRE_TIPO, enumerar } from "@/lib/formato";
+import { DIAS, NOMBRE_REGION, NOMBRE_TIPO, enumerar } from "@/lib/formato";
 import { type Plan, lugar } from "@/lib/menu";
 import { estaCocinado, ponerEnDia } from "@/lib/semana";
 
@@ -17,48 +17,48 @@ export function TarjetaReceta({ r, estado, alAvisar }: { r: Receta; estado: Esta
   const m = motivos(r, estado.prefs);
   const todos = [...m.comida, ...m.cocina];
   return (
-    <article className="flex flex-col overflow-hidden rounded-[8px] bg-papel">
-      <FotoPlato receta={r} />
-      <div className="flex grow flex-col p-4">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-base text-tinta-suave">{NOMBRE_TIPO[r.tipo]}</p>
-            <h2 className="text-[1.375rem] leading-tight font-bold">
-              <Link href={`/receta/${r.id}`} className="underline decoration-corte decoration-2 underline-offset-4 hover:text-azul hover:decoration-azul">
-                {r.nombre}
-              </Link>
-            </h2>
-          </div>
-          <PrecioPersona r={r} prefs={estado.prefs} />
-        </div>
-        <Resumen r={r} />
-        {todos.length > 0 && <p className="mt-1 text-base font-bold">No va con tus ajustes: {enumerar(todos)}.</p>}
-        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <PonerEnSemana r={r} alAvisar={alAvisar} />
+    <TarjetaPlato
+      r={r}
+      prefs={estado.prefs}
+      etiqueta={
+        <>
+          <strong className="block">{NOMBRE_TIPO[r.tipo]}</strong>
+          {NOMBRE_REGION[r.region]}
+        </>
+      }
+      acciones={
+        <>
           <BotonFavorito r={r} />
-        </div>
-      </div>
-    </article>
+          <PonerEnSemana redondo r={r} alAvisar={alAvisar} />
+        </>
+      }
+    >
+      {todos.length > 0 && <p className="mt-1 text-base font-bold">No va con tus ajustes: {enumerar(todos)}.</p>}
+    </TarjetaPlato>
   );
 }
 
 /** Botón y ventana para poner una receta en un día. Lo que se evita no se puede poner a mano. */
-export function PonerEnSemana({ r, alAvisar }: { r: Receta; alAvisar: (t: string) => void }) {
+export function PonerEnSemana({ r, redondo, alAvisar }: { r: Receta; redondo?: boolean; alAvisar: (t: string) => void }) {
   const estado = useEstado();
   const [abierto, setAbierto] = useState(false);
   if (!estado) return null;
   const { comida } = motivos(r, estado.prefs);
   return (
     <>
-      <button
-        type="button"
-        disabled={comida.length > 0}
-        onClick={() => setAbierto(true)}
-        aria-label={`Poner en mi semana: ${r.nombre}`}
-        className={BOTON}
-      >
-        Poner en mi semana
-      </button>
+      {redondo ? (
+        <BotonRedondo
+          icono="agregar"
+          etiqueta={`Poner en mi semana: ${r.nombre}`}
+          titulo="Poner en mi semana"
+          inactivo={comida.length > 0}
+          alTocar={() => setAbierto(true)}
+        />
+      ) : (
+        <button type="button" disabled={comida.length > 0} onClick={() => setAbierto(true)} className={BOTON}>
+          Poner en mi semana
+        </button>
+      )}
       {abierto && (
         <Dialogo titulo="¿Qué día lo comes?" alCerrar={() => setAbierto(false)}>
           <ElegirDia

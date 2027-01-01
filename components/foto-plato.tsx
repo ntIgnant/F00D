@@ -12,7 +12,7 @@ export function FotoPlato({ receta: { foto }, principal, className = "" }: Props
       alt={foto.descripcion}
       width={foto.ancho}
       height={foto.alto}
-      sizes="(min-width: 1024px) 40rem, 100vw"
+      sizes="(min-width: 1200px) 22rem, (min-width: 768px) 50vw, 100vw"
       loading={principal ? "eager" : "lazy"}
       className={`aspect-[3/2] w-full object-cover ${className}`}
     />

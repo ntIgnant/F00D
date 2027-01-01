@@ -5,12 +5,11 @@ import { z } from "zod";
 import { EQUIPOS, EVITABLES, REGIONES, TIPOS, type Tipo, buscarIngrediente, buscarReceta } from "@/lib/datos";
 import { PREFERENCIAS_INICIALES } from "@/lib/filtros";
 import { hoyEnEcuador } from "@/lib/formato";
+import { CLAVE_MENU } from "@/lib/preferencia-menu";
 import { MAX_PASADAS, type Siguiente, alDia } from "@/lib/semanas";
 import { type Lugar, type Plan, calcularCompra, platosDe } from "@/lib/menu";
 
 const CLAVE = "f00d:v1";
-/** Si el menú lateral quedó contraído. Va aparte porque app/layout.tsx lo lee antes de mostrar la página. */
-export const CLAVE_MENU = "f00d:menu";
 
 export const PRESUPUESTO_MIN = 5;
 export const PRESUPUESTO_MAX = 500;

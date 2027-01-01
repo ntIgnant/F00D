@@ -4,6 +4,7 @@ import { type ReactNode, useDeferredValue, useState } from "react";
 import { Aviso } from "@/components/aviso";
 import { Icono } from "@/components/icono";
 import { BOTON, CAMPO, Cargando } from "@/components/sin-menu";
+import { PANTALLA, REJILLA } from "@/components/tarjeta-plato";
 import { TarjetaReceta } from "@/components/tarjeta-receta";
 import { type Estado, useEstado } from "@/lib/almacen";
 import { REGIONES, TIPOS, recetas } from "@/lib/datos";
@@ -52,7 +53,7 @@ function Contenido({ estado }: { estado: Estado }) {
   const filtrando = f.texto || f.tipo || f.region || f.minutos || f.centavos || f.principal;
 
   return (
-    <div className="mx-auto max-w-5xl px-5 pt-6 pb-12 lg:pt-10">
+    <div className={PANTALLA}>
       <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">Recetas</h1>
       <search className="mt-4 block">
         <label className="block">
@@ -67,7 +68,7 @@ function Contenido({ estado }: { estado: Estado }) {
             />
           </span>
         </label>
-        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div className="mt-3 grid grid-cols-2 gap-3 @3xl:grid-cols-5">
           <Elegir titulo="Tipo" valor={f.tipo} alElegir={(tipo) => cambiar({ tipo })}>
             <option value="">Todos</option>
             {TIPOS.filter((t) => recetas.some((r) => r.tipo === t)).map((t) => (
@@ -133,7 +134,7 @@ function Contenido({ estado }: { estado: Estado }) {
       {visibles.length === 0 && (
         <p className="mt-6">No hay recetas así. Prueba con otra palabra o quita algún filtro.</p>
       )}
-      <ul className="mt-4 grid gap-4 md:grid-cols-2">
+      <ul className={`${REJILLA} mt-4`}>
         {visibles.map((r) => (
           <li key={r.id} className="grid">
             <TarjetaReceta r={r} estado={estado} alAvisar={setAviso} />

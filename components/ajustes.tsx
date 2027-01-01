@@ -12,7 +12,8 @@ import { type Estado, borrarTodo, guardar, useEstado } from "@/lib/almacen";
 import { REGIONES } from "@/lib/datos";
 import type { Preferencias } from "@/lib/filtros";
 import { NOMBRE_REGION, textoSinPlatos } from "@/lib/formato";
-import { armarMenu } from "@/lib/menu";
+import { armarMenu, platosDe } from "@/lib/menu";
+import { despensaLibre } from "@/lib/semanas";
 
 export function Ajustes() {
   const estado = useEstado();
@@ -46,7 +47,19 @@ function Formulario({ estado }: { estado: Estado }) {
       setError(textoSinPlatos(resultado));
       return;
     }
-    guardar({ prefs: finales, plan: resultado.plan });
+    let { siguiente } = estado;
+    if (siguiente) {
+      const proxima = armarMenu(finales, Math.random, {
+        previo: siguiente.plan,
+        conservar: "todo",
+        despensa: despensaLibre({ plan: resultado.plan, prefs: finales, despensa }),
+        favoritos,
+        recientes: platosDe(resultado.plan),
+      });
+      // Con las mismas preferencias ya se armó la actual, así que esta también se puede armar.
+      siguiente = proxima.ok ? { ...siguiente, plan: proxima.plan } : null;
+    }
+    guardar({ prefs: finales, plan: resultado.plan, siguiente });
     router.push("/menu");
   }
 
@@ -103,7 +116,7 @@ function Formulario({ estado }: { estado: Estado }) {
           </button>
           {plan && (
             <p className="text-base text-tinta-suave">
-              Conservamos tu menú y cambiamos solo los platos que ya no van con tus ajustes.
+              Conservamos {estado.siguiente ? "tus menús" : "tu menú"} y cambiamos solo los platos que ya no van con tus ajustes.
             </p>
           )}
         </div>
@@ -114,7 +127,7 @@ function Formulario({ estado }: { estado: Estado }) {
           Mis datos
         </h2>
         <p className="mt-2">
-          Tu menú, despensa, favoritos y notas se guardan solo en este navegador. Si borras sus datos o cambias de teléfono,
+          Tus menús, despensa, favoritos y notas se guardan solo en este navegador. Si borras sus datos o cambias de teléfono,
           se pierden.
         </p>
         <button type="button" onClick={() => setBorrando(true)} className={`${BOTON} mt-4 text-rojo`}>
@@ -123,7 +136,7 @@ function Formulario({ estado }: { estado: Estado }) {
       </section>
       {borrando && (
         <Dialogo titulo="¿Borrar tus datos?" alCerrar={() => setBorrando(false)}>
-          <p>Se borran tu menú, ajustes, despensa, favoritos y notas de este navegador. No se pueden recuperar.</p>
+          <p>Se borran tus menús, ajustes, despensa, favoritos y notas de este navegador. No se pueden recuperar.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" onClick={() => setBorrando(false)} className={BOTON}>
               Conservar mis datos
@@ -147,7 +160,7 @@ function Formulario({ estado }: { estado: Estado }) {
 
 function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="mt-6 rounded-[8px] bg-papel p-5 sm:p-7">
+    <section className="mt-6 rounded-2xl bg-papel p-5 sm:p-7">
       <h2 className="border-b border-corte pb-2 text-2xl leading-tight font-bold">{titulo}</h2>
       <div className="mt-5 space-y-7">{children}</div>
     </section>

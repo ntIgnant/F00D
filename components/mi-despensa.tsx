@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from "react";
 import { Aviso } from "@/components/aviso";
 import { BOTON, BOTON_PRINCIPAL, CAMPO, Cargando } from "@/components/sin-menu";
+import { PANTALLA, REJILLA } from "@/components/tarjeta-plato";
 import { type Estado, guardar, useEstado } from "@/lib/almacen";
 import { type Ingrediente, SECCIONES, ingrediente, ingredientes, precio } from "@/lib/datos";
 import { sinTildes } from "@/lib/filtros";
@@ -45,7 +46,7 @@ function Contenido({ estado: { despensa, plan, prefs } }: { estado: Estado }) {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-5 pt-6 pb-12 lg:pt-10">
+    <div className={PANTALLA}>
       <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">Despensa</h1>
       <p className="mt-2 max-w-[60ch]">
         Lo que ya tienes en casa. Lo descontamos de tus compras y lo restamos cuando marcas un plato como cocinado.
@@ -63,7 +64,7 @@ function Contenido({ estado: { despensa, plan, prefs } }: { estado: Estado }) {
           <h2 id={`d-${seccion}`} className="text-2xl leading-tight font-bold">
             {NOMBRE_SECCION[seccion]}
           </h2>
-          <ul className="mt-2 rounded-[8px] bg-papel px-4">
+          <ul className={`${REJILLA} mt-3`}>
             {productos.map((i) => (
               <Producto
                 key={i.id}
@@ -106,7 +107,7 @@ function Agregar({ alAgregar }: { alAgregar: (id: string, n: number) => void }) 
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="mt-5 rounded-[8px] bg-papel p-4">
+    <form onSubmit={enviar} noValidate className="mt-5 max-w-3xl rounded-2xl bg-papel p-5">
       <div className="grid gap-4 sm:grid-cols-[1fr_11rem]">
         <label className="block">
           <span className="font-bold">Producto</span>
@@ -178,12 +179,12 @@ function Producto({ i, n, uso, alCambiar, alQuitar }: PropsProducto) {
     setBorrador(null);
   }
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-corte py-3 last:border-b-0">
+    <li className="flex flex-col justify-between gap-3 rounded-2xl bg-papel p-4">
       <div>
         <p className="font-bold">{i.nombre}</p>
         {uso !== undefined && <p className="text-base text-tinta-suave">Tu semana usa {cantidad(uso, i.unidadBase)}</p>}
       </div>
-      <div className="ml-auto flex items-center gap-2">
+      <div className="flex items-center gap-2">
         <input
           inputMode="decimal"
           autoComplete="off"
@@ -194,7 +195,7 @@ function Producto({ i, n, uso, alCambiar, alQuitar }: PropsProducto) {
           onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
           className={`${CAMPO} max-w-24 text-right font-ticket`}
         />
-        <span aria-hidden className="w-12 text-base">
+        <span aria-hidden className="grow text-base">
           {i.unidadBase === "unidad" ? "uni." : i.unidadBase === "atado" ? "atado" : i.unidadBase}
         </span>
         <button type="button" onClick={alQuitar} aria-label={`Quitar ${i.nombre}`} className={BOTON}>

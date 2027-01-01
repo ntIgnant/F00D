@@ -18,6 +18,22 @@ export function fechaCorta(iso: string): string {
   return `${dia}\u00a0${MESES[mes! - 1]}\u00a0${anio}`;
 }
 
+const MESES_LARGOS = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+
+/** "del 4 al 8 de enero", o "del 28 de diciembre al 1 de enero" si cambia el mes. */
+export function rangoSemana(lunes: string, dias: number): string {
+  const inicio = new Date(`${lunes}T00:00:00Z`);
+  const fin = new Date(inicio);
+  fin.setUTCDate(fin.getUTCDate() + dias - 1);
+  const mes = (d: Date) => ` de ${MESES_LARGOS[d.getUTCMonth()]}`;
+  const mismoMes = inicio.getUTCMonth() === fin.getUTCMonth();
+  return `del ${inicio.getUTCDate()}${mismoMes ? "" : mes(inicio)} al ${fin.getUTCDate()}${mes(fin)}`;
+}
+
+export const contarPersonas = (n: number) => `${n} ${n === 1 ? "persona" : "personas"}`;
+
 export function hoyEnEcuador(ahora = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Guayaquil" }).format(ahora);
 }
