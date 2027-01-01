@@ -27,6 +27,7 @@ npm run build
 - `lib/menu.ts`: cálculo de la compra, armado del menú y macros.
 - `lib/filtros.ts`: preferencias y qué recetas cumplen.
 - `lib/semana.ts`: cocinar, despensa y poner platos a mano.
+- `lib/semanas.ts`: semana actual, próxima y pasadas, y cambio de lunes.
 - `lib/almacen.ts`: guardado en el navegador.
 - `components/` y `app/`: pantallas.
 - `agent/`: contexto, especificaciones, tecnología y costos.

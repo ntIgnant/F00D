@@ -101,12 +101,14 @@ Pedido del dueño. Detalle por pantalla en [especificaciones.md](especificacione
 - El ticket se conserva en receta, total de compras y resumen de la semana.
 - No usar verde con coral, fondo crema, toldo a rayas, Baloo ni letra manuscrita.
 
-**Primera versión aplicada el 2027-01-01**, todavía con navegación arriba y barra fija. Detalles que siguen vigentes:
+**Aplicado el 2027-01-01.** Detalles:
 
 - Iconos propios de trazo, en `components/icono.tsx`, siempre con texto o nombre accesible.
 - La cifra resaltada en Semana y Compras es el total de la compra; en Receta, el costo por persona.
 - Las ventanas (cambiar plato, elegir día, otra semana) suben desde abajo en el celular y van centradas en escritorio. El modo cocina ocupa toda la pantalla.
 - La portada y el cuestionario no muestran las secciones.
+- Color nuevo `panel` (`#DCE2F2`): fondo del plato sin foto y del botón redondo activo.
+- En una tarjeta de plato, los botones son solo icono; el nombre va como etiqueta accesible y al pasar el cursor.
 
 ## Fotos
 

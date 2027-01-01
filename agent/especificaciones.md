@@ -22,7 +22,10 @@
 |---|---|
 | `/` | Portada con el precio de un plato y un botón. Con menú guardado, pasa a `/menu` |
 | `/empezar` | Cuestionario de cinco pasos |
-| `/menu` | Semana: presupuesto y avance fijos arriba, tarjeta por plato, cambio de plato, otro menú y otra semana |
+| `/menu` | Semana: tarjetas de presupuesto y compras, rejilla de platos, cambio de plato, otro menú y otra semana |
+| `/proxima` | Armar y editar el menú de la semana siguiente |
+| `/proxima/compras` | Compras de la próxima semana, con sus propias casillas |
+| `/pasadas` | Las últimas 8 semanas, con platos, total y botón para repetir |
 | `/lista` | Compras por sección, casillas, "Ya lo tengo" y total por paquetes |
 | `/recetas` | Todas las recetas, con buscador y filtros; poner un plato en un día |
 | `/receta/[id]` | Ticket según las personas, pasos, modo cocina, macros, para llevar y notas |
@@ -96,7 +99,7 @@ Se toma la estructura: secciones, orden de la información y funciones. No se to
 
 ### Layout como Pimzi (2027-01-01)
 
-Pedido del dueño: "el mismo layout de Pimzi, las opciones a la izquierda, no arriba; lo más parecido posible". **Estado: por construir.** Prevalece sobre lo que digan A2 y A4 de la distribución en pantalla. Medidas tomadas de capturas de Pimzi a 1280 px.
+Pedido del dueño: "el mismo layout de Pimzi, las opciones a la izquierda, no arriba; lo más parecido posible". **Estado: construido y probado en local el 2027-01-01**, a 390, 820 y 1280 px. Prevalece sobre lo que digan A2 y A4 de la distribución en pantalla. Medidas tomadas de capturas de Pimzi a 1280 px.
 
 **Menú lateral (desde 1024 px)**
 
@@ -136,6 +139,30 @@ Pedido del dueño: "el mismo layout de Pimzi, las opciones a la izquierda, no ar
 - Los datos ya guardados de quien usa la app se conservan al migrar.
 
 **No se incluyen** por ahora "¿Tienes una idea?", instalar la app ni el plan de pago.
+
+### Decisiones al construir el layout
+
+Tomadas por el agente; el dueño puede cambiarlas.
+
+**Semanas**
+
+- Cada menú pertenece a una semana que empieza en lunes, con la fecha de Ecuador. Un menú nuevo armado en sábado o domingo es para la semana que viene.
+- Los menús guardados antes de este cambio reciben su semana la primera vez que se abre la app.
+- Al llegar el lunes, la próxima semana pasa a ser la actual aunque la pestaña haya quedado abierta. La app pregunta qué sobró de lo marcado como comprado; nada entra solo a la despensa.
+- Si no hay próxima semana armada, el menú anterior se queda a la vista con un aviso y un botón para empezar otra. Nunca aparece una semana vacía.
+- La próxima semana cuenta solo con la despensa que esta no va a usar, procura no repetir sus platos y no ofrece "Cocinado" ni "Ya lo tengo".
+- Guardar Ajustes revisa las dos semanas: lo que se evita manda en ambas.
+- Un menú que se reemplaza dentro de su misma semana solo se guarda en Semanas pasadas si ya se cocinó algo de él.
+- "Repetir" usa los ajustes de hoy, así que cambia los platos que ya no van. Va a la próxima semana y pide confirmar si ya hay una; si la actual terminó, va a la actual.
+- El total de una semana pasada es el estimado con los precios de ese momento.
+
+**Pantalla**
+
+- El número de columnas depende del espacio que deja el menú. Entre 1024 px y unos 1210 px, con el menú abierto, salen 2 columnas: con 3 no caben los cuatro botones de 44 px.
+- El tercer espacio junto a Presupuesto y Lista de compras lleva "Armar otro menú".
+- Si el día lleva un solo plato, la etiqueta es "Almuerzo 1" con el día debajo.
+- En el celular, el panel sin foto es más bajo (2:1 en lugar de 3:2): en una columna no hay nada que alinear.
+- El buscador abre una ventana con resultados desde cualquier pantalla; Enter abre el primero.
 
 ### Fase A: estructura y funciones, sin cuentas
 
