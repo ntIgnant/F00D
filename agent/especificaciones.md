@@ -94,11 +94,54 @@ Para una persona, el sobrante de frescos sigue siendo alto: cerca de 40 % de la 
 
 Se toma la estructura: secciones, orden de la información y funciones. No se toman su nombre, logo, textos, fotos, recetas, código, datos ni su combinación de colores, tipografías y toldo. La identidad sigue siendo ticket de caja.
 
+### Layout como Pimzi (2027-01-01)
+
+Pedido del dueño: "el mismo layout de Pimzi, las opciones a la izquierda, no arriba; lo más parecido posible". **Estado: por construir.** Prevalece sobre lo que digan A2 y A4 de la distribución en pantalla. Medidas tomadas de capturas de Pimzi a 1280 px.
+
+**Menú lateral (desde 1024 px)**
+
+- Fijo a la izquierda, alto completo, unos 248 px, separado por una línea. El contenido ocupa el resto; no queda navegación arriba.
+- De arriba abajo:
+  1. Nombre "yatecomo" y botón para contraer el menú a solo iconos. Se recuerda si quedó contraído.
+  2. Buscador de recetas, con atajo Ctrl/⌘ K.
+  3. Grupo **Mi semana**: Semana, Próxima semana, Compras (con contador "0/24") y Semanas pasadas.
+  4. Grupo **Mi cocina**: Recetas, Despensa y Favoritos.
+  5. Al pie, tras una línea: Ajustes, en una tarjeta con las personas y el presupuesto.
+- Cada opción lleva icono y texto. La activa va en una tarjeta de `papel` con borde.
+- Entre 768 y 1023 px, el menú aparece contraído a iconos con nombre accesible.
+- En el celular: cabecera con el nombre y un botón de menú que abre estas mismas opciones, más la barra inferior de cinco secciones.
+- La portada y el cuestionario siguen sin menú.
+
+**Semana**
+
+- Encabezado en una línea: supermercado, "5 almuerzos en Tía", "Esta semana, para 4 personas" y flechas de semana anterior y siguiente a la derecha.
+- Debajo, dos tarjetas en la misma rejilla de los platos: **Presupuesto** (anillo de avance, total y "de $65") y **Lista de compras** ("0/24 marcados", barra y flecha que lleva a Compras). Reemplazan a la barra fija.
+- Platos en rejilla: 3 columnas en escritorio, 2 en tableta, 1 en celular.
+- Cada plato, en este orden: foto grande; fila con la etiqueta ("Almuerzo 1") a la izquierda y los botones redondos fijar, favorito, cambiar y cocinado a la derecha; nombre; tiempo y costo por persona; franja de cuatro cifras (kcal, proteína, carbohidratos y grasa).
+- Si un almuerzo tiene sopa y segundo, son dos tarjetas seguidas con etiquetas "Lunes, sopa" y "Lunes, segundo".
+- El ticket de la semana y la explicación del total van debajo de los platos. El ticket de cada plato se ve en su receta.
+
+**Compras**
+
+- Columna centrada de unos 620 px: título, cantidad de productos y personas; tarjeta del total con barra y lo que queda del presupuesto; secciones por pasillo.
+- Cada producto es una tarjeta: casilla, nombre, "compras X, usas Y", precio y botón "Ya lo tengo". Se conservan fuente y fecha.
+- Sin tarjeta de ahorro: no tenemos datos que la respalden.
+
+**Recetas, Favoritos y Despensa:** misma rejilla y mismas tarjetas dentro del nuevo marco.
+
+**Funciones nuevas que pide este layout**
+
+- **Próxima semana:** armar y guardar el menú siguiente sin perder el actual. Al llegar el lunes pasa a ser el actual.
+- **Semanas pasadas:** las últimas 8, con platos, total y botón para repetirla. Se guardan en el navegador.
+- Los datos ya guardados de quien usa la app se conservan al migrar.
+
+**No se incluyen** por ahora "¿Tienes una idea?", instalar la app ni el plan de pago.
+
 ### Fase A: estructura y funciones, sin cuentas
 
 **Estado:** A1 a A9 construidas y probadas el 2027-01-01.
 
-**Navegación:** cinco secciones, abajo en el celular y arriba en escritorio: Semana (`/menu`), Compras (`/lista`), Recetas (`/recetas`), Despensa (`/despensa`) y Favoritos (`/favoritos`). Ajustes (`/ajustes`) se abre desde la cabecera. Las rutas que ya existen se conservan.
+**Navegación:** menú lateral a la izquierda en escritorio y barra inferior de cinco secciones en el celular: Semana (`/menu`), Compras (`/lista`), Recetas (`/recetas`), Despensa (`/despensa`) y Favoritos (`/favoritos`). Las rutas que ya existen se conservan. Detalle en [Layout como Pimzi](#layout-como-pimzi-2027-01-01).
 
 | # | Pantalla | Qué debe tener |
 |---|---|---|

@@ -93,17 +93,18 @@ La suma de los platos es menor que el total de la compra. La lista debe explicar
 
 Pedido del dueño. Detalle por pantalla en [especificaciones.md](especificaciones.md#paridad-con-pimzi). Se adopta la estructura, con nuestros colores, tipografías y ticket:
 
-- Cinco secciones con icono y texto en la barra inferior del celular.
-- Plato en tarjeta de `papel`, esquinas de 8 px, sin sombra, con espacio para una foto grande arriba y las acciones como botones con icono y nombre accesible.
-- Sin foto, la tarjeta pone el nombre en grande y no deja un hueco.
-- Barra de presupuesto y avance fija bajo la cabecera, compacta.
-- El ticket se conserva en receta, compras y resumen de la semana.
+- **Menú a la izquierda en escritorio**; en el celular, barra inferior de cinco secciones. Distribución completa en [Layout como Pimzi](especificaciones.md#layout-como-pimzi-2027-01-01). Es lo vigente si algo de este documento lo contradice.
+- Menú lateral en `papel`, contenido sobre `mostrador`, opción activa con borde y texto `azul`.
+- Tarjetas y fotos con esquinas de 16 px, sin sombra o con una muy leve; botones de acción redondos de 44 px con icono y nombre accesible.
+- Sin foto, un panel liso con la misma proporción lleva el nombre en grande, para que la rejilla quede alineada. El nombre no se repite debajo.
+- Presupuesto y lista de compras en dos tarjetas sobre los platos, en lugar de la barra fija.
+- El ticket se conserva en receta, total de compras y resumen de la semana.
 - No usar verde con coral, fondo crema, toldo a rayas, Baloo ni letra manuscrita.
 
-**Aplicado el 2027-01-01.** Detalles:
+**Primera versión aplicada el 2027-01-01**, todavía con navegación arriba y barra fija. Detalles que siguen vigentes:
 
 - Iconos propios de trazo, en `components/icono.tsx`, siempre con texto o nombre accesible.
-- La cifra resaltada en Semana y Compras es el total de la barra fija; en Receta, el costo por persona.
+- La cifra resaltada en Semana y Compras es el total de la compra; en Receta, el costo por persona.
 - Las ventanas (cambiar plato, elegir día, otra semana) suben desde abajo en el celular y van centradas en escritorio. El modo cocina ocupa toda la pantalla.
 - La portada y el cuestionario no muestran las secciones.
 
