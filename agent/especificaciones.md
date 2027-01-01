@@ -187,6 +187,6 @@ Tomadas por el agente; el dueño puede cambiarlas.
 
 - Revisión de las 89 recetas por el dueño: cantidades, pasos y autenticidad. No se han cocinado; al confirmar una, poner `probada: true` en sus datos y desaparece el aviso.
 - Autorización de Tía o consulta legal sobre el uso de sus precios y su nombre.
-- Repetir la consulta de precios en enero de 2027, por posibles ofertas navideñas, y definir cada cuánto se actualizan.
+- Repetir la consulta de precios a fines de enero de 2027, ya sin ofertas de fiestas, y definir cada cuánto se actualizan. Última consulta: 2026-12-31 (fecha de Ecuador). Cambiaron 5 precios, y el pimiento verde pasó a otra funda porque la de 500 g estaba agotada; sus 700 g salen del peso de la ficha.
 - Plátano maduro no aparece en Tía; camote y albahaca no tienen una presentación confirmada.
 - Vercel Pro y dominio.
