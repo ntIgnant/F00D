@@ -60,10 +60,13 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
   return (
     <article className="mx-auto max-w-5xl px-5 pt-6 pb-12 lg:px-8 lg:pt-8">
       {r.foto ? (
-        <>
-          <FotoPlato receta={r} principal className="mb-5 rounded-[20px]" />
-          {cabecera}
-        </>
+        <div className="grid gap-5 xl:grid-cols-[5fr_6fr] xl:items-center xl:gap-8">
+          <figure>
+            <FotoPlato receta={r} principal className="rounded-[20px]" />
+            {r.foto.origen === "ia" && <figcaption className="mt-2 text-base text-tinta-suave">Imagen ilustrativa</figcaption>}
+          </figure>
+          <div className="min-w-0">{cabecera}</div>
+        </div>
       ) : (
         <PanelColor ancho dibujo={dibujoDe(r)} etiqueta={`${NOMBRE_TIPO[r.tipo]}, ${NOMBRE_REGION[r.region]}`} className="rounded-[20px]">
           {cabecera}

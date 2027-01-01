@@ -32,9 +32,8 @@ export function CambiarPlato({ estado, plan, dia, tipo, alElegir, alCerrar }: Pr
       <ul className="mt-4 space-y-3">
         {opciones.slice(0, cuantas).map(({ receta: r, diferencia }) => (
           <li key={r.id} className="rounded-[20px] bg-papel p-4">
-            <FotoPlato receta={r} className="mb-3" />
             <div className="flex items-start gap-4">
-              {!r.foto && <Miniatura r={r} className="size-20 rounded-xl" />}
+              {r.foto ? <FotoPlato receta={r} miniatura /> : <Miniatura r={r} className="size-20 rounded-xl" />}
               <div className="min-w-0 grow sm:flex sm:justify-between sm:gap-4">
                 <div>
                   <h3 className="text-lg leading-tight font-bold">{r.nombre}</h3>

@@ -169,6 +169,7 @@ Pedido del dueño. Detalle por pantalla en [especificaciones.md](especificacione
 ## Fotos
 
 - Comida servida en casa, luz natural, tomada desde arriba o a 45°. La foto es lo que da color a la pantalla.
+- En esta versión se generan con IA, con las reglas de [imagenes.md](imagenes.md).
 - El plato debe ser el de la receta. No usar fotos de otras apps, supermercados o blogs sin licencia.
 - Mientras no haya foto, mostrar la ilustración del ingrediente principal. No usar fotos genéricas.
 

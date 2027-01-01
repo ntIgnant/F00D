@@ -162,6 +162,7 @@ Tomadas por el agente; el dueño puede cambiarlas.
 - El tercer espacio junto a Presupuesto y Lista de compras lleva "Armar otro menú".
 - Si el día lleva un solo plato, la etiqueta es "Almuerzo 1" con el día debajo.
 - En el celular, el panel sin foto es más bajo (2:1 en lugar de 3:2): en una columna no hay nada que alinear.
+- **Imágenes con IA (2027-01-01):** cada `foto` dice su `origen`, "ia" o "propia". Si es "ia", la receta muestra "Imagen ilustrativa" debajo; las tarjetas no. Desde 1280 px, la foto de la receta va al lado del nombre para que ambos se vean sin desplazarse. Reglas en [imagenes.md](imagenes.md).
 - El buscador abre una ventana con resultados desde cualquier pantalla; Enter abre el primero.
 
 ### Fase A: estructura y funciones, sin cuentas

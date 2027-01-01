@@ -47,8 +47,8 @@ export function TarjetaPlato({ r, prefs, etiqueta, acciones, children }: Props) 
           {titulo}
         </PanelColor>
       )}
-      <div className="p-4 pt-3.5">
-        {r.foto && <div className="mb-2">{titulo}</div>}
+      <div className={`p-4 pt-3.5 ${r.foto ? "flex grow flex-col" : ""}`}>
+        {r.foto && <div className="mb-2 grow">{titulo}</div>}
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <p className="font-ticket text-[1.5625rem] leading-none font-bold tracking-tighter tabular-nums">
             {dolares(Math.round(centavosPlato(r, prefs) / prefs.personas))}

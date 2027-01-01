@@ -20,7 +20,7 @@ Una webapp como Whipp hecha solo para Ecuador: planifica el menú de la semana s
 
 ### Decisiones del 2026-12-31
 
-- **Fotos:** empezar con 5 platos: seco de pollo, encebollado de albacora, locro de papa, arroz con menestra y carne asada, y llapingachos con chorizo; los demás se muestran con la ilustración de su ingrediente hasta tener foto.
+- **Fotos:** empezar con 5 platos: seco de pollo, encebollado de albacora, locro de papa, arroz con menestra y carne asada, y llapingachos con chorizo. En esta versión se generan con IA, según [imagenes.md](imagenes.md), y después se reemplazan por fotos reales; los demás se muestran con la ilustración de su ingrediente hasta tener foto.
 - **Precios:** actualizarlos cada dos semanas. La app avisa si un precio tiene más de 30 días.
 - **Tía:** consultar con un abogado sobre el uso de su nombre y sus precios antes de escribirles y antes de lanzar.
 - **Cobro:** lanzar gratis y decidir el precio con usuarios reales.

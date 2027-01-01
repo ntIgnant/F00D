@@ -91,10 +91,12 @@ const recetaSchema = z.object({
   descripcion: z.string().min(1),
   ingredientes: z.array(z.object({ id: z.string(), cantidad: z.number().positive() })).min(3),
   pasos: z.array(z.string().min(10)).min(3),
-  /** Foto propia del plato servido, guardada en public/platos/. Sin foto se muestra la ilustración. */
+  /** Imagen del plato servido, guardada en public/platos/. Sin ella se muestra la ilustración. */
   foto: z
     .object({
       archivo: z.string().regex(/^\/platos\/[a-z0-9-]+\.(jpg|webp|avif)$/),
+      /** "ia": generada, se avisa en la receta. "propia": foto real del plato cocinado. */
+      origen: z.enum(["ia", "propia"]),
       descripcion: z.string().min(10),
       ancho: z.number().int().positive(),
       alto: z.number().int().positive(),

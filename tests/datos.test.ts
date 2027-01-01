@@ -1,4 +1,6 @@
 import { COLOR_DE, dibujoDe } from "@/lib/dibujos";
+import { existsSync } from "node:fs";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { ingrediente, ingredientes, precio, precios, recetas } from "@/lib/datos";
 import type { Evitable } from "@/lib/datos";
@@ -107,5 +109,17 @@ describe("color e ilustración", () => {
 
   it("avisa si un ingrediente principal no tiene ilustración", () => {
     expect(() => dibujoDe({ id: "prueba", ingredientePrincipal: "sal" })).toThrow(/sal/);
+  });
+});
+
+describe("fotos", () => {
+  const conFoto = recetas.flatMap((r) => (r.foto ? [[r.id, r.foto] as const] : []));
+
+  it.each(conFoto)("la de %s existe y mide lo que dicen los datos", async (id, foto) => {
+    expect(foto.archivo.replace(/\.\w+$/, "")).toBe(`/platos/${id}`);
+    const ruta = `public${foto.archivo}`;
+    expect(existsSync(ruta), ruta).toBe(true);
+    const { width, height } = await sharp(ruta).metadata();
+    expect([width, height]).toEqual([foto.ancho, foto.alto]);
   });
 });

@@ -59,7 +59,14 @@
       "Agrega las papas, revuelve 2 minutos y cubre con 1,2 litros de agua caliente. Cocina 25 minutos, hasta que se deshagan con la cuchara.",
       "Aplasta parte de las papas dentro de la olla para espesar. Añade la leche y la sal, y cocina 5 minutos a fuego bajo.",
       "Apaga, agrega el queso en cubos y sirve con aguacate y cilantro picado."
-    ]
+    ],
+    "foto": {
+      "archivo": "/platos/locro-papa.webp",
+      "origen": "ia",
+      "descripcion": "Plato hondo con sopa amarilla y cremosa de papa, cubos de queso fresco, tajadas de aguacate y cilantro picado.",
+      "ancho": 1200,
+      "alto": 800
+    }
   },
   {
     "id": "sopa-quinua",
@@ -613,7 +620,14 @@
       "Retira el pescado. Licúa el caldo con un tercio de la yuca y devuélvelo a la olla.",
       "Corta fino el resto de la cebolla y lávala con sal. Mézclala con el resto del tomate, el jugo de limón, el cilantro y el resto del aceite.",
       "Sirve el caldo caliente con la yuca en trozos, el pescado, el curtido y los chifles."
-    ]
+    ],
+    "foto": {
+      "archivo": "/platos/encebollado.webp",
+      "origen": "ia",
+      "descripcion": "Plato hondo con caldo, trozos de albacora y yuca, curtido de cebolla colorada y tomate, y chifles encima.",
+      "ancho": 1200,
+      "alto": 800
+    }
   },
   {
     "id": "chupe-pescado",
@@ -1151,7 +1165,14 @@
       "Añade el licuado y cocina tapado 35 minutos a fuego medio-bajo. Destapa al final para que espese.",
       "Mientras tanto, cocina el arroz lavado con 800 ml de agua, el aceite y el resto de la sal, tapado, por 20 minutos.",
       "Comprueba que el pollo no esté rosado junto al hueso, agrega el cilantro y sirve con arroz y aguacate."
-    ]
+    ],
+    "foto": {
+      "archivo": "/platos/seco-pollo.webp",
+      "origen": "ia",
+      "descripcion": "Plato blanco con dos presas de pollo en salsa anaranjada con cilantro, arroz blanco y dos tajadas de aguacate.",
+      "ancho": 1200,
+      "alto": 800
+    }
   },
   {
     "id": "seco-carne",
@@ -1303,7 +1324,14 @@
       "Mientras tanto, cocina el arroz lavado con 800 ml de agua, 15 ml del aceite y el resto de la sal, tapado, por 20 minutos.",
       "Asa la carne en una sartén muy caliente con el resto del aceite, unos 3 minutos por lado.",
       "Sirve el arroz con la menestra, la carne y limón."
-    ]
+    ],
+    "foto": {
+      "archivo": "/platos/menestra-lenteja-carne.webp",
+      "origen": "ia",
+      "descripcion": "Plato blanco con arroz, menestra de lenteja, un bistec delgado a la plancha y medio limón.",
+      "ancho": 1200,
+      "alto": 800
+    }
   },
   {
     "id": "llapingachos",
@@ -1379,7 +1407,14 @@
       "Dora las tortillas en el resto del aceite con achiote, unos 4 minutos por lado. Dales la vuelta una sola vez.",
       "Cocina el chorizo en la sartén por 12 minutos, hasta que esté bien cocido por dentro. Fríe los huevos en el aceite.",
       "Sirve las tortillas con la salsa de maní, el chorizo, el huevo, la lechuga, el tomate y el aguacate."
-    ]
+    ],
+    "foto": {
+      "archivo": "/platos/llapingachos.webp",
+      "origen": "ia",
+      "descripcion": "Plato blanco con dos tortillas de papa doradas con salsa de maní, chorizo en rodajas, huevo frito, lechuga, tomate y aguacate.",
+      "ancho": 1200,
+      "alto": 800
+    }
   },
   {
     "id": "guatita",

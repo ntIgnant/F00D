@@ -1,10 +1,17 @@
 import Image from "next/image";
 import type { Receta } from "@/lib/datos";
 
-type Props = { receta: Receta; principal?: boolean; className?: string };
+type Props = {
+  receta: Receta;
+  /** La grande de la receta: se carga enseguida y con más resolución. */
+  principal?: boolean;
+  /** Cuadrada y pequeña, del tamaño de la miniatura ilustrada. */
+  miniatura?: boolean;
+  className?: string;
+};
 
-/** Mientras un plato no tenga foto propia no se muestra nada en su lugar. */
-export function FotoPlato({ receta: { foto }, principal, className = "" }: Props) {
+/** Imagen del plato, generada o propia. Si no tiene, no muestra nada: quien la usa pone la ilustración. */
+export function FotoPlato({ receta: { foto }, principal, miniatura, className = "" }: Props) {
   if (!foto) return null;
   return (
     <Image
@@ -12,9 +19,9 @@ export function FotoPlato({ receta: { foto }, principal, className = "" }: Props
       alt={foto.descripcion}
       width={foto.ancho}
       height={foto.alto}
-      sizes="(min-width: 1200px) 22rem, (min-width: 768px) 50vw, 100vw"
+      sizes={miniatura ? "8rem" : principal ? "(min-width: 1280px) 30rem, 100vw" : "(min-width: 1200px) 22rem, (min-width: 768px) 50vw, 100vw"}
       loading={principal ? "eager" : "lazy"}
-      className={`aspect-[3/2] w-full object-cover ${className}`}
+      className={`${miniatura ? "size-20 shrink-0 rounded-xl" : "aspect-[3/2] w-full"} object-cover ${className}`}
     />
   );
 }
