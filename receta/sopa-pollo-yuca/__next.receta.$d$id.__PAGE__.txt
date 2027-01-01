@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/F00D/_next/static/chunks/389jfe4epvaa3.js"
+3:"/F00D/_next/static/chunks/2jo-_b9r2s7l6.js"
+4:"/F00D/_next/static/chunks/41dhenuuqn1u6.js"
+5:I[54666,["$2","$3","$4"],"Marco"]
+6:I[39756,["$2","$3","$4"],"default"]
+7:I[37457,["$2","$3","$4"],"default"]
+8:I[22016,["$2","$3","$4"],""]
+11:"/F00D/_next/static/chunks/3qpilhaztn9kv.js"
+12:I[65676,["$2","$3","$4","$11"],"DetalleReceta"]
+13:I[97367,["$2","$3","$4"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2","$3","$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2","$3","$4"],"$19"]
+1b:I[27201,["$2","$3","$4"],"IconMark"]
+:HL["/F00D/_next/static/chunks/1_bf9lary10j0.css","style"]
+a:X
+d:X
+d:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L12",null,{"receta":{"id":"sopa-pollo-yuca","nombre":"Sopa de pollo con yuca y verde","ingredientePrincipal":"pollo-presas","tipo":"sopa","region":"amazonia","porciones":4,"minutos":55,"equipo":[],"llevar":"microondas","probada":false,"descripcion":"Caldo de pollo espeso con yuca y plátano verde.","ingredientes":[{"id":"pollo-presas","cantidad":700},{"id":"yuca","cantidad":500},{"id":"platano-verde","cantidad":300},{"id":"cebolla-blanca","cantidad":80},{"id":"pimiento-verde","cantidad":60},{"id":"ajo","cantidad":8},{"id":"aceite-achiote","cantidad":10},{"id":"comino","cantidad":1},{"id":"cilantro","cantidad":0.3},{"id":"sal","cantidad":9}],"pasos":["Dora el pollo en el aceite con achiote por 6 minutos. Agrega la cebolla, el pimiento y el ajo picados con el comino, y sofríe 4 minutos.","Añade 2 litros de agua y la yuca en trozos. Cocina 20 minutos.","Agrega el verde en rodajas gruesas y la sal. Cocina 18 minutos, hasta que todo esté suave.","Comprueba que el pollo no esté rosado junto al hueso. Sirve con cilantro."]}}],[["$","script","script-0",{"src":"/F00D/_next/static/chunks/3qpilhaztn9kv.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$a"}}]]
+e:[["children",{"s":{"n":"id","t":"d","k":"sopa-pollo-yuca","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@f","v":"$d","s":"$a"},"c":"$Q10"}]]
+b:[["children",{"s":"receta","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/F00D/_next/static/chunks/1_bf9lary10j0.css","precedence":"next"}],["$","script","script-0",{"src":"/F00D/_next/static/chunks/389jfe4epvaa3.js","async":true}],["$","script","script-1",{"src":"/F00D/_next/static/chunks/2jo-_b9r2s7l6.js","async":true}],["$","script","script-2",{"src":"/F00D/_next/static/chunks/41dhenuuqn1u6.js","async":true}]],["$","html",null,{"lang":"es-EC","className":"x3G1UG_variable K56CFG_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem(\"f00d:menu\")===\"contraido\")document.documentElement.dataset.menu=\"contraido\"}catch{}"}}]}],["$","body",null,{"className":"min-h-dvh font-sans text-[1.0625rem] leading-normal antialiased","children":["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-5 py-16","children":[["$","h1",null,{"className":"text-3xl leading-[1.1] font-bold","children":"No encontramos esa página"}],["$","p",null,{"className":"mt-3","children":["Puede que el enlace esté incompleto. Vuelve a"," ",["$","$L8",null,{"href":"/menu","className":"font-bold text-azul underline underline-offset-4","children":"tu semana"}]," ","o mira todas las"," ",["$","$L8",null,{"href":"/recetas","className":"font-bold text-azul underline underline-offset-4","children":"recetas"}],"."]}]]}],[]]}]}]}]]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1b3fa0"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Sopa de pollo con yuca y verde | yatecomo"}],["$","meta","1",{"name":"description","content":"Caldo de pollo espeso con yuca y plátano verde."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/F00D/icon.svg?icon.3by6t_iw6v0sp.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1b","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$a"}},"u":"$@1d","b":"xOYmq2MpqkSWm6v0axVM6"}
+15:null
+a:300
+1d:true
+a:C
+f:"$undefined"
+c:"$undefined"
+9:"$undefined"
+1c:"$undefined"
+16:"$undefined"

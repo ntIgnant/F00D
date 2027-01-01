@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/F00D/_next/static/chunks/389jfe4epvaa3.js"
+3:"/F00D/_next/static/chunks/2jo-_b9r2s7l6.js"
+4:"/F00D/_next/static/chunks/41dhenuuqn1u6.js"
+5:I[54666,["$2","$3","$4"],"Marco"]
+6:I[39756,["$2","$3","$4"],"default"]
+7:I[37457,["$2","$3","$4"],"default"]
+8:I[22016,["$2","$3","$4"],""]
+c:"/F00D/_next/static/chunks/02o59wnyi-1ow.js"
+d:I[23424,["$2","$3","$4","$c"],"Favoritos"]
+e:I[97367,["$2","$3","$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2","$3","$4"],"$11"]
+14:"MetadataBoundary"
+15:I[97367,["$2","$3","$4"],"$14"]
+17:I[68027,["$2","$3","$4"],"default",1]
+:HL["/F00D/_next/static/chunks/1_bf9lary10j0.css","style"]
+:HL["/F00D/_next/static/media/34c58fc38e31639a-s.p.1s123piy9_v1m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/F00D/_next/static/media/ab56636924653a94-s.p.3cik_s2si-ft-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/F00D/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{}],[["$","script","script-0",{"src":"/F00D/_next/static/chunks/02o59wnyi-1ow.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"favoritos","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","favoritos",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/F00D/_next/static/chunks/1_bf9lary10j0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/F00D/_next/static/chunks/389jfe4epvaa3.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/F00D/_next/static/chunks/2jo-_b9r2s7l6.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/F00D/_next/static/chunks/41dhenuuqn1u6.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"es-EC","className":"x3G1UG_variable K56CFG_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem(\"f00d:menu\")===\"contraido\")document.documentElement.dataset.menu=\"contraido\"}catch{}"}}]}],["$","body",null,{"className":"min-h-dvh font-sans text-[1.0625rem] leading-normal antialiased","children":["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-5 py-16","children":[["$","h1",null,{"className":"text-3xl leading-[1.1] font-bold","children":"No encontramos esa página"}],["$","p",null,{"className":"mt-3","children":["Puede que el enlace esté incompleto. Vuelve a"," ",["$","$L8",null,{"href":"/menu","className":"font-bold text-azul underline underline-offset-4","children":"tu semana"}]," ","o mira todas las"," ",["$","$L8",null,{"href":"/recetas","className":"font-bold text-azul underline underline-offset-4","children":"recetas"}],"."]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/F00D/_next/static/chunks/1_bf9lary10j0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"xOYmq2MpqkSWm6v0axVM6"}
+a:C
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1b3fa0"}]]
+18:I[27201,["$2","$3","$4"],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"Favoritos | yatecomo"}],["$","meta","1",{"name":"description","content":"Arma los almuerzos de tu semana con platos ecuatorianos y mira cuánto cuestan antes de salir a comprar."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/F00D/icon.svg?icon.3by6t_iw6v0sp.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","4",{}]]

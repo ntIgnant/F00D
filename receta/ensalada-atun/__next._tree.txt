@@ -1,0 +1,8 @@
+:HL["/F00D/_next/static/chunks/1_bf9lary10j0.css","style"]
+:HL["/F00D/_next/static/media/34c58fc38e31639a-s.p.1s123piy9_v1m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/F00D/_next/static/media/ab56636924653a94-s.p.3cik_s2si-ft-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/F00D/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"id","t":"d","k":"ensalada-atun","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"receta","h":262240,"c":"$Q2"}]]
+0:{"b":"xOYmq2MpqkSWm6v0axVM6","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
