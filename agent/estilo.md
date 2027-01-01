@@ -69,7 +69,7 @@ Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: apli
 - Tarjetas blancas sin borde sobre el fondo gris, con esquinas de 20 px. Botones y campos con 12 px. Los tickets siguen con esquinas rectas.
 - Campos y casillas conservan su borde visible.
 
-**Portada:** reemplazada el 2027-01-01 por la [landing](especificaciones.md#landing-2027-01-01), con fotos en lugar de ilustraciones. Conserva el fondo `hoja`.
+**Portada:** reemplazada el 2027-01-01 por la [landing](especificaciones.md#landing-2027-01-01), con fondo `azul-oscuro`, un teléfono con la app e ilustraciones grandes cortadas por los bordes. Solo ahí el botón principal es amarillo (`resaltador` con texto en `tinta`), porque el azul de los botones no se ve sobre azul. En el resto de la app sigue siendo azul, y el amarillo queda para los precios.
 
 **Movimiento:** breve, de 150 a 300 ms, y solo como respuesta a una acción: marcar un producto, guardar un favorito, cambiar un plato y completar la lista. Se desactiva con `prefers-reduced-motion`.
 
@@ -78,7 +78,7 @@ Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: apli
 - Son 25 ilustraciones y no 15, para que ningún plato muestre un ingrediente que no lleva. Están en `components/ilustracion.tsx`; qué ingrediente usa cada una y su color, en `lib/dibujos.ts`.
 - La guatita usa la papa, porque no hay ilustración de mondongo.
 - El nombre va siempre debajo de la ilustración, en su propio espacio. Solo la etiqueta puede quedar encima del dibujo.
-- El cuestionario usa el mismo `hoja` de la portada, con una ilustración por paso.
+- El cuestionario usa fondo `hoja`, con una ilustración por paso.
 - "Cambiar plato", "Buscar receta" y las semanas pasadas usan miniaturas con el mismo color e ilustración.
 - Sobre `azul`, `rojo` no se lee: si falta presupuesto, "Te faltan" va en `rojo` sobre una etiqueta blanca.
 - Se agregaron `azul-medio` (`#3E60BE`), para la parte vacía de la barra, y `azul-claro` (`#D3DEFF`), para texto secundario sobre azul.

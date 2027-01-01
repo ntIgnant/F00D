@@ -103,32 +103,67 @@
   }
 }
 
-/* Inicio: la foto y su precio entran una vez. Sin animaciones quedan en su sitio. */
-@keyframes entrar-foto {
-  from {
-    transform: scale(1.06);
-  }
-}
-
-@keyframes entrar-precio {
+/* Página de inicio. Lo que entra solo se esconde mientras dura la animación: sin ella, todo está a la vista.
+   Entrar usa `translate` y flotar usa `transform`, para que no se pisen. */
+@keyframes entrar {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
+    translate: 0 6rem;
   }
 }
 
-@utility entra-foto {
-  @media (prefers-reduced-motion: no-preference) {
-    & > img {
-      animation: entrar-foto 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
+@keyframes flotar {
+  to {
+    transform: translateY(-0.875rem);
   }
 }
 
-@utility entra-precio {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: entrar-precio 300ms 350ms ease-out backwards;
+@keyframes pasar {
+  to {
+    transform: translateX(calc(-100% / 3));
   }
+}
+
+@utility entra {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: entrar 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+
+@utility entra-y-flota {
+  @media (prefers-reduced-motion: no-preference) {
+    animation:
+      entrar 600ms var(--espera, 400ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+      flotar var(--ritmo, 3s) 1.2s ease-in-out infinite alternate;
+  }
+}
+
+/* Tres copias iguales que avanzan un tercio: al reiniciar no se nota el salto. */
+@utility fila {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pasar 70s linear infinite;
+  }
+}
+
+@utility fila-al-reves {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pasar 80s linear infinite reverse;
+  }
+}
+
+/* Con el teclado la fila vuelve a su sitio: así la tarjeta enfocada siempre se puede mostrar. */
+.pista:has(:focus-visible) > * {
+  animation: none;
+}
+
+@media (hover: hover) {
+  .pista:hover > * {
+    animation-play-state: paused;
+  }
+}
+
+body:has(#pausar:checked) :is(.fila, .fila-al-reves, .entra-y-flota) {
+  animation-play-state: paused;
 }
 
 @media print {

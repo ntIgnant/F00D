@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { precios, receta } from "@/lib/datos";
-import { PLATOS_INICIO, PLATO_INICIO, centavosPorPersona, preciosInicio, supermercadosDe } from "@/lib/inicio";
+import { FILAS_INICIO, PLATO_INICIO, SEMANA_EJEMPLO, centavosPorPersona, ejemploSemana, preciosInicio, supermercadosDe } from "@/lib/inicio";
 import { costoPlato } from "@/lib/menu";
 
 describe("página de inicio", () => {
@@ -20,10 +20,26 @@ describe("página de inicio", () => {
     expect(ids).not.toContain("leche");
   });
 
-  it.each([PLATO_INICIO, ...PLATOS_INICIO])("%s tiene foto y el mismo costo que en la app", (id) => {
+  it.each([PLATO_INICIO, ...SEMANA_EJEMPLO])("%s tiene foto y el mismo costo que en la app", (id) => {
     const r = receta(id);
     expect(r.foto).toBeTruthy();
     expect(centavosPorPersona(id)).toBe(Math.round(costoPlato(r, { personas: r.porciones, basicosEnCasa: true }).centavos / r.porciones));
+  });
+
+  it("la semana de ejemplo cuadra con la lista y cabe en su presupuesto", () => {
+    const { compra, presupuesto, lineas } = ejemploSemana();
+    expect(lineas.reduce((t, l) => t + l.centavos, 0)).toBe(compra.centavosTotal);
+    expect(compra.centavosTotal).toBeLessThan(presupuesto);
+  });
+
+  it("las filas no repiten platos y mezclan fotos con ilustraciones", () => {
+    const ids = FILAS_INICIO.flat();
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const fila of FILAS_INICIO) {
+      const fotos = fila.filter((id) => receta(id).foto).length;
+      expect(fotos).toBeGreaterThan(0);
+      expect(fotos).toBeLessThan(fila.length);
+    }
   });
 
   it("lee de los datos los supermercados disponibles", () => {

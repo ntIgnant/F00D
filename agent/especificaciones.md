@@ -250,43 +250,60 @@ Tomadas por el agente; el dueño puede cambiarlas.
 
 ## Landing (2027-01-01)
 
-Pedido del dueño: simple, para el mercado ecuatoriano, fácil de entender, que no parezca genérica ni hecha con IA, con animaciones básicas y los precios de los supermercados disponibles (por ahora solo Tía). Estructura y textos propuestos por el agente. **Estado: construida y probada el 2027-01-01 a 320, 390, 820, 1280 y 1920 px; falta verla en un celular físico.** Reemplazó la portada de `/`.
+Pedido del dueño: simple, para el mercado ecuatoriano, fácil de entender, que no parezca genérica ni hecha con IA, con animaciones básicas y los precios de los supermercados disponibles (por ahora solo Tía). **Segunda versión:** la primera le pareció "muy aburrida"; pidió tomar como referencia [whipp.app](https://www.whipp.app/) con nuestra paleta. **Estado: por construir.** Reemplaza la primera versión.
 
-**Idea:** se parece más a una hoja de precios del súper que a la web de una empresa de software. Convencen la comida y los precios, no las frases.
+**Qué se toma de Whipp:** inicio oscuro con un teléfono que muestra la app, tarjetas que flotan alrededor, filas de platos en movimiento, secciones que alternan fondo oscuro y claro, títulos enormes con una parte resaltada, burbujas de conversación, teléfono que cambia de pantalla al explicar los pasos, y un cierre fuerte. **Qué no:** sus textos, fotos, logo, letra manuscrita, verde lima, emojis, premios, puntajes ni botones de tiendas de apps.
 
-Se diseña primero para el celular. Cuatro bloques, en este orden:
+**Colores:** fondos `azul-oscuro` y `azul` contra `mostrador`, `papel` y un solo bloque de color de plato. En la landing, el amarillo también se usa en el botón principal y para resaltar una parte del título (texto en `tinta` sobre amarillo; o letras amarillas sobre azul oscuro). Es una excepción a la regla de la app. Sin rojo.
 
-| # | Bloque | Textos | Contenido |
-|---|---|---|---|
-| 1 | Inicio | Título: "¿Qué cocinamos esta semana?" Texto: "Dinos cuánto quieres gastar. Te armamos los almuerzos y la lista de compras con precios de Tía." Botón: "Armar mi semana". Debajo: "Gratis y sin crear cuenta." | Foto grande del seco de pollo, con una etiqueta de precio encima: "Seco de pollo" y su costo por persona. En el celular, el botón se ve sin desplazarse |
-| 2 | Platos | Título: "Comida de aquí, con su precio" | Encebollado, locro de papa, menestra con carne y llapingachos: foto, nombre y costo por persona. Cada uno abre su receta |
-| 3 | Precios | Título: "Los precios salen de Tía". Texto: "Anotamos lo que cuesta cada producto en tia.com.ec y la fecha en que lo vimos. Por ahora trabajamos solo con Tía." | Ticket largo con 10 productos: nombre, presentación y precio, cada uno con enlace a su página. Al pie, la fecha de consulta y "El precio puede cambiar según el local" |
-| 4 | Cómo funciona | Título: "Tú pones el presupuesto". Pasos: "Nos dices cuánto quieres gastar y para cuántos cocinas." "Te damos el menú. Si un plato no te gusta, lo cambias." "Vas a Tía con la lista y sabes más o menos cuánto vas a pagar." Repite el botón | Tres líneas numeradas grandes, sin tarjetas ni iconos. Al pie, el aviso de independencia |
+Se diseña primero para el celular. Bloques, en orden:
+
+| # | Bloque | Fondo | Textos | Contenido |
+|---|---|---|---|---|
+| 0 | Barra | Transparente; sólida al bajar | "Cómo funciona", "Platos", "Precios", "Preguntas" y botón "Armar mi semana" | En el celular: nombre y botón |
+| 1 | Inicio | `azul-oscuro` | Título: "La comida de la semana, **sin pasarte** del presupuesto." Texto: "Dinos cuánto quieres gastar. Te armamos los almuerzos y la lista de compras con precios de Tía." Botón amarillo "Armar mi semana" y enlace "Ver cómo funciona". Debajo: "Gratis y sin crear cuenta." | Teléfono grande con la pantalla Semana: total de la compra, barra de presupuesto y platos con foto. Dos tarjetas flotan y se salen del teléfono: el precio del seco de pollo y un pedazo de la lista de compras. Dos o tres ilustraciones propias grandes, recortadas por los bordes |
+| 2 | Platos | `azul-oscuro`, continúa | "Seco, locro, encebollado. **Lo que sí comes.**" | Dos filas de tarjetas que avanzan en sentidos opuestos, de borde a borde: foto o ilustración, nombre, tiempo y costo por persona. Mezclar fotos e ilustraciones de color; cada una abre su receta |
+| 3 | El problema | `mostrador` | "¿Y hoy **qué hacemos** de almuerzo?" | Burbujas que aparecen una tras otra, como un chat familiar: "¿Qué hay de almuerzo?" / "No sé, ¿qué quieres?" / "Pero si ayer fui al súper." / "Fui por tres cosas y gasté $40." Cierra, en grande: "Mejor lo dejamos listo el domingo." |
+| 4 | Precios | Durazno o naranja de los platos | "Precios de Tía, **uno por uno**." Texto: "Vemos cada producto en tia.com.ec y anotamos la fecha. Por ahora trabajamos solo con Tía." | Ticket grande, algo inclinado, con los 10 productos, enlaces, fecha y "El precio puede cambiar según el local" |
+| 5 | Cómo funciona | `azul` | "1. Pones cuánto quieres gastar." "2. Te damos el menú. Lo que no te gusta, lo cambias." "3. Vas a Tía con la lista hecha." | En computador, teléfono fijo a un lado que cambia entre presupuesto, menú y lista al pasar cada paso. En el celular, cada paso con su propia pantalla |
+| 6 | Preguntas | `papel` | ¿Cuánto cuesta? ¿Con qué supermercados funciona? ¿El total es exacto? ¿Puedo evitar ingredientes? ¿Dónde se guardan mis datos? | Desplegables nativos (`details`), respuestas de una o dos frases, ciertas según la app |
+| 7 | Cierre | `azul-oscuro` | "¿Qué cocinamos **esta semana**?" y botón amarillo | Ilustraciones grandes en los bordes. Al pie, el aviso de independencia |
 
 **Productos del ticket** (`ingredienteId`): arroz, huevo, pollo-presas, papa-chola, leche, queso-fresco, lenteja, platano-verde, cebolla-colorada, tomate. Si uno deja de estar disponible, no se muestra.
 
+**Teléfono:** marco propio en HTML y CSS, no capturas: así los precios siguen los datos y el texto se ve nítido. Usa un ejemplo fijo con los 5 platos que tienen foto, para 4 personas; platos, total y lista se calculan con las funciones de la app y se presentan como ejemplo.
+
 **Reglas**
 
-- Precios, costos y fecha salen de los datos y de las funciones que ya existen; nunca escritos a mano. Si los precios vencen, aparece el mismo aviso que en la app.
-- "Imagen ilustrativa" visible junto a las fotos de IA, una vez por bloque.
-- Costo por persona siempre con "estimado", y una nota de que no incluye básicos.
-- El nombre de Tía va en texto: sin logo ni sus colores juntos. Si se suma otro supermercado, el bloque 3 y los textos lo leen de los datos.
-- Paleta, letras y ticket de [estilo.md](estilo.md). El amarillo solo resalta el precio del seco de pollo en el inicio.
-- Evitar lo que la haría genérica: degradados, tarjetas idénticas con iconos, insignias sobre el título, todo centrado, opiniones, cifras de usuarios o ahorro, emojis y frases como "revoluciona", "sin esfuerzo" o "todo en un solo lugar".
+- Precios, costos y fecha salen de los datos; nunca escritos a mano. El "$40" de la burbuja es parte de la conversación, no un dato. Si los precios vencen, aparece el mismo aviso que en la app.
+- "Imagen ilustrativa" visible una vez por bloque con fotos de IA. Costo por persona con "estimado" y nota de que no incluye básicos.
+- El nombre de Tía va en texto, sin logo. Nada que sugiera que la app es suya.
+- Sin opiniones, cifras de usuarios ni ahorro prometido. Sin etiquetas pequeñas en mayúsculas sobre cada título ni filas de tarjetas con iconos.
+- Títulos en Archivo ancha, muy grandes. Cada bloque tiene una composición distinta; no todo centrado.
 
-**Movimiento:** la foto y la etiqueta del inicio entran una vez; el ticket "se imprime" línea por línea al aparecer en pantalla; los platos reaccionan un poco al pasar o tocar. Nada en bucle ni ligado al desplazamiento. Con movimiento reducido o sin JavaScript, todo el contenido se ve desde el inicio.
+**Movimiento**
 
-**Quien ya tiene menú** sigue pasando directo a Semana. Ajustes lleva un enlace "Ver la página de inicio" que la abre sin redirigir, para poder revisarla.
+- Inicio: el teléfono sube y las tarjetas llegan después; luego flotan apenas.
+- Platos: filas en movimiento lento y continuo, con botón para pausar; se detienen al pasar el cursor o enfocar.
+- Burbujas, ticket línea por línea y cambio de pantalla del teléfono, al entrar en vista.
+- Solo `transform` y `opacity`. Con movimiento reducido, todo quieto y visible; las filas se desplazan a mano. Sin JavaScript, nada queda oculto.
+
+**Quien ya tiene menú** sigue pasando directo a Semana. Ajustes conserva el enlace "Ver la página de inicio".
 
 **Decisiones al construirla**
 
-- Los textos quedaron como estaban. La nota de los platos dice: "Costo estimado por persona, cocinando para 4. No incluye básicos como aceite, sal y comino. Imágenes ilustrativas."
-- En el celular, los cuatro platos van de dos en dos; desde 768 px alternan dos anchos, como una hoja de ofertas.
-- El bloque de precios va sobre `naranja`, no sobre azul, para no acercarse a los colores de Tía.
-- Ajustes la abre con `/?ver=inicio`. Con menú guardado, el botón "Armar mi semana" lleva a Semana.
-- Qué platos y productos salen está en `lib/inicio.ts`; el nombre y el sitio de cada supermercado, en `SUPERMERCADOS` de `lib/datos.ts`.
+- Estado: hecha en la rama `mvp`, sin publicar. Platos, semana de ejemplo y productos se eligen en `lib/inicio.ts`; el nombre y el sitio del supermercado, en `SUPERMERCADOS` (`lib/datos.ts`).
+- El teléfono muestra cinco almuerzos para 4 personas. El total y la lista salen de las mismas funciones que usa la app, con los básicos en casa. El presupuesto del ejemplo se redondea hacia arriba desde ese total, para que siempre alcance.
+- Precios va en `naranja`: con azul, amarillo y un ticket de Tía juntos se parecería a su web.
+- La barra es del mismo `azul-oscuro` que el inicio: arriba parece transparente y al bajar se ve sólida, sin JavaScript.
+- La tarjeta con el precio del seco es amarilla, para que no se confunda con las tarjetas blancas del teléfono.
+- El botón de pausa detiene también las tarjetas que flotan. Funciona sin JavaScript.
+- Al recorrer las filas con el teclado, la fila vuelve a su inicio y centra el plato enfocado.
+- Sin JavaScript, cada paso de "Cómo funciona" muestra su propia pantalla, como en el celular.
+- La primera pregunta se abre sola, para que se entienda que las demás también se abren.
+- Con menú guardado se puede ver en `/?ver=inicio`; ahí "Armar mi semana" lleva a Semana.
 
-Quedan fuera por ahora: preguntas frecuentes, app instalable, analítica y cobro.
+Quedan fuera por ahora: app instalable, analítica y cobro.
 
 ## Datos
 

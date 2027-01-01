@@ -54,6 +54,9 @@ export function Marco({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", alTeclear);
   }, [conMenu]);
 
+  // La página de inicio trae su propia barra, contenido y pie.
+  if (ruta === "/") return children;
+
   if (!conMenu) {
     return (
       <>

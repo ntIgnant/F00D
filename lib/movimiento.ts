@@ -12,15 +12,19 @@ export function saltarDespues(id: string, fuerza = 1.03) {
   requestAnimationFrame(() => requestAnimationFrame(() => saltar(document.getElementById(id), fuerza)));
 }
 
-/** Las líneas de un ticket salen una por una, de izquierda a derecha. Al terminar no queda ningún estilo puesto. */
-export function imprimirLineas(lista: Element) {
+const ENTRADAS = {
+  /** Las líneas de un ticket salen una por una, como en la caja. */
+  lineas: { desde: { opacity: 0, transform: "translateY(-0.75rem)" }, duration: 140, cada: 120 },
+  /** Mensajes que llegan uno tras otro. */
+  mensajes: { desde: { opacity: 0, transform: "translateY(1.5rem) scale(0.9)" }, duration: 280, cada: 550 },
+};
+export type Entrada = keyof typeof ENTRADAS;
+
+/** Los hijos entran uno tras otro. Al terminar no queda ningún estilo puesto. */
+export function entrarEnOrden(lista: Element, entrada: Entrada) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  [...lista.children].forEach((linea, n) =>
-    linea.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], {
-      duration: 160,
-      delay: 200 + n * 130,
-      easing: "steps(8)",
-      fill: "backwards",
-    }),
+  const { desde, duration, cada } = ENTRADAS[entrada];
+  [...lista.children].forEach((hijo, n) =>
+    hijo.animate([desde, { opacity: 1, transform: "none" }], { duration, delay: 200 + n * cada, easing: "ease-out", fill: "backwards" }),
   );
 }

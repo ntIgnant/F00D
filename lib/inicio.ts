@@ -1,9 +1,25 @@
 import { type Precio, type PrecioUtil, SUPERMERCADOS, precios, receta } from "@/lib/datos";
-import { centavosPlato } from "@/lib/menu";
+import { calcularCompra, centavosPlato } from "@/lib/menu";
 
-/** Lo que muestra la página de inicio. Los platos deben tener foto. */
+/** El plato de la tarjeta con precio, al lado del teléfono. */
 export const PLATO_INICIO = "seco-pollo";
-export const PLATOS_INICIO = ["encebollado", "locro-papa", "menestra-lenteja-carne", "llapingachos"] as const;
+
+/** Semana de ejemplo del teléfono, de lunes a viernes. Son los platos que tienen foto. */
+export const SEMANA_EJEMPLO = ["seco-pollo", "locro-papa", "menestra-lenteja-carne", "encebollado", "llapingachos"] as const;
+export const PERSONAS_EJEMPLO = 4;
+
+/** Las dos filas en movimiento: fotos e ilustraciones mezcladas. */
+export const FILAS_INICIO = [
+  ["seco-pollo", "arroz-camaron", "tigrillo", "locro-papa", "fritada-mote", "ensalada-lenteja-huevo", "encocado-pescado", "crema-zapallo"],
+  ["encebollado", "sopa-quinua", "churrasco", "llapingachos", "bolon-queso", "aguado-pollo", "menestra-lenteja-carne", "tallarin-pollo"],
+] as const;
+
+/** Compra de la semana de ejemplo. El presupuesto se redondea hacia arriba para que siempre alcance. */
+export function ejemploSemana() {
+  const compra = calcularCompra(SEMANA_EJEMPLO, { personas: PERSONAS_EJEMPLO, basicosEnCasa: true });
+  const presupuesto = Math.ceil((compra.centavosTotal + 300) / 1000) * 1000;
+  return { compra, presupuesto, lineas: compra.secciones.flatMap((s) => s.lineas) };
+}
 const PRODUCTOS_INICIO = [
   "arroz", "huevo", "pollo-presas", "papa-chola", "leche", "queso-fresco", "lenteja", "platano-verde", "cebolla-colorada", "tomate",
 ] as const;
