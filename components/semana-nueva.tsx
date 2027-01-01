@@ -70,7 +70,7 @@ function ListaSobras({ sobrantes, marcados, alMarcar }: PropsLista) {
       >
         {todos ? "Quitar todo" : "Marcar todo"}
       </button>
-      <ul className="mt-3 rounded-2xl border border-corte bg-papel px-4">
+      <ul className="mt-3 rounded-[20px] bg-papel px-4">
         {sobrantes.map(({ id, cantidad: n }) => (
           <li key={id} className="border-b border-corte last:border-b-0">
             <label className="flex min-h-12 items-center gap-3">

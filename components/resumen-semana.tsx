@@ -1,12 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Icono, type NombreIcono } from "@/components/icono";
+import { Icono } from "@/components/icono";
 import { dolares } from "@/lib/formato";
 import type { Compra } from "@/lib/menu";
 import { avanceDe } from "@/lib/semana";
 
 type PropsEncabezado = {
-  icono?: NombreIcono;
   titulo: string;
   detalle: string;
   /** Enlaces de las flechas. Sin destino, la flecha queda desactivada. */
@@ -14,15 +13,12 @@ type PropsEncabezado = {
   siguiente?: { href: string; nombre: string };
 };
 
-export function EncabezadoSemana({ icono = "tienda", titulo, detalle, anterior, siguiente }: PropsEncabezado) {
+export function EncabezadoSemana({ titulo, detalle, anterior, siguiente }: PropsEncabezado) {
   return (
     <div className="flex items-center gap-4">
-      <span aria-hidden className="hidden size-13 shrink-0 place-items-center rounded-2xl border border-corte bg-papel sm:grid">
-        <Icono nombre={icono} />
-      </span>
       <div className="grow">
-        <h1 className="text-[1.75rem] leading-[1.1] font-bold sm:text-[2rem]">{titulo}</h1>
-        <p className="mt-1">{detalle}</p>
+        <h1 className="ancha text-[2rem] leading-none sm:text-[2.75rem]">{titulo}</h1>
+        <p className="mt-2">{detalle}</p>
       </div>
       <div className="no-imprimir flex shrink-0 gap-2 self-start sm:self-center">
         <Flecha icono="anterior" destino={anterior} />
@@ -42,45 +38,40 @@ function Flecha({ icono, destino }: { icono: "anterior" | "siguiente"; destino?:
     );
   }
   return (
-    <Link href={destino.href} aria-label={destino.nombre} title={destino.nombre} className={`${forma} border-borde bg-papel hover:border-azul hover:text-azul`}>
+    <Link href={destino.href} aria-label={destino.nombre} title={destino.nombre} className={`${forma} border-papel bg-papel hover:border-azul hover:text-azul`}>
       <Icono nombre={icono} className="size-5" />
     </Link>
   );
 }
 
-const RADIO = 26;
-const VUELTA = 2 * Math.PI * RADIO;
-
-/** Tarjeta con anillo: cuánto del presupuesto usa la compra. */
+/** Cuánto cuesta la compra y cuánto queda del presupuesto. */
 export function TarjetaPresupuesto({ centavos, presupuesto }: { centavos: number; presupuesto: number }) {
-  const parte = centavos / presupuesto;
-  const pasado = centavos > presupuesto;
   return (
-    <section aria-labelledby="presupuesto-semana" className="flex items-center gap-4 rounded-2xl border border-corte bg-papel p-4">
-      <div className="relative grid size-18 shrink-0 place-items-center">
-        <svg aria-hidden viewBox="0 0 64 64" fill="none" strokeWidth="7" className="absolute inset-0 -rotate-90">
-          <circle cx="32" cy="32" r={RADIO} className="stroke-panel" />
-          <circle
-            cx="32"
-            cy="32"
-            r={RADIO}
-            strokeDasharray={`${Math.min(1, parte) * VUELTA} ${VUELTA}`}
-            className={pasado ? "stroke-rojo" : "stroke-azul"}
-          />
-        </svg>
-        <span className="text-sm font-bold tabular-nums">{Math.round(parte * 100)}%</span>
-      </div>
-      <div>
-        <h2 id="presupuesto-semana" className="text-base text-tinta-suave">
-          Presupuesto
-        </h2>
-        <p className={pasado ? "font-bold text-rojo" : ""}>
-          <mark className="px-1 font-ticket text-2xl font-bold text-tinta tabular-nums">{dolares(centavos)}</mark>{" "}
-          <span className="whitespace-nowrap">de {dolares(presupuesto)}</span>
-          {pasado && <span className="sr-only">, pasa del presupuesto</span>}
+    <section aria-label="Presupuesto" className="rounded-[20px] bg-azul p-5 text-white">
+      <ResumenCompra centavos={centavos} presupuesto={presupuesto} />
+    </section>
+  );
+}
+
+/** Total resaltado, lo que queda y barra. Va siempre sobre azul. */
+export function ResumenCompra({ centavos, presupuesto }: { centavos: number; presupuesto: number }) {
+  const queda = presupuesto - centavos;
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <h2>Tu compra, estimada</h2>
+        <p className={`font-bold ${queda < 0 ? "rounded-full bg-papel px-3 text-rojo" : ""}`}>
+          {queda < 0 ? "Te faltan" : "Te quedan"} {dolares(Math.abs(queda))}
         </p>
       </div>
-    </section>
+      <p className="mt-2">
+        <mark className="px-2 font-ticket text-[2rem] font-bold tracking-tighter text-tinta tabular-nums">{dolares(centavos)}</mark>{" "}
+        <span className="whitespace-nowrap">de {dolares(presupuesto)}</span>
+      </p>
+      <span aria-hidden className="mt-3 block h-2.5 overflow-hidden rounded-full bg-azul-medio">
+        <span className="block h-full rounded-full bg-papel" style={{ width: `${Math.min(100, (centavos / presupuesto) * 100)}%` }} />
+      </span>
+    </>
   );
 }
 
@@ -88,25 +79,35 @@ export function TarjetaPresupuesto({ centavos, presupuesto }: { centavos: number
 export function TarjetaLista({ compra, comprados, href }: { compra: Compra; comprados: readonly string[]; href: string }) {
   const { listos, total } = avanceDe(compra, comprados);
   return (
-    <Link href={href} className="group flex items-center gap-4 rounded-2xl border border-corte bg-papel p-4 hover:text-azul">
-      <span className="grow">
-        <span className="block text-base text-tinta-suave">Lista de compras</span>
-        <span className="block text-lg font-bold">{total === 0 ? "Nada que comprar" : `${listos}/${total} marcados`}</span>
-        <Medida parte={total === 0 ? 1 : listos / total} />
+    <Link href={href} className="group flex flex-col rounded-[20px] bg-papel p-5">
+      <span className="flex flex-wrap justify-between gap-x-4">
+        <span>Lista de compras</span>
+        {total > 0 && (
+          <span className="text-tinta-suave">
+            {listos}/{total} marcados
+          </span>
+        )}
       </span>
-      <Icono nombre="siguiente" />
+      <span className="ancha mt-1 text-[1.875rem] leading-tight">
+        {total === 0 ? "Nada que comprar" : total === 1 ? "1 producto" : `${total} productos`}
+      </span>
+      <span className="mt-auto flex items-center gap-1 font-bold text-azul group-hover:underline group-hover:underline-offset-4">
+        Ir a comprar
+        <Icono nombre="siguiente" className="size-5" />
+      </span>
+      <Medida parte={total === 0 ? 1 : listos / total} />
     </Link>
   );
 }
 
-export function Medida({ parte, alerta }: { parte: number; alerta?: boolean }) {
+function Medida({ parte }: { parte: number }) {
   return (
     <span aria-hidden className="mt-2 block h-2 overflow-hidden rounded-full bg-panel">
-      <span className={`block h-full rounded-full ${alerta ? "bg-rojo" : "bg-azul"}`} style={{ width: `${Math.min(100, parte * 100)}%` }} />
+      <span className="block h-full rounded-full bg-azul" style={{ width: `${Math.min(100, parte * 100)}%` }} />
     </span>
   );
 }
 
 export function Caja({ color, children }: { color: string; children: ReactNode }) {
-  return <div className={`border-l-4 ${color} bg-papel px-4 py-3`}>{children}</div>;
+  return <div className={`rounded-xl border-l-8 ${color} bg-papel px-4 py-3`}>{children}</div>;
 }

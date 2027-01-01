@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { Medida } from "@/components/resumen-semana";
-import { BOTON, Cargando, ENLACE, SinMenu } from "@/components/sin-menu";
+import { ResumenCompra } from "@/components/resumen-semana";
+import { Vacio } from "@/components/panel-color";
+import { BOTON, BOTON_PRINCIPAL, Cargando, ENLACE, SinMenu } from "@/components/sin-menu";
 import { Explicacion, Fuente, Renglon, Ticket, useHoy } from "@/components/ticket";
 import { type Estado, guardar, useEstado } from "@/lib/almacen";
 import {
   DIAS_VIGENCIA_PRECIO, NOMBRE_SECCION, cantidad, contarPersonas, dolares, fechaCorta, monto, nombreProducto, precioVencido,
 } from "@/lib/formato";
 import { type LineaCompra, type Plan, compraDe } from "@/lib/menu";
+import { saltar, saltarDespues } from "@/lib/movimiento";
 import { claveCompra, faltante, sumarADespensa } from "@/lib/semana";
 import { type Cual, cambiosDe, semanaDe } from "@/lib/semanas";
 
@@ -23,14 +25,13 @@ export function ListaCompras({ cual = "actual" }: { cual?: Cual }) {
   if (!estado.plan) return <SinMenu texto="Arma un menú y aquí aparecerá todo lo que tienes que comprar." />;
   return (
     <div className="mx-auto max-w-[41.5rem] px-5 pt-8 pb-12">
-      <h1 className="text-[2rem] leading-[1.1] font-bold">Compras de la próxima semana</h1>
-      <p className="mt-3">
-        Primero{" "}
-        <Link href="/proxima" className={ENLACE}>
-          arma la próxima semana
+      <h1 className="ancha text-[2rem] leading-none">Compras de la próxima semana</h1>
+      <Vacio dibujo="zanahoria">
+        <p>Primero arma el menú de la próxima semana y aquí saldrá todo lo que tienes que comprar.</p>
+        <Link href="/proxima" className={`${BOTON_PRINCIPAL} mt-5`}>
+          Ir a la próxima semana
         </Link>
-        .
-      </p>
+      </Vacio>
     </div>
   );
 }
@@ -46,10 +47,11 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
   const listos = lineas.filter((l) => comprados.includes(clave(l)));
   const porComprar = compra.centavosTotal - listos.reduce((t, l) => t + l.centavos, 0);
   const presupuesto = Math.round(prefs.presupuesto * 100);
-  const queda = presupuesto - compra.centavosTotal;
 
-  const marcar = (l: LineaCompra, si: boolean) =>
+  const marcar = (l: LineaCompra, si: boolean) => {
+    if (si && listos.length === lineas.length - 1) saltarDespues("total");
     guardar(cambiosDe(todo, cual, { comprados: si ? [...comprados, clave(l)] : comprados.filter((c) => c !== clave(l)) }));
+  };
 
   function tener(l: LineaCompra, si: boolean) {
     const { id, nombre } = l.ingrediente;
@@ -72,7 +74,7 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
 
   return (
     <div className="mx-auto max-w-[41.5rem] px-5 pt-6 pb-12 lg:pt-8">
-      <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">{esActual ? "Compras" : "Compras de la próxima semana"}</h1>
+      <h1 className="ancha text-[2rem] leading-none sm:text-[2.75rem]">{esActual ? "Compras" : "Compras de la próxima semana"}</h1>
       <p className="mt-2">
         {lineas.length === 1 ? "1 producto" : `${lineas.length} productos`} para {contarPersonas(prefs.personas)}
         {!esActual && (
@@ -85,30 +87,21 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
         )}
       </p>
 
-      <section aria-label="Total y avance" className="mt-5 rounded-2xl border border-corte bg-papel p-5">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
-          <p>
-            <span className="block text-base text-tinta-suave">Total, estimado</span>
-            <mark className="px-1 font-ticket text-3xl font-bold tabular-nums">{dolares(compra.centavosTotal)}</mark> de {dolares(presupuesto)}
-          </p>
-          <p className={`font-bold ${queda < 0 ? "text-rojo" : ""}`}>
-            {queda < 0 ? "Te faltan" : "Te quedan"} {dolares(Math.abs(queda))}
-          </p>
-        </div>
-        <Medida parte={compra.centavosTotal / presupuesto} alerta={queda < 0} />
+      <section id="total" aria-label="Total y avance" className="mt-5 rounded-[20px] bg-azul p-5 text-white">
+        <ResumenCompra centavos={compra.centavosTotal} presupuesto={presupuesto} />
         <p ref={avance} tabIndex={-1} role="status" className="mt-4 outline-none">
           {cambio} {progreso}
           {listos.length > 0 && porComprar > 0 && ` Te falta comprar ${dolares(porComprar)}.`}
         </p>
-        <div className="mt-3 border-t border-corte pt-3 text-base">
-          <Explicacion compra={compra} />
-        </div>
       </section>
+      <div className="mt-4 text-base">
+        <Explicacion compra={compra} />
+      </div>
 
       <div className="mt-8 space-y-8">
         {compra.secciones.map(({ seccion, lineas }) => (
           <section key={seccion} aria-labelledby={seccion}>
-            <h2 id={seccion} className="text-2xl leading-tight font-bold">
+            <h2 id={seccion} className="text-2xl leading-tight ancha">
               {NOMBRE_SECCION[seccion]}
             </h2>
             <ul className="mt-3 space-y-3">
@@ -127,7 +120,7 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
 
         {compra.yaTengo.length > 0 && (
           <section aria-labelledby="ya-tengo">
-            <h2 id="ya-tengo" className="text-2xl leading-tight font-bold">
+            <h2 id="ya-tengo" className="text-2xl leading-tight ancha">
               Ya lo tienes
             </h2>
             <p className="text-base text-tinta-suave">
@@ -139,7 +132,7 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
             </p>
             <ul className="mt-3 space-y-3">
               {compra.yaTengo.map((l) => (
-                <li key={l.ingrediente.id} className="flex items-center justify-between gap-4 rounded-2xl border border-corte bg-papel p-4">
+                <li key={l.ingrediente.id} className="flex items-center justify-between gap-4 rounded-[20px] bg-papel p-4">
                   <span>
                     <span className="block font-bold">{l.ingrediente.nombre}</span>
                     <span className="block text-base">Necesitas {cantidad(l.necesario, l.ingrediente.unidadBase)}</span>
@@ -160,11 +153,11 @@ function Contenido({ todo, plan, cual }: { todo: Estado; plan: Plan; cual: Cual 
 
         {compra.enCasa.length > 0 && (
           <section aria-labelledby="en-casa">
-            <h2 id="en-casa" className="text-2xl leading-tight font-bold">
+            <h2 id="en-casa" className="text-2xl leading-tight ancha">
               Revisa que tengas en casa
             </h2>
             <p className="text-base text-tinta-suave">Son tus básicos. No están sumados al total.</p>
-            <ul className="mt-3 rounded-2xl border border-corte bg-papel px-4">
+            <ul className="mt-3 rounded-[20px] bg-papel px-4">
               {compra.enCasa.map((l) => (
                 <li key={l.ingrediente.id} className="flex justify-between gap-4 border-b border-corte py-3 last:border-b-0">
                   <span>{l.ingrediente.nombre}</span>
@@ -212,12 +205,15 @@ function Linea({ l, lista, alMarcar, alTener }: PropsLinea) {
     ? cantidad(l.paquetes, unidad)
     : `${l.paquetes} ${l.paquetes === 1 ? "paquete" : "paquetes"} de ${paquete}`;
   return (
-    <li className="rounded-2xl border border-corte bg-papel p-4">
+    <li className="rounded-[20px] bg-papel p-4">
       <label className={`flex items-start gap-3 ${lista ? "text-tinta-suave" : ""}`}>
         <input
           type="checkbox"
           checked={lista}
-          onChange={(e) => alMarcar(e.target.checked)}
+          onChange={(e) => {
+            saltar(e.currentTarget);
+            alMarcar(e.target.checked);
+          }}
           className="size-7 shrink-0 accent-azul"
         />
         <span className="grow pt-0.5">

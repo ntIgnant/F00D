@@ -20,12 +20,7 @@ export function TarjetaReceta({ r, estado, alAvisar }: { r: Receta; estado: Esta
     <TarjetaPlato
       r={r}
       prefs={estado.prefs}
-      etiqueta={
-        <>
-          <strong className="block">{NOMBRE_TIPO[r.tipo]}</strong>
-          {NOMBRE_REGION[r.region]}
-        </>
-      }
+      etiqueta={`${NOMBRE_TIPO[r.tipo]}, ${NOMBRE_REGION[r.region]}`}
       acciones={
         <>
           <BotonFavorito r={r} />
@@ -115,7 +110,7 @@ function ElegirDia({ r, plan, alElegir }: { r: Receta; plan: Plan | null; alEleg
                 type="button"
                 disabled={cocinado || !actual}
                 onClick={() => alElegir(plan, dia)}
-                className="flex min-h-14 w-full items-center gap-4 rounded-[4px] border border-borde bg-papel px-4 py-2 text-left enabled:hover:border-azul disabled:cursor-not-allowed disabled:border-corte disabled:text-tinta-suave"
+                className="flex min-h-14 w-full items-center gap-4 rounded-xl border border-borde bg-papel px-4 py-2 text-left enabled:hover:border-azul disabled:cursor-not-allowed disabled:border-corte disabled:text-tinta-suave"
               >
                 <span className="w-24 shrink-0 font-bold">{DIAS[dia]}</span>
                 <span className="text-base">

@@ -12,7 +12,7 @@ export type PropsCampo = { prefs: Preferencias; cambiar: (c: Partial<Preferencia
 
 /** Opción elegida: borde grueso y negrita además del color, para no depender solo del azul. */
 const OPCION =
-  "grid min-h-11 min-w-11 place-items-center rounded-[4px] border border-borde bg-papel px-3.5 peer-checked:border-azul peer-checked:font-bold peer-checked:text-azul peer-checked:ring-2 peer-checked:ring-azul peer-checked:ring-inset peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-azul";
+  "grid min-h-11 min-w-11 place-items-center rounded-xl border border-borde bg-papel px-3.5 peer-checked:border-azul peer-checked:font-bold peer-checked:text-azul peer-checked:ring-2 peer-checked:ring-azul peer-checked:ring-inset peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-azul";
 
 const ENTRADA = "peer absolute inset-0 size-full cursor-pointer opacity-0";
 
@@ -91,7 +91,7 @@ export function CampoPresupuesto({ texto, alCambiar, error }: { texto: string; a
       <label htmlFor="presupuesto" className="block text-xl font-bold">
         Presupuesto para la semana
       </label>
-      <span className="mt-3 flex max-w-48 items-center rounded-[4px] border border-borde bg-papel px-3 font-ticket text-2xl font-bold focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-azul">
+      <span className="mt-3 flex max-w-48 items-center rounded-xl border border-borde bg-papel px-3 font-ticket text-2xl font-bold focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-azul">
         $
         <input
           id="presupuesto"
@@ -293,7 +293,7 @@ export function PlatosQueQuedan({ prefs }: { prefs: Preferencias }) {
   const corto = tipos.find(({ n }) => n < prefs.dias);
   const limita = corto && filtroQueMasLimita(corto.tipo, prefs);
   return (
-    <div role="status" className={`border-l-4 bg-papel px-4 py-3 text-base ${corto ? "border-rojo" : "border-borde"}`}>
+    <div role="status" className={`rounded-xl border-l-8 bg-mostrador px-4 py-3 text-base ${corto ? "border-rojo" : "border-borde"}`}>
       <p>Para elegir quedan {enumerar(tipos.map(({ tipo, n }) => `${n} ${PLURAL[tipo][n === 1 ? 0 : 1]}`))}.</p>
       {corto && (
         <p className="mt-1 font-bold">

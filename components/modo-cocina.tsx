@@ -32,7 +32,7 @@ export function ModoCocina({ r, personas, alCocinar, alCerrar }: Props) {
           </p>
           {n === 0 ? (
             <>
-              <h3 className="mt-2 text-3xl leading-tight font-bold">Ten esto a la mano</h3>
+              <h3 className="mt-2 text-3xl leading-tight ancha">Ten esto a la mano</h3>
               <ul className="mt-4 text-xl">
                 {r.ingredientes.map((i) => {
                   const { nombre, unidadBase } = ingrediente(i.id);

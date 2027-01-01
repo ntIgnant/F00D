@@ -37,7 +37,7 @@ Por ahora solo modo claro.
 
 ## Más vida, sin fotos (2027-01-01)
 
-Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: por aplicar.** Prevalece sobre el resto de este documento.
+Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: aplicado el 2027-01-01.** Prevalece sobre el resto de este documento.
 
 **Color por tipo de plato.** Cada plato tiene un color de fondo y una ilustración según su ingrediente principal:
 
@@ -54,7 +54,7 @@ Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: por 
 
 **Ilustraciones**
 
-- Unas 15, propias, en SVG: formas planas, grandes y recortadas por el borde, de 2 a 4 tonos y sin contorno, degradado ni cara. Un solo estilo para todas.
+- 25, propias, en SVG: formas planas, grandes y recortadas por el borde, de 2 a 4 tonos y sin contorno, degradado ni cara. Un solo estilo para todas.
 - Muestran el **ingrediente**, no el plato terminado, para no prometer cómo queda.
 - Cada receta indica su ingrediente principal en los datos; no se adivina por el nombre. El mismo ingrediente se ve siempre igual.
 - Son decorativas para lectores de pantalla y no pasan por detrás del nombre.
@@ -72,6 +72,17 @@ Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: por 
 **Portada:** fondo de color con ilustraciones grandes alrededor del ticket, título grande y un solo botón. Que no queden zonas vacías.
 
 **Movimiento:** breve, de 150 a 300 ms, y solo como respuesta a una acción: marcar un producto, guardar un favorito, cambiar un plato y completar la lista. Se desactiva con `prefers-reduced-motion`.
+
+**Decisiones al aplicarlo**
+
+- Son 25 ilustraciones y no 15, para que ningún plato muestre un ingrediente que no lleva. Están en `components/ilustracion.tsx`; qué ingrediente usa cada una y su color, en `lib/dibujos.ts`.
+- La guatita usa la papa, porque no hay ilustración de mondongo.
+- El nombre va siempre debajo de la ilustración, en su propio espacio. Solo la etiqueta puede quedar encima del dibujo.
+- El cuestionario usa el mismo `hoja` de la portada, con una ilustración por paso.
+- "Cambiar plato", "Buscar receta" y las semanas pasadas usan miniaturas con el mismo color e ilustración.
+- Sobre `azul`, `rojo` no se lee: si falta presupuesto, "Te faltan" va en `rojo` sobre una etiqueta blanca.
+- Se agregaron `azul-medio` (`#3E60BE`), para la parte vacía de la barra, y `azul-claro` (`#D3DEFF`), para texto secundario sobre azul.
+- El movimiento está en `lib/movimiento.ts`.
 
 ## Tipografía
 

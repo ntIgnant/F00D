@@ -2,10 +2,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { FotoPlato } from "@/components/foto-plato";
 import { Icono, type NombreIcono } from "@/components/icono";
+import { ETIQUETA, PanelColor } from "@/components/panel-color";
+import { dibujoDe } from "@/lib/dibujos";
 import type { Receta } from "@/lib/datos";
 import type { Preferencias } from "@/lib/filtros";
 import { dolares } from "@/lib/formato";
 import { centavosPlato, nutricionPorPorcion } from "@/lib/menu";
+import { saltar } from "@/lib/movimiento";
 
 /** La cantidad de columnas depende del espacio que deja el menú lateral, no del ancho de la ventana. */
 export const REJILLA = "grid gap-5 @xl:grid-cols-2 @4xl:grid-cols-3";
@@ -16,8 +19,8 @@ export const PANTALLA = "@container mx-auto max-w-6xl px-5 pt-6 pb-12 lg:px-8 lg
 type Props = {
   r: Receta;
   prefs: Pick<Preferencias, "personas" | "basicosEnCasa">;
-  /** Línea a la izquierda de los botones: "Almuerzo 1" o "Lunes, sopa". */
-  etiqueta: ReactNode;
+  /** Va sobre el color: "Almuerzo 1, lunes" o "Lunes, sopa". */
+  etiqueta: string;
   acciones: ReactNode;
   children?: ReactNode;
 };
@@ -25,46 +28,38 @@ type Props = {
 /** Tarjeta de un plato en Semana, Recetas y Favoritos. */
 export function TarjetaPlato({ r, prefs, etiqueta, acciones, children }: Props) {
   const n = nutricionPorPorcion(r);
-  const cifras: [string, string][] = [
-    [String(n.kcal), "kcal"],
-    [`${n.proteina} g`, "proteína"],
-    [`${n.carbohidratos} g`, "carbos"],
-    [`${n.grasa} g`, "grasa"],
-  ];
   const titulo = (
-    <h2 className={`leading-tight font-bold ${r.foto ? "mt-2 text-xl" : "text-[1.75rem]"}`}>
-      <Link href={`/receta/${r.id}`} className="hover:text-azul hover:underline hover:underline-offset-4">
+    <h2 className="ancha text-[1.75rem] leading-[1.05] wrap-break-word">
+      <Link href={`/receta/${r.id}`} className="hover:underline hover:decoration-3 hover:underline-offset-4">
         {r.nombre}
       </Link>
     </h2>
   );
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-corte bg-papel">
+    <article className="flex flex-col overflow-hidden rounded-[20px] bg-papel">
       {r.foto ? (
-        <FotoPlato receta={r} />
+        <div className="relative">
+          <FotoPlato receta={r} />
+          <p className={`${ETIQUETA} absolute top-3.5 left-3.5`}>{etiqueta}</p>
+        </div>
       ) : (
-        // En una sola columna no hay nada que alinear, así que el panel ocupa menos.
-        <div className="flex aspect-[2/1] items-end bg-panel p-5 @xl:aspect-[3/2]">{titulo}</div>
+        <PanelColor dibujo={dibujoDe(r)} etiqueta={etiqueta} className="min-h-60 grow">
+          {titulo}
+        </PanelColor>
       )}
-      <div className="flex grow flex-col p-4">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-[0.9375rem] leading-tight">{etiqueta}</p>
+      <div className="p-4 pt-3.5">
+        {r.foto && <div className="mb-2">{titulo}</div>}
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <p className="font-ticket text-[1.5625rem] leading-none font-bold tracking-tighter tabular-nums">
+            {dolares(Math.round(centavosPlato(r, prefs) / prefs.personas))}
+          </p>
           <div className="no-imprimir flex shrink-0 gap-1">{acciones}</div>
         </div>
-        {r.foto && titulo}
-        <p className="mt-2 text-base">
-          {r.minutos} min, <strong className="font-ticket tabular-nums">{dolares(Math.round(centavosPlato(r, prefs) / prefs.personas))}</strong> por
-          persona, est.
+        <p className="mt-2 text-[0.9375rem] leading-snug text-tinta-suave">por persona, estimado</p>
+        <p className="text-[0.9375rem] leading-snug text-tinta-suave">
+          {r.minutos} min, {n.kcal} kcal, {n.proteina} g de proteína
         </p>
         {children}
-        <dl className="mt-auto grid grid-cols-4 pt-4 text-center">
-          {cifras.map(([valor, nombre]) => (
-            <div key={nombre} className="flex flex-col-reverse border-l border-corte first:border-l-0">
-              <dt className="text-sm leading-tight text-tinta-suave">{nombre}</dt>
-              <dd className="leading-tight font-bold tabular-nums">{valor}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </article>
   );
@@ -77,12 +72,15 @@ export function BotonRedondo({ icono, etiqueta, activo, inactivo, titulo, alToca
   return (
     <button
       type="button"
-      onClick={alTocar}
+      onClick={(e) => {
+        saltar(e.currentTarget.firstElementChild);
+        alTocar();
+      }}
       disabled={inactivo}
       aria-label={etiqueta}
       title={titulo}
-      className={`grid size-11 shrink-0 place-items-center rounded-full border focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:border-transparent disabled:text-borde ${
-        activo ? "border-azul bg-panel text-azul" : "border-borde bg-papel enabled:hover:border-azul enabled:hover:text-azul"
+      className={`grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:text-borde ${
+        activo ? "bg-panel text-azul" : "bg-mostrador enabled:hover:bg-panel enabled:hover:text-azul"
       }`}
     >
       <Icono nombre={icono} lleno={activo && icono !== "cocinado"} className="size-5" />

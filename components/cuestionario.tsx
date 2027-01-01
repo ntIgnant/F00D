@@ -5,6 +5,7 @@ import {
   CampoBasicos, CampoComidas, CampoDias, CampoDieta, CampoEquipo, CampoEvitar, CampoLlevar, CampoPersonas, CampoPresupuesto, CampoSopa, CampoTiempo,
   ERROR_PRESUPUESTO, PlatosQueQuedan, leerPresupuesto, textoPresupuesto,
 } from "@/components/campos";
+import { Ilustracion } from "@/components/ilustracion";
 import { useIrASemana } from "@/components/portada";
 import { BOTON, BOTON_PRINCIPAL, Cargando } from "@/components/sin-menu";
 import { type Estado, guardar } from "@/lib/almacen";
@@ -13,6 +14,7 @@ import { textoSinPlatos } from "@/lib/formato";
 import { armarMenu } from "@/lib/menu";
 
 const PASOS = ["Supermercado", "Presupuesto", "Personas y días", "Tu comida", "Tiempo y cocina"] as const;
+const DIBUJO_DEL_PASO = ["pan", "choclo", "huevo", "pescado", "zanahoria"] as const;
 
 export function Cuestionario() {
   const { estado, tieneMenu } = useIrASemana();
@@ -63,22 +65,28 @@ function Pasos({ estado }: { estado: Estado }) {
 
   const campos = { prefs, cambiar };
   return (
-    <form onSubmit={avanzar} noValidate className="mx-auto max-w-xl px-5 pt-6 pb-12">
-      <p className="text-base text-tinta-suave">
-        Paso {paso + 1} de {PASOS.length}
-      </p>
-      <div aria-hidden className="mt-2 grid grid-cols-5 gap-1">
+    <div className="min-h-[calc(100dvh-3.5rem)] overflow-hidden bg-hoja pb-10 sm:px-5">
+      <div className="relative mx-auto flex max-w-2xl items-end justify-between gap-4 px-5 sm:px-0">
+        <div className="pt-6 pb-5">
+          <p>
+            Paso {paso + 1} de {PASOS.length}
+          </p>
+          <h1 ref={titulo} tabIndex={-1} className="ancha mt-1 text-[1.75rem] min-[360px]:text-[2rem] leading-none outline-none sm:text-5xl">
+            {PASOS[paso]}
+          </h1>
+        </div>
+        <Ilustracion dibujo={DIBUJO_DEL_PASO[paso]!} className="-mr-5 -mb-3 w-28 shrink-0 sm:mr-0 sm:w-52" />
+      </div>
+      <form onSubmit={avanzar} noValidate className="relative mx-auto max-w-2xl rounded-t-[20px] bg-papel p-5 pb-8 sm:rounded-[20px] sm:p-7">
+      <div aria-hidden className="grid grid-cols-5 gap-1">
         {PASOS.map((p, n) => (
-          <span key={p} className={`h-1.5 ${n <= paso ? "bg-azul" : "bg-corte"}`} />
+          <span key={p} className={`h-2 rounded-full ${n <= paso ? "bg-azul" : "bg-corte"}`} />
         ))}
       </div>
-      <h1 ref={titulo} tabIndex={-1} className="mt-6 text-[2rem] leading-[1.1] font-bold outline-none">
-        {PASOS[paso]}
-      </h1>
       <div className="mt-6 space-y-8">
         {paso === 0 && (
-          <div className="rounded-2xl border border-corte bg-papel p-5">
-            <p className="text-2xl leading-tight font-bold">Tía</p>
+          <div>
+            <p className="ancha text-3xl leading-tight">Tía</p>
             <p className="mt-2">
               Usamos los precios publicados en tia.com.ec, con la fecha en que los vimos. Por ahora es el único supermercado
               disponible.
@@ -144,6 +152,7 @@ function Pasos({ estado }: { estado: Estado }) {
         </button>
       </div>
       {paso > 0 && <p className="mt-4 text-base text-tinta-suave">Puedes cambiar todo después en Ajustes.</p>}
-    </form>
+      </form>
+    </div>
   );
 }

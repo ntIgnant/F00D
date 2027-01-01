@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PrecioPersona, Resumen } from "@/components/datos-plato";
 import { Dialogo } from "@/components/dialogo";
 import { FotoPlato } from "@/components/foto-plato";
+import { Miniatura } from "@/components/panel-color";
 import { BOTON, ENLACE } from "@/components/sin-menu";
 import type { Estado } from "@/lib/almacen";
 import { type Receta, type Tipo, receta } from "@/lib/datos";
@@ -30,14 +31,17 @@ export function CambiarPlato({ estado, plan, dia, tipo, alElegir, alCerrar }: Pr
       {opciones.length === 0 && <p className="mt-3">No quedan otros platos que vayan con tus ajustes.</p>}
       <ul className="mt-4 space-y-3">
         {opciones.slice(0, cuantas).map(({ receta: r, diferencia }) => (
-          <li key={r.id} className="rounded-2xl border border-corte bg-papel p-4">
+          <li key={r.id} className="rounded-[20px] bg-papel p-4">
             <FotoPlato receta={r} className="mb-3" />
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-lg leading-tight font-bold">{r.nombre}</h3>
-                <Resumen r={r} />
+            <div className="flex items-start gap-4">
+              {!r.foto && <Miniatura r={r} className="size-20 rounded-xl" />}
+              <div className="min-w-0 grow sm:flex sm:justify-between sm:gap-4">
+                <div>
+                  <h3 className="text-lg leading-tight font-bold">{r.nombre}</h3>
+                  <Resumen r={r} />
+                </div>
+                <PrecioPersona r={r} prefs={prefs} />
               </div>
-              <PrecioPersona r={r} prefs={prefs} />
             </div>
             <div className="mt-3 flex items-center justify-between gap-4">
               <p className="text-base font-bold">{textoDiferencia(diferencia)}</p>

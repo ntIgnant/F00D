@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Aviso } from "@/components/aviso";
 import { CambiarPlato } from "@/components/cambiar-plato";
 import { Icono } from "@/components/icono";
+import { Vacio } from "@/components/panel-color";
 import { Caja, EncabezadoSemana, TarjetaLista, TarjetaPresupuesto } from "@/components/resumen-semana";
 import { GuardarSobras, SemanaNueva } from "@/components/semana-nueva";
 import { BOTON, BOTON_PRINCIPAL, Cargando, ENLACE, SinMenu } from "@/components/sin-menu";
@@ -15,6 +16,7 @@ import { type Receta, type Tipo, receta } from "@/lib/datos";
 import { type Preferencias, filtroQueMasLimita, recetasPermitidas, tiposDe } from "@/lib/filtros";
 import { DIAS, NOMBRE_TIPO, contarPersonas, dolares, enumerar, hoyEnEcuador, rangoSemana } from "@/lib/formato";
 import { type Despensa, type Lugar, type Plan, armarMenu, compraDe, lugaresDe, platosDe } from "@/lib/menu";
+import { saltarDespues } from "@/lib/movimiento";
 import { cocinar, descocinar, estaCocinado, reemplazar, sumarADespensa } from "@/lib/semana";
 import { type Cual, cambiosDe, empezarSemana, lunesDe, semanaDe, sumarDias, terminada } from "@/lib/semanas";
 
@@ -63,27 +65,27 @@ function ArmarProxima({ estado, actual }: { estado: Estado; actual: Plan }) {
         anterior={HACIA_ACTUAL}
       />
       {vencida ? (
-        <>
-          <p className="mt-6 max-w-[60ch]">Tu último menú es de una semana que ya pasó. Arma el de esta semana y después podrás adelantar el siguiente.</p>
-          <Link href="/menu" className={`${BOTON_PRINCIPAL} mt-6`}>
+        <Vacio dibujo="pan">
+          <p>Tu último menú es de una semana que ya pasó. Arma el de esta semana y después podrás adelantar el siguiente.</p>
+          <Link href="/menu" className={`${BOTON_PRINCIPAL} mt-5`}>
             Ir a tu semana
           </Link>
-        </>
+        </Vacio>
       ) : (
-        <>
-          <p className="mt-6 max-w-[60ch]">
+        <Vacio dibujo="pescado">
+          <p>
             Adelanta el menú que sigue sin perder el de ahora. Evitamos repetir tus platos de esta semana y, cuando llegue el
             lunes, pasa a ser tu semana.
           </p>
           {error && (
-            <p role="alert" className="mt-4 font-bold text-rojo">
+            <p role="alert" className="mt-4 rounded-xl bg-papel px-4 py-3 font-bold text-rojo">
               {error}
             </p>
           )}
-          <button type="button" onClick={armar} className={`${BOTON_PRINCIPAL} mt-6`}>
+          <button type="button" onClick={armar} className={`${BOTON_PRINCIPAL} mt-5`}>
             Armar la próxima semana
           </button>
-        </>
+        </Vacio>
       )}
     </div>
   );
@@ -113,6 +115,7 @@ function Contenido({ estado: todo, plan, cual }: { estado: Estado; plan: Plan; c
     const nuevo = reemplazar(plan, l, r.id);
     guardarPlan(nuevo);
     setAbierto(null);
+    saltarDespues(`plato-${l}`);
     setAviso(`${DIAS[dia]}: ahora es ${r.nombre}. La compra queda en ${dolares(compraDe(nuevo, prefs, despensa).centavosTotal)}.`);
   }
 
@@ -193,18 +196,18 @@ function Contenido({ estado: todo, plan, cual }: { estado: Estado; plan: Plan; c
         siguiente={esActual ? HACIA_PROXIMA : undefined}
       />
 
-      <div className={`${REJILLA} mt-5`}>
+      <div className="mt-5 grid gap-5 @xl:grid-cols-[1.25fr_1fr]">
         <TarjetaPresupuesto centavos={compra.centavosTotal} presupuesto={presupuesto} />
         <TarjetaLista compra={compra} comprados={comprados} href={lista} />
-        <div className="no-imprimir flex flex-wrap items-center gap-x-4 gap-y-2 @xl:col-span-2 @4xl:col-span-1 @4xl:flex-col @4xl:items-start @4xl:justify-center">
-          <button type="button" onClick={otroMenu} className={`${BOTON} w-full @xl:w-auto`}>
-            <Icono nombre="cambiar" className="size-5" />
-            Armar otro menú
-          </button>
-          <p className="text-[0.9375rem] leading-tight text-tinta-suave">
-            {esActual ? "Conserva lo que fijes o ya hayas cocinado." : "Conserva lo que fijes."}
-          </p>
-        </div>
+      </div>
+      <div className="no-imprimir mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" onClick={otroMenu} className={`${BOTON} w-full @xl:w-auto`}>
+          <Icono nombre="cambiar" className="size-5" />
+          Armar otro menú
+        </button>
+        <p className="text-[0.9375rem] leading-tight text-tinta-suave">
+          {esActual ? "Conserva lo que fijes o ya hayas cocinado." : "Conserva lo que fijes."}
+        </p>
       </div>
 
       {vencida && (
@@ -242,7 +245,7 @@ function Contenido({ estado: todo, plan, cual }: { estado: Estado; plan: Plan; c
 
       <ol className={`${REJILLA} mt-5`}>
         {lugares.map(({ lugar: l, dia, tipo, id }) => (
-          <li key={l} className="grid">
+          <li key={l} id={`plato-${l}`} className="grid">
             <Plato
               r={receta(id)}
               prefs={prefs}
@@ -391,23 +394,7 @@ function Plato({ r, prefs, dia, numero, solo, fijado, favorito, cocinado, alFija
     <TarjetaPlato
       r={r}
       prefs={prefs}
-      etiqueta={
-        <>
-          {solo ? (
-            <>
-              <strong className="block">
-                {comida} {numero}
-              </strong>
-              {dia}
-            </>
-          ) : (
-            <strong>
-              {dia}, {NOMBRE_TIPO[r.tipo].toLowerCase()}
-            </strong>
-          )}
-          {cocinado && <span className="block text-azul">Ya cocinado</span>}
-        </>
-      }
+      etiqueta={solo ? `${comida} ${numero}, ${dia.toLowerCase()}` : `${dia}, ${NOMBRE_TIPO[r.tipo].toLowerCase()}`}
       acciones={
         <>
           <BotonRedondo icono="fijar" etiqueta={fijado ? `Fijado, soltar ${de}` : `Fijar ${de}`} titulo={fijado ? "Soltar" : "Fijar"} activo={fijado} inactivo={cocinado} alTocar={alFijar} />
@@ -437,6 +424,7 @@ function Plato({ r, prefs, dia, numero, solo, fijado, favorito, cocinado, alFija
         </>
       }
     >
+      {cocinado && <p className="mt-1 text-base font-bold text-azul">Ya cocinado</p>}
       {!cocinado && r.pasos.some((p) => p.includes("remojo")) && (
         <p className="mt-1 text-base font-bold">Deja el grano en remojo la noche anterior</p>
       )}

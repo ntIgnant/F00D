@@ -6,13 +6,15 @@ import { Aviso } from "@/components/aviso";
 import { BotonFavorito } from "@/components/datos-plato";
 import { FotoPlato } from "@/components/foto-plato";
 import { ModoCocina } from "@/components/modo-cocina";
+import { PanelColor } from "@/components/panel-color";
 import { BOTON, BOTON_PRINCIPAL, ENLACE } from "@/components/sin-menu";
 import { PonerEnSemana } from "@/components/tarjeta-receta";
 import { TicketPlato } from "@/components/ticket";
 import { guardar, useEstado } from "@/lib/almacen";
 import type { Receta } from "@/lib/datos";
+import { dibujoDe } from "@/lib/dibujos";
 import { motivos } from "@/lib/filtros";
-import { DIAS, NOMBRE_EQUIPO, NOMBRE_REGION, TEXTO_LLEVAR, enumerar } from "@/lib/formato";
+import { DIAS, NOMBRE_EQUIPO, NOMBRE_REGION, NOMBRE_TIPO, TEXTO_LLEVAR, enumerar } from "@/lib/formato";
 import { costoPlato, lugaresDe, nutricionPorPorcion } from "@/lib/menu";
 import { escalarPaso } from "@/lib/pasos";
 import { cocinar, estaCocinado } from "@/lib/semana";
@@ -38,20 +40,37 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
     setAviso(`${r.nombre} del ${DIAS[pendiente.dia]!.toLowerCase()}, cocinado.`);
   }
 
-  return (
-    <article className="mx-auto max-w-5xl px-5 pt-6 pb-12 lg:px-8 lg:pt-8">
-      <FotoPlato receta={r} principal className="mb-5" />
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">{r.nombre}</h1>
+  const cabecera = (
+    <>
+      <h1 className="ancha text-[2.25rem] leading-none wrap-break-word sm:text-5xl">{r.nombre}</h1>
+      <p className="mt-3 max-w-[50ch]">{r.descripcion}</p>
+      <p className="mt-1">
+        {r.minutos} min{r.equipo.length > 0 && `. Necesitas ${enumerar(r.equipo.map((e) => NOMBRE_EQUIPO[e].toLowerCase()))}`}
+      </p>
+      <div className="no-imprimir mt-5 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={() => setCocinando(true)} className={`${BOTON_PRINCIPAL} w-full sm:w-auto`}>
+          Empezar a cocinar
+        </button>
+        <PonerEnSemana r={r} alAvisar={setAviso} />
         <BotonFavorito r={r} />
       </div>
-      <p className="mt-3 max-w-[60ch]">{r.descripcion}</p>
-      <p className="mt-2 text-tinta-suave">
-        {r.minutos} min, {NOMBRE_REGION[r.region]}
-        {r.equipo.length > 0 && `. Necesitas ${enumerar(r.equipo.map((e) => NOMBRE_EQUIPO[e].toLowerCase()))}`}
-      </p>
+    </>
+  );
+
+  return (
+    <article className="mx-auto max-w-5xl px-5 pt-6 pb-12 lg:px-8 lg:pt-8">
+      {r.foto ? (
+        <>
+          <FotoPlato receta={r} principal className="mb-5 rounded-[20px]" />
+          {cabecera}
+        </>
+      ) : (
+        <PanelColor ancho dibujo={dibujoDe(r)} etiqueta={`${NOMBRE_TIPO[r.tipo]}, ${NOMBRE_REGION[r.region]}`} className="rounded-[20px]">
+          {cabecera}
+        </PanelColor>
+      )}
       {problemas && problemas.comida.length + problemas.cocina.length > 0 && (
-        <p className="mt-3 border-l-4 border-rojo bg-papel px-4 py-3 font-bold">
+        <p className="mt-3 rounded-xl border-l-8 border-rojo bg-papel px-4 py-3 font-bold">
           No va con tus ajustes: {enumerar([...problemas.comida, ...problemas.cocina])}.
         </p>
       )}
@@ -60,15 +79,9 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
           En tu semana: {enumerar(enSemana.map((x) => `${DIAS[x.dia]!.toLowerCase()}${estaCocinado(plan!, x.lugar) ? " (cocinado)" : ""}`))}.
         </p>
       )}
-      <div className="no-imprimir mt-5 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => setCocinando(true)} className={`${BOTON_PRINCIPAL} w-full sm:w-auto`}>
-          Empezar a cocinar
-        </button>
-        <PonerEnSemana r={r} alAvisar={setAviso} />
-      </div>
       <div className="mt-8 grid gap-10 xl:grid-cols-[24rem_1fr] xl:gap-14">
         <section aria-labelledby="ingredientes">
-          <h2 id="ingredientes" className="text-2xl leading-tight font-bold">
+          <h2 id="ingredientes" className="text-2xl leading-tight ancha">
             Ingredientes y costo
           </h2>
           <div className="my-4 flex items-center gap-3">
@@ -85,7 +98,7 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
           <TablaNutricion r={r} />
         </section>
         <section aria-labelledby="preparacion">
-          <h2 id="preparacion" className="text-2xl leading-tight font-bold">
+          <h2 id="preparacion" className="text-2xl leading-tight ancha">
             Preparación
           </h2>
           {factor !== 1 && (
@@ -110,14 +123,14 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
           )}
           {r.tipo !== "merienda" && (
             <section aria-labelledby="llevar" className="mt-10">
-              <h2 id="llevar" className="text-2xl leading-tight font-bold">
+              <h2 id="llevar" className="text-2xl leading-tight ancha">
                 Para llevar
               </h2>
               <p className="mt-2 max-w-[60ch]">{TEXTO_LLEVAR[r.llevar]}</p>
             </section>
           )}
           <section aria-labelledby="notas" className="mt-10">
-            <label id="notas" htmlFor="nota" className="text-2xl leading-tight font-bold">
+            <label id="notas" htmlFor="nota" className="text-2xl leading-tight ancha">
               Tus notas
             </label>
             <textarea
@@ -131,7 +144,7 @@ export function DetalleReceta({ receta: r }: { receta: Receta }) {
                 guardar({ notas: e.target.value ? { ...otras, [r.id]: e.target.value } : otras });
               }}
               aria-describedby="ayuda-nota"
-              className="mt-3 block w-full rounded-[4px] border border-borde bg-papel p-3"
+              className="mt-3 block w-full rounded-xl border border-borde bg-papel p-3"
             />
             <p id="ayuda-nota" className="mt-1 text-base text-tinta-suave">
               Se guardan solas en este navegador.
@@ -155,10 +168,10 @@ function TablaNutricion({ r }: { r: Receta }) {
   const valores = [["Calorías", `${n.kcal} kcal`], ["Proteína", `${n.proteina} g`], ["Carbohidratos", `${n.carbohidratos} g`], ["Grasa", `${n.grasa} g`]];
   return (
     <section aria-labelledby="nutricion" className="mt-8">
-      <h2 id="nutricion" className="text-2xl leading-tight font-bold">
+      <h2 id="nutricion" className="text-2xl leading-tight ancha">
         Por porción
       </h2>
-      <dl className="mt-3 grid grid-cols-2 gap-x-6 rounded-2xl border border-corte bg-papel px-4 py-2">
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 rounded-[20px] bg-papel px-4 py-2">
         {valores.map(([nombre, valor]) => (
           <div key={nombre} className="py-2">
             <dt className="text-base text-tinta-suave">{nombre}</dt>

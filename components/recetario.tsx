@@ -54,7 +54,7 @@ function Contenido({ estado }: { estado: Estado }) {
 
   return (
     <div className={PANTALLA}>
-      <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">Recetas</h1>
+      <h1 className="ancha text-[2rem] leading-none sm:text-[2.75rem]">Recetas</h1>
       <search className="mt-4 block">
         <label className="block">
           <span className="font-bold">Buscar por plato o ingrediente</span>

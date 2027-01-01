@@ -67,7 +67,7 @@ function Formulario({ estado }: { estado: Estado }) {
   const campos = { prefs, cambiar };
   return (
     <div className="mx-auto max-w-2xl px-5 pt-6 pb-12 lg:pt-10">
-      <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">Ajustes</h1>
+      <h1 className="ancha text-[2rem] leading-none sm:text-[2.75rem]">Ajustes</h1>
       <form onSubmit={enviar} noValidate>
         <Bloque titulo="Tu semana">
           <CampoPresupuesto
@@ -125,7 +125,7 @@ function Formulario({ estado }: { estado: Estado }) {
       </form>
 
       <section aria-labelledby="mis-datos" className="mt-12 border-t-2 border-tinta pt-5">
-        <h2 id="mis-datos" className="text-2xl leading-tight font-bold">
+        <h2 id="mis-datos" className="text-2xl leading-tight ancha">
           Mis datos
         </h2>
         <p className="mt-2">
@@ -162,8 +162,8 @@ function Formulario({ estado }: { estado: Estado }) {
 
 function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="mt-6 rounded-2xl border border-corte bg-papel p-5 sm:p-7">
-      <h2 className="border-b border-corte pb-2 text-2xl leading-tight font-bold">{titulo}</h2>
+    <section className="mt-6 rounded-[20px] bg-papel p-5 sm:p-7">
+      <h2 className="border-b border-corte pb-2 text-2xl leading-tight ancha">{titulo}</h2>
       <div className="mt-5 space-y-7">{children}</div>
     </section>
   );

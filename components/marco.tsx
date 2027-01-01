@@ -57,8 +57,8 @@ export function Marco({ children }: { children: ReactNode }) {
   if (!conMenu) {
     return (
       <>
-        <header className="no-imprimir border-b border-corte bg-papel">
-          <div className="mx-auto flex h-14 max-w-5xl items-center px-5">
+        <header className="no-imprimir bg-hoja">
+          <div className="mx-auto flex h-14 max-w-6xl items-center px-5 lg:px-8">
             <Nombre href="/" />
           </div>
         </header>
@@ -69,9 +69,9 @@ export function Marco({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <header className="no-imprimir sticky top-0 z-30 flex h-14 items-center justify-between border-b border-corte bg-papel pr-2 pl-5 md:hidden">
+      <header className="no-imprimir sticky top-0 z-30 flex h-14 items-center justify-between bg-azul pr-2 pl-5 text-white md:hidden">
         <Nombre href="/menu" />
-        <button type="button" onClick={() => setAbierto("menu")} className="flex min-h-11 items-center gap-2 px-3 text-base font-bold hover:text-azul">
+        <button type="button" onClick={() => setAbierto("menu")} className="flex min-h-11 items-center gap-2 px-3 text-base font-bold focus-visible:-outline-offset-2 focus-visible:outline-white">
           <Icono nombre="menu" />
           Menú
         </button>
@@ -101,7 +101,7 @@ export function Marco({ children }: { children: ReactNode }) {
       </nav>
 
       {abierto === "menu" && (
-        <Dialogo titulo="Menú" alCerrar={() => setAbierto(null)}>
+        <Dialogo azul titulo="Menú" alCerrar={() => setAbierto(null)}>
           <nav aria-label="Menú">
             <Opciones ruta={ruta} alBuscar={() => setAbierto("buscar")} alElegir={() => setAbierto(null)} />
           </nav>
@@ -114,7 +114,7 @@ export function Marco({ children }: { children: ReactNode }) {
 
 function Nombre({ href, className = "" }: { href: string; className?: string }) {
   return (
-    <Link href={href} className={`flex min-h-11 items-center text-2xl leading-none font-bold tracking-tight ${className}`}>
+    <Link href={href} className={`flex min-h-11 items-center ancha text-[1.75rem] leading-none focus-visible:outline-current ${className}`}>
       yatecomo
     </Link>
   );
@@ -147,7 +147,7 @@ function MenuLateral({ ruta, alBuscar }: { ruta: string; alBuscar: () => void })
   return (
     <nav
       aria-label="Principal"
-      className="no-imprimir fixed inset-y-0 left-0 z-30 hidden w-18 flex-col border-r border-corte bg-papel p-3 md:flex ancho:w-62"
+      className="no-imprimir fixed inset-y-0 left-0 z-30 hidden w-18 flex-col bg-azul p-3 text-white md:flex ancho:w-62"
     >
       <div className="mb-3 flex items-center justify-center ancho:justify-between">
         <Nombre href="/menu" className="hidden pl-2 ancho:flex" />
@@ -156,11 +156,11 @@ function MenuLateral({ ruta, alBuscar }: { ruta: string; alBuscar: () => void })
           onClick={alternar}
           aria-expanded={!contraido}
           aria-label={contraido ? "Abrir el menú" : "Contraer el menú"}
-          className="hidden size-11 place-items-center rounded-[4px] hover:text-azul lg:grid"
+          className="hidden size-11 place-items-center rounded-xl hover:bg-azul-oscuro focus-visible:outline-offset-0 focus-visible:outline-white lg:grid"
         >
           <Icono nombre="lateral" />
         </button>
-        <Link href="/menu" aria-label="yatecomo, ir a tu semana" className="grid size-11 place-items-center text-2xl font-bold lg:hidden">
+        <Link href="/menu" aria-label="yatecomo, ir a tu semana" className="grid size-11 ancha place-items-center text-3xl focus-visible:outline-offset-0 focus-visible:outline-white lg:hidden">
           y
         </Link>
       </div>
@@ -182,15 +182,15 @@ function Opciones({ ruta, lateral, alBuscar, alElegir }: PropsOpciones) {
   const avance = estado ? avanceCompras(estado) : null;
   const texto = lateral ? "sr-only ancho:not-sr-only" : "";
   const soloAncho = lateral ? "hidden ancho:inline" : "";
-  const fila = `flex min-h-11 items-center gap-3 rounded-2xl border px-3 text-base focus-visible:-outline-offset-2 ${lateral ? "justify-center ancho:justify-start" : ""}`;
+  const fila = `flex min-h-11 items-center gap-3 rounded-xl px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${lateral ? "justify-center ancho:justify-start" : ""}`;
   return (
     <>
-      <div className={lateral ? "-mx-1 grow overflow-y-auto px-1" : ""}>
+      <div className={lateral ? "-mx-1 grow overflow-y-auto p-1" : ""}>
         <button
           type="button"
           onClick={alBuscar}
           title={lateral ? "Buscar receta" : undefined}
-          className={`${fila} w-full border-borde text-tinta-suave hover:border-azul hover:text-azul`}
+          className={`${fila} w-full bg-azul-oscuro text-azul-claro hover:text-white`}
         >
           <Icono nombre="buscar" className="size-5" />
           <span className={texto}>Buscar receta</span>
@@ -198,7 +198,7 @@ function Opciones({ ruta, lateral, alBuscar, alElegir }: PropsOpciones) {
         </button>
         {GRUPOS.map(({ titulo, secciones }) => (
           <div key={titulo} className="mt-5">
-            <h2 className="px-3 text-[0.9375rem] font-bold text-tinta-suave">
+            <h2 className="px-3 text-[0.9375rem] text-azul-claro">
               <span className={lateral ? "sr-only ancho:not-sr-only ancho:mb-1 ancho:block" : "mb-1 block"}>{titulo}</span>
             </h2>
             <ul className="space-y-1">
@@ -211,13 +211,13 @@ function Opciones({ ruta, lateral, alBuscar, alElegir }: PropsOpciones) {
                       onClick={alElegir}
                       title={lateral ? nombre : undefined}
                       aria-current={ruta === href ? "page" : undefined}
-                      className={`${fila} ${activa ? "border-azul bg-panel font-bold text-azul" : "border-transparent hover:text-azul"}`}
+                      className={`${fila} ${activa ? "bg-papel font-bold text-azul" : "hover:bg-azul-oscuro"}`}
                     >
                       <Icono nombre={icono} className="size-5" />
                       <span className={texto}>{nombre}</span>
                       {href === "/lista" && avance && (
                         <>
-                          <span aria-hidden className={`ml-auto font-ticket text-sm font-normal tabular-nums ${soloAncho}`}>
+                          <span aria-hidden className={`ml-auto rounded-full bg-resaltador px-2 font-ticket text-sm font-bold text-tinta tabular-nums ${soloAncho}`}>
                             {avance.listos}/{avance.total}
                           </span>
                           <span className="sr-only">
@@ -233,19 +233,19 @@ function Opciones({ ruta, lateral, alBuscar, alElegir }: PropsOpciones) {
           </div>
         ))}
       </div>
-      <div className="mt-3 border-t border-corte pt-3">
+      <div className="mt-3 border-t border-azul-medio pt-3">
         <Link
           href="/ajustes"
           onClick={alElegir}
           title={lateral ? "Ajustes" : undefined}
           aria-current={ruta === "/ajustes" ? "page" : undefined}
-          className={`${fila} py-2 ${ruta === "/ajustes" ? "border-azul bg-panel text-azul" : "border-borde hover:border-azul hover:text-azul"}`}
+          className={`${fila} py-2 ${ruta === "/ajustes" ? "bg-papel text-azul" : "hover:bg-azul-oscuro"}`}
         >
           <Icono nombre="ajustes" className="size-5" />
           <span className={texto}>
             <span className="block leading-tight font-bold">Ajustes</span>
             {estado && (
-              <span className="block text-[0.9375rem] leading-tight text-tinta-suave">
+              <span className="block text-[0.9375rem] leading-tight">
                 {estado.prefs.personas} {estado.prefs.personas === 1 ? "persona" : "personas"}, {dolares(Math.round(estado.prefs.presupuesto * 100))}
               </span>
             )}

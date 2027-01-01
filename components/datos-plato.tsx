@@ -10,11 +10,11 @@ import { caloriasPorPorcion, centavosPlato } from "@/lib/menu";
 /** Precio por persona de un plato: la parte proporcional que usa. */
 export function PrecioPersona({ r, prefs }: { r: Receta; prefs: Pick<Preferencias, "personas" | "basicosEnCasa"> }) {
   return (
-    <p className="shrink-0 text-right">
-      <span className="block font-ticket text-xl font-bold tabular-nums">
+    <p className="mt-1 shrink-0 sm:mt-0 sm:text-right">
+      <span className="font-ticket text-xl sm:block font-bold tabular-nums">
         {dolares(Math.round(centavosPlato(r, prefs) / prefs.personas))}
-      </span>
-      <span className="block text-sm text-tinta-suave">por persona, est.</span>
+      </span>{" "}
+      <span className="text-sm text-tinta-suave sm:block">por persona, est.</span>
     </p>
   );
 }

@@ -12,6 +12,16 @@
   --color-rojo: #b3261e;
   --color-borde: #6f7c96;
   --color-corte: #d5dcea;
+  /* Sobre azul: parte vacía de la barra y texto secundario. */
+  --color-azul-medio: #3e60be;
+  --color-azul-claro: #d3deff;
+  /* Fondo de cada plato según su ingrediente principal: lib/dibujos.ts. */
+  --color-durazno: #f6b49b;
+  --color-celeste: #8ccbef;
+  --color-hoja: #bfe0a0;
+  --color-naranja: #ffc27a;
+  --color-rosado: #f3b6cc;
+  --color-arena: #e2d3b5;
   --font-sans: var(--fuente-texto), system-ui, sans-serif;
   --font-ticket: var(--fuente-ticket), ui-monospace, monospace;
 }
@@ -23,6 +33,13 @@
       @slot;
     }
   }
+}
+
+/* Nombre de la app y títulos. */
+@utility ancha {
+  font-stretch: 114%;
+  font-weight: 850;
+  letter-spacing: -0.025em;
 }
 
 @layer base {

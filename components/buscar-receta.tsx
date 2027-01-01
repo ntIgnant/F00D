@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Dialogo } from "@/components/dialogo";
+import { Miniatura } from "@/components/panel-color";
 import { Icono } from "@/components/icono";
 import { CAMPO } from "@/components/sin-menu";
 import { useEstado } from "@/lib/almacen";
@@ -65,12 +66,15 @@ export function BuscarReceta({ alCerrar }: { alCerrar: () => void }) {
               <Link
                 href={`/receta/${r.id}`}
                 onClick={alCerrar}
-                className="block rounded-2xl border border-corte bg-papel px-4 py-3 hover:border-azul hover:text-azul"
+                className="group flex items-center gap-4 rounded-[20px] bg-papel p-3"
               >
-                <span className="block font-bold">{r.nombre}</span>
+                <Miniatura r={r} />
+                <span>
+                <span className="block font-bold group-hover:underline group-hover:underline-offset-4">{r.nombre}</span>
                 <span className="block text-base text-tinta-suave">
                   {NOMBRE_TIPO[r.tipo]}, {r.minutos} min
                   {comida.length > 0 && <strong className="text-tinta">. No va con tus ajustes: {enumerar(comida)}</strong>}
+                </span>
                 </span>
               </Link>
             </li>

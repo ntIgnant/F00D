@@ -5,7 +5,7 @@ import { Marco } from "@/components/marco";
 import { GUION_MENU } from "@/lib/preferencia-menu";
 import "./globals.css";
 
-const texto = Archivo({ subsets: ["latin"], variable: "--fuente-texto" });
+const texto = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--fuente-texto" });
 const ticket = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], variable: "--fuente-ticket" });
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Arma los almuerzos de tu semana con platos ecuatorianos y mira cuánto cuestan antes de salir a comprar.",
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#1b3fa0" };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

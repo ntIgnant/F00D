@@ -2,6 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 import { Aviso } from "@/components/aviso";
+import { Vacio } from "@/components/panel-color";
 import { BOTON, BOTON_PRINCIPAL, CAMPO, Cargando } from "@/components/sin-menu";
 import { PANTALLA, REJILLA } from "@/components/tarjeta-plato";
 import { type Estado, guardar, useEstado } from "@/lib/almacen";
@@ -47,7 +48,7 @@ function Contenido({ estado: { despensa, plan, prefs } }: { estado: Estado }) {
 
   return (
     <div className={PANTALLA}>
-      <h1 className="text-[2rem] leading-[1.1] font-bold sm:text-4xl">Despensa</h1>
+      <h1 className="ancha text-[2rem] leading-none sm:text-[2.75rem]">Despensa</h1>
       <p className="mt-2 max-w-[60ch]">
         Lo que ya tienes en casa. Lo descontamos de tus compras y lo restamos cuando marcas un plato como cocinado.
       </p>
@@ -58,10 +59,14 @@ function Contenido({ estado: { despensa, plan, prefs } }: { estado: Estado }) {
           setAviso(`${nombre}: agregamos ${cantidad(n, unidadBase)}.`);
         }}
       />
-      {secciones.length === 0 && <p className="mt-8">Tu despensa está vacía.</p>}
+      {secciones.length === 0 && (
+        <Vacio dibujo="papa">
+          <p>Tu despensa está vacía. Agrega lo que tengas en casa y no lo sumaremos a tus compras.</p>
+        </Vacio>
+      )}
       {secciones.map(({ seccion, productos }) => (
         <section key={seccion} aria-labelledby={`d-${seccion}`} className="mt-8">
-          <h2 id={`d-${seccion}`} className="text-2xl leading-tight font-bold">
+          <h2 id={`d-${seccion}`} className="text-2xl leading-tight ancha">
             {NOMBRE_SECCION[seccion]}
           </h2>
           <ul className={`${REJILLA} mt-3`}>
@@ -107,7 +112,7 @@ function Agregar({ alAgregar }: { alAgregar: (id: string, n: number) => void }) 
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="mt-5 max-w-3xl rounded-2xl border border-corte bg-papel p-5">
+    <form onSubmit={enviar} noValidate className="mt-5 max-w-3xl rounded-[20px] bg-papel p-5">
       <div className="grid gap-4 sm:grid-cols-[1fr_11rem]">
         <label className="block">
           <span className="font-bold">Producto</span>
@@ -179,7 +184,7 @@ function Producto({ i, n, uso, alCambiar, alQuitar }: PropsProducto) {
     setBorrador(null);
   }
   return (
-    <li className="flex flex-col justify-between gap-3 rounded-2xl border border-corte bg-papel p-4">
+    <li className="flex flex-col justify-between gap-3 rounded-[20px] bg-papel p-4">
       <div>
         <p className="font-bold">{i.nombre}</p>
         {uso !== undefined && <p className="text-base text-tinta-suave">Tu semana usa {cantidad(uso, i.unidadBase)}</p>}

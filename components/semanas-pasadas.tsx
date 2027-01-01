@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Aviso } from "@/components/aviso";
 import { Dialogo } from "@/components/dialogo";
+import { Miniatura, Vacio } from "@/components/panel-color";
 import { EncabezadoSemana } from "@/components/resumen-semana";
 import { BOTON, Cargando } from "@/components/sin-menu";
 import { PANTALLA, REJILLA } from "@/components/tarjeta-plato";
@@ -45,21 +46,25 @@ function Contenido({ estado }: { estado: Estado }) {
   return (
     <div className={PANTALLA}>
       <EncabezadoSemana
-        icono="pasadas"
         titulo="Semanas pasadas"
         detalle={`Guardamos las últimas ${MAX_PASADAS} en este navegador.`}
         siguiente={{ href: "/menu", nombre: "Ir a esta semana" }}
       />
       {pasadas.length === 0 ? (
-        <p className="mt-6 max-w-[60ch]">
-          Todavía no hay ninguna. Cuando empiece una semana nueva, el menú anterior quedará aquí con sus platos y su total.
-        </p>
+        <Vacio dibujo="pan">
+          <p>Todavía no hay ninguna. Cuando empiece una semana nueva, el menú anterior quedará aquí con sus platos y su total.</p>
+        </Vacio>
       ) : (
         <ul className={`${REJILLA} mt-6`}>
           {pasadas.map((s, n) => (
             <li key={`${s.lunes}-${n}`} className="grid">
-              <article className="flex flex-col rounded-2xl border border-corte bg-papel p-5">
-                <h2 className="text-xl leading-tight font-bold">Semana {rangoSemana(s.lunes, s.dias.length)}</h2>
+              <article className="flex flex-col overflow-hidden rounded-[20px] bg-papel p-5">
+                <div aria-hidden className="-mx-5 -mt-5 mb-4 flex">
+                  {s.dias.map((d, i) => (
+                    <Miniatura key={i} r={receta((d.segundo ?? d.merienda ?? d.sopa)!)} className="h-20 min-w-0 flex-1" />
+                  ))}
+                </div>
+                <h2 className="ancha text-xl leading-tight">Semana {rangoSemana(s.lunes, s.dias.length)}</h2>
                 <p className="mt-1">
                   <strong className="font-ticket tabular-nums">{dolares(s.centavos)}</strong> estimado, {contarPersonas(s.personas)}
                 </p>
