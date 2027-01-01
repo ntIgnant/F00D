@@ -80,6 +80,16 @@ export function ponerEnDia(plan: Plan, id: string, dia: number): Plan {
   return { ...plan, dias, fijados: [...fijados, destino] };
 }
 
+/** Identifica una compra marcada; si cambia la cantidad de paquetes, la casilla se desmarca sola. */
+export const claveCompra = (id: string, paquetes: number) => `${id}:${paquetes}`;
+
+/** Productos marcados como comprados y productos por comprar en total. */
+export function avanceDe(compra: Compra, comprados: readonly string[]): { listos: number; total: number } {
+  const lineas = compra.secciones.flatMap((s) => s.lineas);
+  const listos = lineas.filter((l) => comprados.includes(claveCompra(l.ingrediente.id, l.paquetes))).length;
+  return { listos, total: lineas.length };
+}
+
 export type Sobrante = { id: string; cantidad: number };
 
 /** Lo que quedaría de los paquetes comprados si se cocinan todos los platos. */

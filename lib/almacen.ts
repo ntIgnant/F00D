@@ -4,9 +4,13 @@ import { useSyncExternalStore } from "react";
 import { z } from "zod";
 import { EQUIPOS, EVITABLES, REGIONES, TIPOS, type Tipo, buscarIngrediente, buscarReceta } from "@/lib/datos";
 import { PREFERENCIAS_INICIALES } from "@/lib/filtros";
+import { hoyEnEcuador } from "@/lib/formato";
+import { MAX_PASADAS, type Siguiente, alDia } from "@/lib/semanas";
 import { type Lugar, type Plan, calcularCompra, platosDe } from "@/lib/menu";
 
 const CLAVE = "f00d:v1";
+/** Si el menú lateral quedó contraído. Va aparte porque app/layout.tsx lo lee antes de mostrar la página. */
+export const CLAVE_MENU = "f00d:menu";
 
 export const PRESUPUESTO_MIN = 5;
 export const PRESUPUESTO_MAX = 500;
@@ -26,6 +30,36 @@ const despensaSchema = z
   .transform((d) =>
     Object.fromEntries(Object.entries(d).filter(([id, n]) => n > 0 && Number.isFinite(n) && buscarIngrediente(id))),
   );
+
+const diaSchema = z.object({
+  sopa: deTipo("sopa"),
+  segundo: deTipo("segundo"),
+  merienda: deTipo("merienda").default(null),
+});
+
+const planSchema = z.object({
+  dias: z.array(diaSchema).min(1).max(7),
+  descartados: z.array(z.string()),
+  fijados: z.array(lugarSchema).default([]),
+  soltados: z.array(idReceta).default([]),
+  cocinados: z.record(z.string(), despensaSchema).default({}),
+  buscado: z.boolean().default(false),
+});
+
+const pasadaSchema = z.object({
+  lunes: z.iso.date(),
+  dias: z.array(diaSchema).min(1).max(7),
+  personas: z.number().int().min(1),
+  centavos: z.number().int().min(0),
+});
+
+/** Una semana pasada que ya no se puede leer se omite; las demás se conservan. */
+const pasadasSchema = z.array(z.unknown()).transform((xs) =>
+  xs.flatMap((x) => {
+    const leida = pasadaSchema.safeParse(x);
+    return leida.success ? [leida.data] : [];
+  }).slice(0, MAX_PASADAS),
+);
 
 const INI = PREFERENCIAS_INICIALES;
 
@@ -49,32 +83,30 @@ const estadoSchema = z.object({
     llevar: z.enum(["casa", "microondas", "frio"]).default(INI.llevar),
     basicosEnCasa: z.boolean(),
   }),
-  plan: z
-    .object({
-      dias: z
-        .array(z.object({ sopa: deTipo("sopa"), segundo: deTipo("segundo"), merienda: deTipo("merienda").default(null) }))
-        .min(1)
-        .max(7),
-      descartados: z.array(z.string()),
-      fijados: z.array(lugarSchema).default([]),
-      soltados: z.array(idReceta).default([]),
-      cocinados: z.record(z.string(), despensaSchema).default({}),
-      buscado: z.boolean().default(false),
-    })
-    .nullable(),
+  plan: planSchema.nullable(),
   /** "ingrediente:paquetes"; si cambia la cantidad, la casilla se desmarca sola. */
   comprados: z.array(z.string()),
   despensa: despensaSchema.default({}).catch({}),
   favoritos: listaDe((id) => buscarReceta(id) !== undefined).default([]).catch([]),
   notas: z.record(z.string(), z.string()).default({}).catch({}),
+  /** Lunes de la semana del menú actual; la próxima es siete días después. */
+  lunes: z.iso.date().nullable().default(null).catch(null),
+  siguiente: z.object({ plan: planSchema, comprados: z.array(z.string()) }).nullable().default(null).catch(null),
+  /** De la más reciente a la más antigua. */
+  pasadas: pasadasSchema.default([]).catch([]),
+  /** Lo que pudo sobrar de la semana anterior, hasta que la persona diga qué guarda en la despensa. */
+  sobrantes: despensaSchema.default({}).catch({}),
   /** Formato del 2026-12-31: "Ya lo tengo" era una lista sin cantidades. */
   tengo: z.array(z.string()).optional().catch(undefined),
 });
 
 type Leido = z.infer<typeof estadoSchema>;
-export type Estado = Omit<Leido, "tengo" | "plan"> & { plan: Plan | null };
+export type Estado = Omit<Leido, "tengo" | "plan" | "siguiente"> & { plan: Plan | null; siguiente: Siguiente | null };
 
-const INICIAL: Estado = { prefs: INI, plan: null, comprados: [], despensa: {}, favoritos: [], notas: {} };
+const INICIAL: Estado = {
+  prefs: INI, plan: null, comprados: [], despensa: {}, favoritos: [], notas: {},
+  lunes: null, siguiente: null, pasadas: [], sobrantes: {},
+};
 
 export function leerEstado(texto: string | null): Estado {
   try {
@@ -86,7 +118,8 @@ export function leerEstado(texto: string | null): Estado {
 }
 
 /** Convierte cada "Ya lo tengo" antiguo en la cantidad que pedía el menú, para que la compra no cambie. */
-function migrar({ tengo, ...e }: Leido): Estado {
+function migrar({ tengo, ...leido }: Leido): Estado {
+  const e = { ...leido, siguiente: leido.siguiente as Siguiente | null };
   const plan = e.plan as Plan | null;
   if (!tengo?.length || !plan) return { ...e, plan };
   const lineas = calcularCompra(platosDe(plan), e.prefs).secciones.flatMap((s) => s.lineas);
@@ -113,6 +146,7 @@ const deposito = {
   borrar() {
     try {
       window.localStorage.removeItem(CLAVE);
+      window.localStorage.removeItem(CLAVE_MENU);
     } catch {
       // Sin acceso al almacenamiento no hay nada guardado que borrar.
     }
@@ -125,16 +159,33 @@ const avisar = () => oyentes.forEach((f) => f());
 
 function alCambiarOtraPestana(e: StorageEvent) {
   if (e.key !== CLAVE && e.key !== null) return;
-  actual = deposito.leer();
+  actual = alDia(deposito.leer(), hoyEnEcuador());
+  avisar();
+}
+
+/** Guarda el cambio de semana. También cubre una pestaña que quedó abierta hasta el lunes. */
+function ponerAlDia() {
+  if (document.visibilityState === "hidden") return;
+  const antes = actual ?? deposito.leer();
+  const nuevo = alDia(antes, hoyEnEcuador());
+  if (nuevo === antes) return;
+  actual = nuevo;
+  deposito.escribir(nuevo);
   avisar();
 }
 
 function suscribir(f: () => void) {
-  if (oyentes.size === 0) window.addEventListener("storage", alCambiarOtraPestana);
+  if (oyentes.size === 0) {
+    window.addEventListener("storage", alCambiarOtraPestana);
+    document.addEventListener("visibilitychange", ponerAlDia);
+    ponerAlDia();
+  }
   oyentes.add(f);
   return () => {
     oyentes.delete(f);
-    if (oyentes.size === 0) window.removeEventListener("storage", alCambiarOtraPestana);
+    if (oyentes.size > 0) return;
+    window.removeEventListener("storage", alCambiarOtraPestana);
+    document.removeEventListener("visibilitychange", ponerAlDia);
   };
 }
 
@@ -146,7 +197,7 @@ export function useEstado(): Estado | null {
 }
 
 export function guardar(cambios: Partial<Estado>) {
-  actual = { ...leerActual(), ...cambios };
+  actual = alDia({ ...leerActual(), ...cambios }, hoyEnEcuador());
   deposito.escribir(actual);
   avisar();
 }

@@ -334,6 +334,8 @@ type OpcionesMenu = {
   conservar?: "fijados" | "todo";
   despensa?: Despensa;
   favoritos?: readonly string[];
+  /** Platos de otra semana cercana, que se procura no repetir. */
+  recientes?: readonly string[];
   /** Puntos que se ceden para desperdiciar menos frescos. Se cambia solo para medir su efecto. */
   margen?: number;
 };
@@ -350,7 +352,7 @@ const PUNTOS_FAVORITO = 1.5;
 export function armarMenu(
   prefs: Preferencias,
   aleatorio: () => number = Math.random,
-  { previo, conservar = "fijados", despensa = {}, favoritos = [], margen = MARGEN_PARECIDO }: OpcionesMenu = {},
+  { previo, conservar = "fijados", despensa = {}, favoritos = [], recientes = [], margen = MARGEN_PARECIDO }: OpcionesMenu = {},
 ): ResultadoMenu {
   const tipos = tiposDe(prefs);
   const opciones = { sopa: [], segundo: [], merienda: [] } as Record<Tipo, Receta[]>;
@@ -362,7 +364,7 @@ export function armarMenu(
 
   const { fijos, fijados, cocinados, soltados } = revisarPrevio(previo, prefs, conservar);
   const idsFijos = new Set(fijos.values());
-  const anteriores = new Set(previo ? platosDe(previo).filter((id) => !idsFijos.has(id)) : []);
+  const anteriores = new Set([...(previo ? platosDe(previo) : []), ...recientes].filter((id) => !idsFijos.has(id)));
   const enCasa = despensaDeLaSemana(despensa, { cocinados });
 
   const limite = aCentavos(prefs.presupuesto);
