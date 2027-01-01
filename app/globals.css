@@ -103,18 +103,24 @@
   }
 }
 
-/* Página de inicio. Lo que entra solo se esconde mientras dura la animación: sin ella, todo está a la vista.
-   Entrar usa `translate` y flotar usa `transform`, para que no se pisen. */
-@keyframes entrar {
+/* Página de inicio. Nada queda escondido sin su animación: si no hay movimiento o JavaScript, se ve el final.
+   `data-ver` y `data-fuera` los pone components/al-entrar.tsx. Entrar usa `translate` y flotar usa `transform`, para que no se pisen. */
+@property --cuenta {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes subir {
   from {
     opacity: 0;
-    translate: 0 6rem;
+    translate: 0 var(--desde, 6rem);
   }
 }
 
 @keyframes flotar {
   to {
-    transform: translateY(-0.875rem);
+    transform: translateY(var(--sube, -0.875rem));
   }
 }
 
@@ -124,30 +130,233 @@
   }
 }
 
-@utility entra {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: entrar 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+@keyframes contar {
+  from {
+    --cuenta: 0;
   }
 }
 
-@utility entra-y-flota {
-  @media (prefers-reduced-motion: no-preference) {
+@keyframes llenar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pintar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Encima del texto amarillo hay una copia blanca que se retira de izquierda a derecha. */
+@keyframes despintar {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes imprimir {
+  from {
+    clip-path: inset(0 -20% 100% -20%);
+  }
+  to {
+    clip-path: inset(0 -20% -20% -20%);
+  }
+}
+
+@keyframes escribir {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes llegar {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes marcar {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+.marca {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+.marca::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-resaltador);
+  transform-origin: left;
+}
+
+.letras {
+  position: relative;
+  color: var(--color-resaltador);
+}
+
+.cuenta {
+  position: relative;
+}
+
+.llena {
+  transform-origin: left;
+}
+
+.escribiendo {
+  opacity: 0;
+}
+
+.barra::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-azul-oscuro);
+  box-shadow: 0 0.75rem 2rem -0.5rem rgb(8 16 40 / 0.45);
+}
+.barra[data-arriba]::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barra::before {
+    transition: opacity 250ms;
+  }
+
+  .sube {
+    animation: subir 450ms var(--espera, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  /* El rebote sale de la curva, que se pasa un poco del final. */
+  .llega-y-flota {
     animation:
-      entrar 600ms var(--espera, 400ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
-      flotar var(--ritmo, 3s) 1.2s ease-in-out infinite alternate;
+      subir 600ms var(--espera, 0ms) cubic-bezier(0.34, 1.5, 0.64, 1) backwards,
+      flotar var(--ritmo, 3s) 1.6s ease-in-out infinite alternate;
   }
-}
 
-/* Tres copias iguales que avanzan un tercio: al reiniciar no se nota el salto. */
-@utility fila {
-  @media (prefers-reduced-motion: no-preference) {
+  .fila {
     animation: pasar 70s linear infinite;
   }
-}
-
-@utility fila-al-reves {
-  @media (prefers-reduced-motion: no-preference) {
+  .fila-al-reves {
     animation: pasar 80s linear infinite reverse;
+  }
+
+  :is(.al-abrir, [data-ver="visto"]) .llena {
+    animation: llenar 900ms var(--espera, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  /* Del menú a la lista el total es el mismo: la barra no se vuelve a llenar. */
+  [data-activa="2"] .llena {
+    animation: none !important;
+  }
+
+  /* La cifra de verdad está en el texto; mientras cuenta, la tapa un contador del mismo ancho. */
+  @supports (counter-reset: a calc(round(down, 5 / 2, 1))) {
+    .al-abrir .cuenta {
+      --cuenta: var(--total);
+      animation: contar 900ms var(--espera, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+    .al-abrir .cuenta > * {
+      visibility: hidden;
+    }
+    .al-abrir .cuenta::after {
+      counter-reset: dolares calc(round(down, var(--cuenta) / 100, 1)) centavos calc(mod(var(--cuenta), 100));
+      content: "$" counter(dolares) "," counter(centavos, decimal-leading-zero);
+      position: absolute;
+      right: 0;
+    }
+  }
+
+  [data-ver="espera"] :is(.marca::before, .pinta) {
+    clip-path: inset(0 100% 0 0);
+  }
+  [data-ver="visto"] :is(.marca::before, .pinta) {
+    animation: pintar 600ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards;
+  }
+  :is(.al-abrir, [data-ver="espera"], [data-ver="visto"]) .letras::after {
+    content: attr(data-texto) / "";
+    position: absolute;
+    inset: 0;
+    color: white;
+    clip-path: inset(0 0 0 100%);
+  }
+  [data-ver="espera"] .letras::after {
+    clip-path: inset(0);
+  }
+  :is(.al-abrir, [data-ver="visto"]) .letras::after {
+    animation: despintar 600ms var(--espera, 250ms) cubic-bezier(0.6, 0, 0.2, 1) backwards;
+  }
+
+  /* Cada mensaje: alguien escribe y luego llega la burbuja. `--n` es su turno. */
+  [data-ver="espera"] .burbuja {
+    opacity: 0;
+  }
+  [data-ver="visto"] .escribiendo {
+    animation: escribir 650ms calc(var(--n) * 900ms) backwards;
+  }
+  [data-ver="visto"] .burbuja {
+    animation: llegar 260ms calc(var(--n) * 900ms + 600ms) cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+
+  /* Un paso por renglón. */
+  [data-ver="espera"] .papel {
+    clip-path: inset(0 -20% 100% -20%);
+  }
+  [data-ver="visto"] .papel {
+    animation: imprimir 1.8s 150ms steps(13) backwards;
+  }
+
+  [data-ver="espera"] :is(.se-marca, .se-tacha) {
+    opacity: 0;
+  }
+  [data-ver="visto"] .se-marca {
+    animation: marcar 220ms calc(var(--n) * 350ms + 900ms) cubic-bezier(0.34, 1.5, 0.64, 1) backwards;
+  }
+  [data-ver="visto"] .se-tacha {
+    animation: pintar 250ms calc(var(--n) * 350ms + 1000ms) ease-out backwards;
+  }
+
+  [data-ver="espera"] .ficha {
+    opacity: 0;
+  }
+  [data-ver="visto"] .ficha {
+    --desde: 2.5rem;
+    animation: subir 450ms 550ms cubic-bezier(0.34, 1.5, 0.64, 1) backwards;
+  }
+
+  .responde {
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .responde:hover {
+      transform: translateY(-0.25rem);
+    }
+  }
+  .responde:focus-visible {
+    transform: translateY(-0.25rem);
+  }
+  .responde:active {
+    transform: scale(0.97);
   }
 }
 
@@ -162,12 +371,21 @@
   }
 }
 
-body:has(#pausar:checked) :is(.fila, .fila-al-reves, .entra-y-flota) {
+/* Lo que no para se detiene con el botón y también fuera de la pantalla. */
+body:has(#pausar:checked) :is(.fila, .fila-al-reves, .llega-y-flota),
+[data-fuera] :is(.fila, .fila-al-reves, .llega-y-flota) {
   animation-play-state: paused;
 }
 
 @media print {
   .no-imprimir {
     display: none !important;
+  }
+  [data-ver] * {
+    animation: none !important;
+    clip-path: none !important;
+  }
+  [data-ver] .burbuja {
+    opacity: 1 !important;
   }
 }

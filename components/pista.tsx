@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 export function Pista({ children }: { children: ReactNode }) {
   return (
     <div
-      className="pista overflow-x-auto py-1 [scrollbar-width:none]"
+      className="pista overflow-x-auto py-3 [scrollbar-width:none]"
       onFocus={(e) => e.target.matches(":focus-visible") && e.target.scrollIntoView({ inline: "center", block: "nearest" })}
     >
       {children}

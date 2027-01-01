@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { FotoPlato } from "@/components/foto-plato";
 import { Icono, type NombreIcono } from "@/components/icono";
 import { receta } from "@/lib/datos";
@@ -7,25 +7,13 @@ import { PERSONAS_EJEMPLO, SEMANA_EJEMPLO, centavosPorPersona, ejemploSemana } f
 
 const { compra, presupuesto, lineas } = ejemploSemana();
 
-/** Marco propio con una pantalla de ejemplo. Para lectores de pantalla es una sola imagen con su descripción. */
-export function Telefono({ descripcion, children, className = "" }: { descripcion: string; children: ReactNode; className?: string }) {
-  return (
-    <div role="img" aria-label={descripcion} className={`aspect-[9/18.5] w-[min(19rem,100vw-2.5rem)] rounded-[3rem] bg-tinta p-2.5 ring-2 ring-azul-medio ${className}`}>
-      <div className="relative size-full overflow-hidden rounded-[2.4rem] bg-mostrador text-tinta">
-        {children}
-        <span className="absolute top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full bg-tinta" />
-      </div>
-    </div>
-  );
-}
-
 const SECCIONES: [NombreIcono, string][] = [
   ["semana", "Semana"], ["compras", "Compras"], ["recetas", "Recetas"], ["despensa", "Despensa"], ["favorito", "Favoritos"],
 ];
 
 function Barra({ activa }: { activa: string }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 border-t border-corte bg-papel pt-1.5 pb-4 text-[0.625rem]">
+    <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 border-t border-corte bg-papel pt-1.5 pb-5 text-[0.625rem]">
       {SECCIONES.map(([icono, texto]) => (
         <span key={texto} className={`flex flex-col items-center ${texto === activa ? "font-bold text-azul" : ""}`}>
           <Icono nombre={icono} className="size-5" />
@@ -44,11 +32,18 @@ function Total() {
         <strong>Te quedan {dolares(presupuesto - compra.centavosTotal)}</strong>
       </p>
       <p className="mt-1.5 text-sm">
-        <span className="bg-resaltador px-1.5 font-ticket text-[1.75rem] leading-tight font-bold tracking-tighter text-tinta">{dolares(compra.centavosTotal)}</span>{" "}
-        de {dolares(presupuesto)}
+        <span className="bg-resaltador px-1.5 font-ticket text-[1.75rem] leading-tight font-bold tracking-tighter text-tinta">
+          <span className="cuenta" style={{ "--total": compra.centavosTotal } as CSSProperties}>
+            <span>{dolares(compra.centavosTotal)}</span>
+          </span>
+        </span>{" "}
+        de{" "}
+        <span data-cifra className="inline-block">
+          {dolares(presupuesto)}
+        </span>
       </p>
       <span className="mt-2.5 block h-2 overflow-hidden rounded-full bg-azul-medio">
-        <span className="block h-full rounded-full bg-papel" style={{ width: `${(compra.centavosTotal / presupuesto) * 100}%` }} />
+        <span className="llena block h-full rounded-full bg-papel" style={{ width: `${(compra.centavosTotal / presupuesto) * 100}%` }} />
       </span>
     </>
   );
@@ -67,7 +62,7 @@ export function PantallaSemana() {
         {SEMANA_EJEMPLO.map((id, n) => {
           const r = receta(id);
           return (
-            <div key={id} className="flex items-center gap-3 rounded-2xl bg-papel p-2">
+            <div key={id} data-plato className="flex items-center gap-3 rounded-2xl bg-papel p-2">
               <FotoPlato receta={r} miniatura />
               <div className="min-w-0">
                 <p className="text-[0.6875rem] text-tinta-suave">{DIAS[n]}</p>
@@ -98,7 +93,11 @@ export function PantallaPresupuesto() {
           ))}
         </span>
         <p className="mt-6 font-bold">¿Cuánto quieres gastar?</p>
-        <p className="mt-2 rounded-xl border-2 border-azul px-3 py-3 font-ticket text-[2.5rem] leading-none font-bold tracking-tighter">{dolares(presupuesto)}</p>
+        <p className="mt-2 rounded-xl border-2 border-azul px-3 py-3 font-ticket text-[2.5rem] leading-none font-bold tracking-tighter">
+          <span data-cifra className="inline-block">
+            {dolares(presupuesto)}
+          </span>
+        </p>
         <p className="mt-7 font-bold">¿Para cuántos cocinas?</p>
         <p className="mt-2 grid grid-cols-6 gap-1.5">
           {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -126,12 +125,20 @@ export function LineaLista({ n }: { n: number }) {
   const l = lineas[n]!;
   const listo = n < MARCADOS;
   const { nombre, unidadBase } = l.ingrediente;
+  const turno = { "--n": n } as CSSProperties;
   return (
-    <p className="flex items-center gap-2.5 py-2 text-sm leading-tight">
-      <span className={`grid size-5 shrink-0 place-items-center rounded-md ${listo ? "bg-azul text-white" : "border-2 border-borde"}`}>
-        {listo && <Icono nombre="cocinado" className="size-4" />}
+    <p data-producto className="flex items-center gap-2.5 py-2 text-sm leading-tight">
+      <span className="relative size-5 shrink-0 rounded-md border-2 border-borde" style={turno}>
+        {listo && (
+          <span className="se-marca absolute -inset-0.5 grid place-items-center rounded-md bg-azul text-white">
+            <Icono nombre="cocinado" className="size-4" />
+          </span>
+        )}
       </span>
-      <span className={`grow ${listo ? "text-tinta-suave line-through" : "font-bold"}`}>{nombre}</span>
+      <span className={`relative grow ${listo ? "text-tinta-suave" : "font-bold"}`} style={turno}>
+        {nombre}
+        {listo && <span className="se-tacha absolute inset-0 text-transparent line-through decoration-tinta-suave">{nombre}</span>}
+      </span>
       <span className="shrink-0 text-xs text-tinta-suave">{cantidad(l.paquetes * l.precio.cantidad, unidadBase).replace(/unidad(es)?/, "uni")}</span>
       <span className="w-9 shrink-0 text-right font-ticket font-bold tracking-tighter">{monto(l.centavos)}</span>
     </p>

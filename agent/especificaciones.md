@@ -286,7 +286,19 @@ Se diseña primero para el celular. Bloques, en orden:
 - Inicio: el teléfono sube y las tarjetas llegan después; luego flotan apenas.
 - Platos: filas en movimiento lento y continuo, con botón para pausar; se detienen al pasar el cursor o enfocar.
 - Burbujas, ticket línea por línea y cambio de pantalla del teléfono, al entrar en vista.
-- Solo `transform` y `opacity`. Con movimiento reducido, todo quieto y visible; las filas se desplazan a mano. Sin JavaScript, nada queda oculto.
+- Solo `transform`, `opacity` y `clip-path`. Con movimiento reducido, todo quieto y visible; las filas se desplazan a mano. Sin JavaScript, nada queda oculto.
+
+**Acabado pedido el 2027-01-01** (prevalece sobre lo anterior si choca)
+
+- Solo las 5 fotos que hay, más las ilustraciones. Además de las tarjetas, los platos van recortados, grandes y salidos de los bordes en inicio, problema y cierre. Una foto nunca aparece dos veces a la vista en las filas.
+- Inicio con profundidad: luz azul más clara detrás del teléfono (única excepción a "sin degradados"), sombras amplias y capas delante y detrás.
+- Teléfono creíble: marco, botones, barra inferior y contenido que se sale por abajo. Tarjetas flotantes con sombra y esquinas de 20 px.
+- Mucho aire entre bloques. Títulos de 64 a 96 px en computador y de 40 a 48 en celular.
+- Inicio en secuencia: título por líneas, botón, teléfono y tarjetas con un rebote leve. El total cuenta hasta su cifra y la barra se llena. Título y botón, listos en menos de 1 segundo y utilizables desde el principio.
+- El resaltado de los títulos se pinta de izquierda a derecha; el chat muestra "escribiendo…"; el ticket sale renglón por renglón.
+- En "Cómo funciona", la cifra pasa al menú, el menú pasa a la lista y los productos se marcan solos.
+- La barra pasa de transparente a sólida. Botones y tarjetas responden al pasar, tocar y enfocar.
+- Lo que se mueve sin parar se detiene con el botón de pausa y fuera de la pantalla. El desplazamiento debe ir fluido con la CPU limitada 4x.
 
 **Quien ya tiene menú** sigue pasando directo a Semana. Ajustes conserva el enlace "Ver la página de inicio".
 
@@ -295,7 +307,12 @@ Se diseña primero para el celular. Bloques, en orden:
 - Estado: hecha en la rama `mvp`, sin publicar. Platos, semana de ejemplo y productos se eligen en `lib/inicio.ts`; el nombre y el sitio del supermercado, en `SUPERMERCADOS` (`lib/datos.ts`).
 - El teléfono muestra cinco almuerzos para 4 personas. El total y la lista salen de las mismas funciones que usa la app, con los básicos en casa. El presupuesto del ejemplo se redondea hacia arriba desde ese total, para que siempre alcance.
 - Precios va en `naranja`: con azul, amarillo y un ticket de Tía juntos se parecería a su web.
-- La barra es del mismo `azul-oscuro` que el inicio: arriba parece transparente y al bajar se ve sólida, sin JavaScript.
+- Los platos se recortan por su propio borde, que en las fotos es un óvalo: un círculo exacto dejaba ver la mesa. Las medidas de cada foto están en `components/plato-suelto.tsx`; si cambia una foto, hay que medirla de nuevo. El encebollado no se recorta, porque su tazón no es un óvalo.
+- En cada fila hay dos o tres ilustraciones entre foto y foto. Alternarlas una a una, con solo 5 fotos, las repetiría a la vista.
+- "Cómo funciona" lleva un disco `azul-medio` detrás del teléfono y una tarjeta que sobresale en cada paso. Preguntas lleva una franja `azul-claro` con el camarón. Eran los dos bloques más flojos al comparar con Whipp.
+- Sin JavaScript la barra es siempre sólida.
+- El contador del total está hecho en CSS, sobre la cifra real. Si el navegador no lo admite, se ve la cifra final.
+- Con pantallas de 320 px los títulos bajan a unos 34 px, para que no se corten las palabras.
 - La tarjeta con el precio del seco es amarilla, para que no se confunda con las tarjetas blancas del teléfono.
 - El botón de pausa detiene también las tarjetas que flotan. Funciona sin JavaScript.
 - Al recorrer las filas con el teclado, la fila vuelve a su inicio y centra el plato enfocado.

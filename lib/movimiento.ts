@@ -12,19 +12,39 @@ export function saltarDespues(id: string, fuerza = 1.03) {
   requestAnimationFrame(() => requestAnimationFrame(() => saltar(document.getElementById(id), fuerza)));
 }
 
-const ENTRADAS = {
-  /** Las líneas de un ticket salen una por una, como en la caja. */
-  lineas: { desde: { opacity: 0, transform: "translateY(-0.75rem)" }, duration: 140, cada: 120 },
-  /** Mensajes que llegan uno tras otro. */
-  mensajes: { desde: { opacity: 0, transform: "translateY(1.5rem) scale(0.9)" }, duration: 280, cada: 550 },
-};
-export type Entrada = keyof typeof ENTRADAS;
-
-/** Los hijos entran uno tras otro. Al terminar no queda ningún estilo puesto. */
-export function entrarEnOrden(lista: Element, entrada: Entrada) {
+/**
+ * Cambio de pantalla en el teléfono de la página de inicio: lo que sigue sale de lo que había.
+ * El presupuesto viaja de una pantalla a la otra, y los productos salen de los platos.
+ */
+export function pasarPantalla(antes: Element, ahora: Element) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const { desde, duration, cada } = ENTRADAS[entrada];
-  [...lista.children].forEach((hijo, n) =>
-    hijo.animate([desde, { opacity: 1, transform: "none" }], { duration, delay: 200 + n * cada, easing: "ease-out", fill: "backwards" }),
-  );
+  const easing = "cubic-bezier(0.3, 0, 0.1, 1)";
+  const desde = (origen: Element, destino: Element) => {
+    const a = origen.getBoundingClientRect();
+    const b = destino.getBoundingClientRect();
+    return { x: a.left - b.left, y: a.top - b.top, escala: a.height / b.height };
+  };
+  const cifraAntes = antes.querySelector("[data-cifra]");
+  const cifra = ahora.querySelector("[data-cifra]");
+  // Entre el menú y la lista la cifra está en el mismo sitio: no se mueve.
+  if (cifraAntes && cifra) {
+    const { x, y, escala } = desde(cifraAntes, cifra);
+    if (Math.abs(y) > 4)
+      cifra.animate([{ transformOrigin: "0 0", transform: `translate(${x}px, ${y}px) scale(${escala})` }, { transformOrigin: "0 0", transform: "none" }], {
+        duration: 650,
+        easing,
+      });
+  }
+  const platos = antes.querySelectorAll("[data-plato]");
+  const productos = ahora.querySelectorAll("[data-producto]");
+  if (!platos.length) return;
+  productos.forEach((p, n) => {
+    const { y } = desde(platos[n % platos.length]!, p);
+    p.animate([{ opacity: 0, transform: `translateY(${y}px) scale(0.8)` }, { opacity: 1, transform: "none" }], {
+      duration: 450,
+      delay: n * 30,
+      easing,
+      fill: "backwards",
+    });
+  });
 }

@@ -39,6 +39,8 @@ describe("página de inicio", () => {
       const fotos = fila.filter((id) => receta(id).foto).length;
       expect(fotos).toBeGreaterThan(0);
       expect(fotos).toBeLessThan(fila.length);
+      // La fila da la vuelta: la última también queda al lado de la primera.
+      fila.forEach((id, n) => expect(receta(id).foto && receta(fila[(n + 1) % fila.length]!).foto).toBeFalsy());
     }
   });
 

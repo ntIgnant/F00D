@@ -1,15 +1,17 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { AlVer } from "@/components/al-ver";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
+import { AlEntrar } from "@/components/al-entrar";
 import { FotoPlato } from "@/components/foto-plato";
 import { Ilustracion } from "@/components/ilustracion";
 import { Independiente } from "@/components/independiente";
 import { IrASemana } from "@/components/ir-a-semana";
+import { Telefono } from "@/components/marco-telefono";
 import { FONDO } from "@/components/panel-color";
 import {
-  LineaLista, PantallaLista, PantallaPresupuesto, PantallaSemana, TEXTO_LISTA, TEXTO_PRESUPUESTO, TEXTO_SEMANA, Telefono,
+  LineaLista, PantallaLista, PantallaPresupuesto, PantallaSemana, TEXTO_LISTA, TEXTO_PRESUPUESTO, TEXTO_SEMANA,
 } from "@/components/telefono";
 import { Pista } from "@/components/pista";
+import { PlatoSuelto } from "@/components/plato-suelto";
 import { TelefonoQueCambia } from "@/components/telefono-que-cambia";
 import { Fuente, Ticket } from "@/components/ticket";
 import { type PrecioUtil, ingrediente, receta } from "@/lib/datos";
@@ -23,23 +25,31 @@ const sitios = enumerar(supermercados.map((s) => s.sitio));
 const soloUno = supermercados.length === 1;
 
 const ANCHO = "mx-auto w-full max-w-[92rem] px-5 lg:px-10";
-const GIGANTE = "ancha text-[clamp(min(10.5vw,2.625rem),6.6vw,6.25rem)] leading-[0.94]";
+const GIGANTE = "ancha text-[clamp(min(10.5vw,2.625rem),6.6vw,6rem)] leading-[0.94]";
 /** Solo en esta página el botón principal es amarillo: sobre azul, el azul de la app no se ve. */
-const AMARILLO = "inline-flex items-center justify-center rounded-xl bg-resaltador font-bold text-tinta hover:bg-white active:bg-white";
+const AMARILLO = "inline-flex items-center justify-center rounded-xl bg-resaltador font-bold text-tinta responde hover:bg-white active:bg-white";
 /** El foco azul no se ve sobre los fondos azules. */
 const SOBRE_AZUL = "text-white [&_:focus-visible]:outline-white";
 
-const Letras = ({ children }: { children: ReactNode }) => <span className="text-resaltador">{children}</span>;
-const Marca = ({ children }: { children: ReactNode }) => <mark className="inline-block px-[0.12em] whitespace-nowrap">{children}</mark>;
+const SOMBRA = "shadow-[0_1.75rem_3rem_-0.5rem_rgb(8_16_40/0.5)]";
+const turno = (n: number) => ({ "--n": n }) as CSSProperties;
+
+const Letras = ({ children }: { children: string }) => (
+  <span className="letras inline-block" data-texto={children}>
+    {children}
+  </span>
+);
 
 /** Página de inicio. Ningún precio está escrito a mano. */
 export function Inicio() {
   return (
     <>
       <IrASemana />
+      <AlEntrar />
+      <span data-tope aria-hidden className="absolute top-0 h-2 w-px" />
       <Barra />
       <main>
-        <div className={`relative overflow-clip bg-azul-oscuro ${SOBRE_AZUL}`}>
+        <div className={`relative -mt-16 overflow-clip bg-azul-oscuro pt-16 ${SOBRE_AZUL}`}>
           <Portada />
           <Platos />
         </div>
@@ -55,10 +65,10 @@ export function Inicio() {
 
 const SECCIONES = [["#como-funciona", "Cómo funciona"], ["#platos", "Platos"], ["#precios", "Precios"], ["#preguntas", "Preguntas"]] as const;
 
-/** Del mismo azul que el inicio: arriba parece transparente y al bajar se ve sólida. */
+/** Transparente arriba y sólida al bajar. Sin JavaScript es siempre sólida. */
 function Barra() {
   return (
-    <header className={`no-imprimir sticky top-0 z-30 bg-azul-oscuro ${SOBRE_AZUL}`}>
+    <header data-barra className={`barra no-imprimir sticky top-0 z-30 ${SOBRE_AZUL}`}>
       <div className={`${ANCHO} flex h-16 items-center justify-between gap-2 sm:gap-6`}>
         <Link href="/" className="ancha flex min-h-11 items-center text-[clamp(1.25rem,6.6vw,1.75rem)] leading-none">
           yatecomo
@@ -78,48 +88,60 @@ function Barra() {
   );
 }
 
+const TITULO = ["La comida de", "la semana,", <><Letras>sin pasarte</Letras> del</>, "presupuesto."];
+
 function Portada() {
   const r = receta(PLATO_INICIO);
   return (
-    <section className={`${ANCHO} relative grid gap-x-8 pt-7 pb-16 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.32fr_1fr] lg:items-center lg:pt-4 lg:pb-14`}>
-      <Ilustracion dibujo="choclo" className="absolute top-[31rem] -right-8 w-44 sm:w-64 lg:top-0 lg:right-[calc(50%-50vw-1rem)] lg:w-80 2xl:w-[28rem]" />
-      <Ilustracion dibujo="verde" className="absolute top-[56rem] -left-10 w-48 -scale-x-100 sm:top-[46rem] sm:w-72 lg:hidden" />
-      <Ilustracion dibujo="zapallo" className="absolute right-[calc(50%-50vw-2.5rem)] bottom-10 hidden w-80 lg:block 2xl:w-[26rem]" />
+    <section className={`${ANCHO} al-abrir relative grid grid-cols-1 gap-x-8 pt-7 pb-20 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.32fr_1fr] lg:items-center lg:pt-4 lg:pb-16`}>
+      <div aria-hidden className="absolute top-[24rem] left-1/2 size-[56rem] -translate-x-1/2 bg-radial from-azul-medio to-transparent to-65% lg:-top-40 lg:right-[-16rem] lg:left-auto lg:size-[72rem] lg:translate-x-0" />
+      <Ilustracion dibujo="choclo" className="absolute top-[30rem] -right-8 w-44 sm:w-64 lg:top-2 lg:right-[calc(50%-50vw-1rem)] lg:w-72 2xl:w-[26rem]" />
       <div className="relative">
         <h1 className="ancha text-[clamp(min(10.5vw,2.625rem),5.9vw,5.75rem)] leading-[0.94]">
-          La comida de la semana, <span className="whitespace-nowrap"><Letras>sin pasarte</Letras></span> del presupuesto.
+          {TITULO.map((linea, n) => (
+            <Fragment key={n}>
+              <span className="sube inline-block whitespace-nowrap [--desde:2rem]" style={{ "--espera": `${n * 70}ms` } as CSSProperties}>
+                {linea}
+              </span>{" "}
+            </Fragment>
+          ))}
         </h1>
-        <p className="mt-5 max-w-[36ch] text-balance text-lg leading-snug sm:text-[1.375rem] lg:mt-7">
-          Dinos cuánto quieres gastar. Te armamos los almuerzos y la lista de compras con precios de {tiendas}.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 lg:mt-8">
-          <Link href="/empezar" className={`${AMARILLO} min-h-15 w-full px-8 text-xl sm:w-auto`}>
-            Armar mi semana
-          </Link>
-          <a href="#como-funciona" className="inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4">
-            Ver cómo funciona
-          </a>
+        <div className="sube [--desde:1.5rem] [--espera:280ms]">
+          <p className="mt-5 max-w-[36ch] text-lg leading-snug text-balance sm:text-[1.375rem] lg:mt-7">
+            Dinos cuánto quieres gastar. Te armamos los almuerzos y la lista de compras con precios de {tiendas}.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 lg:mt-8">
+            <Link href="/empezar" className={`${AMARILLO} min-h-15 w-full px-8 text-xl sm:w-auto`}>
+              Armar mi semana
+            </Link>
+            <a href="#como-funciona" className="inline-flex min-h-11 items-center text-lg font-bold underline decoration-2 underline-offset-4 hover:text-resaltador">
+              Ver cómo funciona
+            </a>
+          </div>
+          <p className="mt-2 text-base text-azul-claro lg:mt-4">Gratis y sin crear cuenta.</p>
         </div>
-        <p className="mt-2 text-base text-azul-claro lg:mt-4">Gratis y sin crear cuenta.</p>
       </div>
-      <div className="relative mx-auto mt-10 w-fit lg:mt-0">
-        <div className="entra">
-          <Telefono descripcion={TEXTO_SEMANA} className="rotate-3 lg:w-80">
+      <div data-bucle className="relative mx-auto mt-10 w-fit lg:mt-0">
+        <div className="sube absolute top-[46%] left-[38%] w-[30rem] [--espera:300ms] sm:w-[36rem] lg:top-[40%] lg:left-[42%] lg:w-[38rem]">
+          <PlatoSuelto id="llapingachos" sizes="48rem" className="-rotate-12" />
+        </div>
+        <div className="sube relative [--espera:200ms]">
+          <Telefono descripcion={TEXTO_SEMANA} className="rotate-3 [--espera:500ms] lg:w-80">
             <PantallaSemana />
           </Telefono>
         </div>
-        <div className="entra-y-flota absolute top-[38%] -right-6 rotate-6 rounded-[20px] bg-resaltador px-5 py-4 text-tinta ring-6 ring-azul-oscuro sm:-right-24 lg:-right-12 xl:-right-20">
+        <div className={`llega-y-flota absolute top-[27%] -right-6 rotate-6 rounded-[20px] bg-resaltador px-5 py-4 text-tinta [--desde:3rem] [--espera:650ms] sm:-right-24 lg:-right-14 xl:-right-20 ${SOMBRA}`}>
           <p className="font-bold">{r.nombre}</p>
           <p className="mt-1 font-ticket text-5xl leading-none font-bold tracking-tighter">{dolares(centavosPorPersona(r.id))}</p>
           <p className="mt-1.5 text-sm">por persona, estimado</p>
         </div>
-        <div aria-hidden className="entra-y-flota absolute -bottom-8 -left-4 w-64 -rotate-4 divide-y divide-corte rounded-[20px] bg-papel px-4 py-2 text-tinta ring-6 ring-azul-oscuro [--espera:600ms] [--ritmo:3.7s] sm:-left-28 lg:-left-32">
+        <div aria-hidden className={`llega-y-flota absolute -bottom-8 -left-4 w-64 -rotate-4 divide-y divide-corte rounded-[20px] bg-papel px-4 py-2 text-tinta [--desde:3rem] [--espera:800ms] [--ritmo:4.1s] [--sube:-0.625rem] sm:-left-28 lg:-left-32 ${SOMBRA}`}>
           {[1, 2, 3, 4].map((n) => (
             <LineaLista key={n} n={n} />
           ))}
         </div>
       </div>
-      <p className="relative mt-16 text-sm text-azul-claro lg:absolute lg:bottom-6 lg:left-10 lg:mt-0">
+      <p className="relative mt-16 text-sm text-azul-claro max-lg:max-w-[22rem] lg:absolute lg:bottom-6 lg:left-10 lg:mt-0">
         Ejemplo para {PERSONAS_EJEMPLO} personas, sin contar básicos como aceite y sal. Imágenes ilustrativas.
       </p>
     </section>
@@ -128,7 +150,7 @@ function Portada() {
 
 function Platos() {
   return (
-    <section aria-labelledby="titulo-platos" id="platos" className="relative scroll-mt-16 pt-8 pb-16 lg:pb-24">
+    <section aria-labelledby="titulo-platos" id="platos" data-ver="" className="relative scroll-mt-16 pt-16 pb-20 lg:pt-28 lg:pb-36">
       <div className={`${ANCHO} flex flex-wrap items-end justify-between gap-6`}>
         <h2 id="titulo-platos" className={GIGANTE}>
           Seco, locro, encebollado. <Letras>Lo que sí comes.</Letras>
@@ -138,7 +160,7 @@ function Platos() {
           Pausar movimiento
         </label>
       </div>
-      <div className="mt-9 space-y-4 lg:mt-14 lg:space-y-6">
+      <div data-bucle className="mt-6 lg:mt-11">
         <Fila ids={FILAS_INICIO[0]} className="fila" />
         <Fila ids={FILAS_INICIO[1]} className="fila-al-reves" />
       </div>
@@ -157,7 +179,7 @@ function Fila({ ids, className }: { ids: readonly string[]; className: string })
         {[0, 1, 2].map((copia) => (
           <ul key={copia} inert={copia > 0} aria-hidden={copia > 0} className={`flex shrink-0 ${copia > 0 ? "motion-reduce:hidden" : ""}`}>
             {ids.map((id) => (
-              <li key={id} className="w-58 pl-4 lg:w-76 lg:pl-6">
+              <li key={id} className="w-58 pl-4 lg:w-[max(19rem,14.4vw)] lg:pl-6">
                 <Plato id={id} />
               </li>
             ))}
@@ -174,13 +196,13 @@ function Plato({ id }: { id: string }) {
   return (
     <Link
       href={`/receta/${id}`}
-      className={`group flex h-72 flex-col overflow-hidden rounded-[20px] text-tinta lg:h-88 ${r.foto ? "bg-papel" : FONDO[COLOR_DE[dibujo]]}`}
+      className={`responde group flex h-72 flex-col overflow-hidden rounded-[20px] text-tinta lg:h-88 ${r.foto ? "bg-papel" : FONDO[COLOR_DE[dibujo]]}`}
     >
       <span className="relative block grow overflow-hidden">
         {r.foto ? (
-          <FotoPlato receta={r} enseguida sizes="(min-width: 1024px) 24rem, 18rem" className="absolute inset-0 aspect-auto h-full" />
+          <FotoPlato receta={r} enseguida sizes="(min-width: 1024px) 24rem, 18rem" className="absolute inset-0 aspect-auto h-full motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105" />
         ) : (
-          <Ilustracion dibujo={dibujo} className="absolute inset-0 size-full" />
+          <Ilustracion dibujo={dibujo} className="absolute inset-0 size-full motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105" />
         )}
       </span>
       <span className="block p-4 pt-3">
@@ -203,24 +225,30 @@ const CHAT = [
 
 function Problema() {
   return (
-    <section aria-labelledby="problema" className="overflow-clip bg-mostrador">
-      <div className={`${ANCHO} py-16 lg:py-28`}>
-        <h2 id="problema" className={`${GIGANTE} lg:text-center`}>
-          ¿Y hoy <Marca>qué hacemos</Marca> de almuerzo?
+    <section aria-labelledby="problema" className="relative overflow-clip bg-mostrador">
+      <PlatoSuelto id="menestra-lenteja-carne" sizes="64rem" className="absolute -right-40 bottom-10 w-[27rem] rotate-12 sm:w-[36rem] lg:top-[22rem] lg:right-[calc(50%-50vw-20rem)] lg:bottom-auto lg:w-[54rem] 2xl:w-[60rem]" />
+      <div className={`${ANCHO} relative py-20 max-lg:pb-88 sm:max-lg:pb-[30rem] lg:py-36`}>
+        <h2 id="problema" data-ver="" className={GIGANTE}>
+          ¿Y hoy <mark className="marca inline-block px-[0.12em] whitespace-nowrap">qué hacemos</mark> de almuerzo?
         </h2>
-        <AlVer entrada="mensajes" className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 lg:mt-16 lg:gap-4">
-          {CHAT.map(({ texto, mio }) => (
-            <li
-              key={texto}
-              className={`max-w-[85%] rounded-[1.75rem] px-5 py-3.5 text-xl leading-snug lg:px-8 lg:py-5 lg:text-[2rem] ${
-                mio ? "self-end rounded-br-md bg-azul text-white" : "self-start rounded-bl-md bg-papel"
-              }`}
-            >
-              {texto}
+        <ul data-ver="" className="mt-10 flex max-w-2xl flex-col gap-3 lg:mt-16 lg:gap-4">
+          {CHAT.map(({ texto, mio }, n) => (
+            <li key={texto} style={turno(n)} className={`relative flex max-w-[88%] ${mio ? "justify-end self-end" : "self-start"}`}>
+              <span aria-hidden className={`escribiendo absolute bottom-0 rounded-[1.75rem] px-5 py-3 text-base whitespace-nowrap lg:text-lg ${mio ? "right-0 bg-azul text-white" : "left-0 bg-papel"}`}>
+                escribiendo…
+              </span>
+              <span
+                className={`burbuja rounded-[1.75rem] px-5 py-3.5 text-xl leading-snug text-balance shadow-[0_1rem_2rem_-0.75rem_rgb(20_32_58/0.25)] lg:px-8 lg:py-5 lg:text-[2rem] ${
+                  mio ? "origin-bottom-right rounded-br-md bg-azul text-white" : "origin-bottom-left rounded-bl-md bg-papel"
+                }`}
+              >
+                {texto}
+              </span>
             </li>
           ))}
-        </AlVer>
-        <p className="ancha mt-12 text-[2rem] leading-none text-balance sm:text-5xl lg:mt-20 lg:text-center lg:text-6xl">Mejor lo dejamos listo el domingo.</p>
+        </ul>
+        <p className="ancha mt-14 max-w-[11em] text-[2.5rem] leading-none text-balance sm:text-5xl lg:mt-24 lg:text-[4rem]">Mejor lo dejamos listo el domingo.</p>
+        <p className="mt-5 text-sm text-tinta-suave">Imagen ilustrativa.</p>
       </div>
     </section>
   );
@@ -229,28 +257,30 @@ function Problema() {
 function Precios() {
   const lista = preciosInicio();
   return (
-    <section aria-labelledby="titulo-precios" id="precios" className="relative z-10 scroll-mt-16 overflow-x-clip bg-naranja">
+    <section aria-labelledby="titulo-precios" id="precios" className="relative scroll-mt-16 overflow-x-clip bg-naranja">
       <div aria-hidden className="absolute inset-0 overflow-clip">
         <Ilustracion dibujo="huevo" className="absolute -bottom-8 left-0 hidden w-88 -scale-x-100 lg:block xl:w-[26rem]" />
         <Ilustracion dibujo="papa" className="absolute -top-10 -right-10 w-44 sm:-top-4 sm:-right-6 sm:w-48 lg:w-88" />
       </div>
-      <div className={`${ANCHO} relative grid grid-cols-1 gap-10 py-16 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-0`}>
-        <div className="lg:pt-24 lg:pb-96">
-          <h2 id="titulo-precios" className={`${GIGANTE} max-lg:pr-20`}>
-            Precios de {tiendas}, <span className="whitespace-nowrap"><span className="inline-block bg-tinta px-[0.12em] text-naranja">uno por uno</span>.</span>
+      <div className={`${ANCHO} relative grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-32`}>
+        <div className="lg:pb-80">
+          <h2 id="titulo-precios" data-ver="" className={`${GIGANTE} max-lg:pr-20`}>
+            Precios de&nbsp;{tiendas}, <span className="whitespace-nowrap"><span className="pinta inline-block bg-tinta px-[0.12em] text-naranja">uno por uno</span>.</span>
           </h2>
           <p className="mt-6 max-w-[34ch] text-xl leading-snug">
             Vemos cada producto en {sitios} y anotamos la fecha. Por ahora trabajamos {soloUno && "solo "}con {tiendas}.
           </p>
         </div>
-        <div className="lg:-my-10 lg:self-center">
-          <div className="-rotate-2 lg:rotate-3">
-            <Ticket className="lg:px-8 lg:py-7 lg:text-lg">
-              <AlVer entrada="lineas">
+        <div data-ver="" className="-rotate-2 lg:rotate-3 lg:self-center">
+          {/* La ranura de la impresora. */}
+          <div aria-hidden className="relative z-10 -mx-3 h-4 rounded-full bg-tinta" />
+          <div className="papel -mt-2">
+            <Ticket className={`lg:px-8 lg:py-7 lg:text-lg ${SOMBRA}`}>
+              <ul>
                 {lista.map((p) => (
                   <Producto key={p.ingredienteId} p={p} />
                 ))}
-              </AlVer>
+              </ul>
               <div className="mt-3 border-t-2 border-tinta pt-3">
                 <Fuente precios={lista} />
                 <p className="text-[0.8125rem] text-tinta-suave">El precio puede cambiar según el local.</p>
@@ -285,42 +315,52 @@ function Producto({ p }: { p: PrecioUtil }) {
   );
 }
 
+/** Tarjeta que sobresale del teléfono. Repite algo de la pantalla o del texto: no hace falta leerla. */
+const Ficha = ({ children, className }: { children: ReactNode; className: string }) => (
+  <p aria-hidden className={`ficha absolute rounded-[20px] px-5 py-3.5 text-lg leading-tight font-bold text-tinta ${SOMBRA} ${className}`}>
+    {children}
+  </p>
+);
+
 const PASOS = [
-  { texto: "Pones cuánto quieres gastar.", descripcion: TEXTO_PRESUPUESTO, pantalla: <PantallaPresupuesto /> },
-  { texto: "Te damos el menú. Lo que no te gusta, lo cambias.", descripcion: TEXTO_SEMANA, pantalla: <PantallaSemana /> },
-  { texto: `Vas a ${tiendas} con la lista hecha.`, descripcion: TEXTO_LISTA, pantalla: <PantallaLista /> },
+  { texto: "Pones cuánto quieres gastar.", descripcion: TEXTO_PRESUPUESTO, pantalla: <PantallaPresupuesto />, ficha: <Ficha className="top-[66%] -right-4 rotate-6 bg-hoja lg:-right-16">4 personas, 5 días</Ficha> },
+  { texto: "Te damos el menú. Lo que no te gusta, lo cambias.", descripcion: TEXTO_SEMANA, pantalla: <PantallaSemana />, ficha: <Ficha className="top-[39%] -right-4 -rotate-4 bg-azul text-white lg:-right-16">Cambiar</Ficha> },
+  { texto: `Vas a ${tiendas} con la lista hecha.`, descripcion: TEXTO_LISTA, pantalla: <PantallaLista />, ficha: <Ficha className="top-[78%] -right-4 rotate-4 bg-naranja lg:-right-20">3 ya están listos</Ficha> },
 ];
 
+/** Círculo detrás del teléfono, para que no flote en un fondo plano. */
+const DISCO = "absolute top-1/2 left-1/2 size-[36rem] -translate-1/2 rounded-full bg-azul-medio lg:size-[min(36rem,92dvh)]";
+
 function Pasos() {
-  const telefonos = PASOS.map(({ descripcion, pantalla }) => (
-    <Telefono key={descripcion} descripcion={descripcion} className="lg:w-[min(21rem,calc((100dvh-8rem)*9/18.5))]">
-      {pantalla}
-    </Telefono>
-  ));
   return (
-    <section aria-labelledby="titulo-pasos" id="como-funciona" className={`scroll-mt-16 bg-azul ${SOBRE_AZUL}`}>
+    <section aria-labelledby="titulo-pasos" id="como-funciona" className={`scroll-mt-16 overflow-x-clip bg-azul ${SOBRE_AZUL}`}>
       <h2 id="titulo-pasos" className="sr-only">
         Cómo funciona
       </h2>
       <div className={`${ANCHO} lg:grid lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:noscript:block`}>
         <div className="hidden lg:block lg:noscript:hidden">
           <div className="sticky top-16 flex h-[calc(100dvh-4rem)] items-center justify-center">
-            <TelefonoQueCambia pasos="pasos" pantallas={telefonos} />
+            <div aria-hidden className={DISCO} />
+            <TelefonoQueCambia pasos="pasos" pantallas={PASOS} className="lg:w-[min(21rem,calc((100dvh-8rem)*9/18.5))]" />
           </div>
         </div>
-        <ol id="pasos" className="max-lg:py-16 lg:pb-[10dvh]">
-          {PASOS.map(({ texto }, n) => (
-            <li key={texto} className="max-lg:mt-16 max-lg:first:mt-0 lg:flex lg:min-h-[85dvh] lg:flex-col lg:justify-center lg:noscript:py-16">
+        <ol id="pasos" className="relative max-lg:py-20 lg:pb-[10dvh]">
+          {PASOS.map(({ texto, descripcion, pantalla, ficha }, n) => (
+            <li key={texto} className="max-lg:mt-24 max-lg:first:mt-0 lg:flex lg:min-h-[95dvh] lg:flex-col lg:justify-center lg:noscript:py-16">
               <span aria-hidden className="ancha block text-[7rem] leading-[0.8] text-resaltador lg:text-[13rem]">
                 {n + 1}
               </span>
-              <p className="ancha mt-5 text-[2.25rem] leading-none text-balance lg:mt-8 lg:text-[clamp(3rem,4.6vw,4.5rem)]">{texto}</p>
-              <div className="mt-8 flex justify-center lg:hidden lg:noscript:flex">{telefonos[n]}</div>
+              <p className="ancha mt-5 text-[min(10.5vw,2.5rem)] leading-none text-balance lg:mt-8 lg:text-[clamp(4rem,5.2vw,5.5rem)]">{texto}</p>
+              <div data-ver="" className="relative mx-auto mt-10 w-fit lg:hidden lg:noscript:block">
+                <div aria-hidden className={DISCO} />
+                <Telefono descripcion={descripcion}>{pantalla}</Telefono>
+                {ficha}
+              </div>
             </li>
           ))}
         </ol>
       </div>
-      <p className={`${ANCHO} pb-6 text-sm text-azul-claro`}>Pantallas de ejemplo para {PERSONAS_EJEMPLO} personas. Costos estimados, sin contar básicos. Imágenes ilustrativas.</p>
+      <p className={`${ANCHO} pb-8 text-sm text-azul-claro`}>Pantallas de ejemplo para {PERSONAS_EJEMPLO} personas. Costos estimados, sin contar básicos. Imágenes ilustrativas.</p>
     </section>
   );
 }
@@ -351,9 +391,11 @@ const PREGUNTAS = [
 function Preguntas() {
   return (
     <section aria-labelledby="titulo-preguntas" id="preguntas" className="relative scroll-mt-16 overflow-clip bg-papel">
-      <Ilustracion dibujo="camaron" className="absolute -bottom-6 -left-6 hidden w-96 -scale-x-100 lg:block" />
-      <div className={`${ANCHO} grid gap-8 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:py-28`}>
-        <h2 id="titulo-preguntas" className="ancha text-[clamp(2.625rem,5vw,4.75rem)] leading-[0.94]">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-48 overflow-clip bg-azul-claro sm:h-60 lg:inset-y-0 lg:right-[calc(50%+min(50vw,46rem)*0.26)] lg:h-auto">
+        <Ilustracion dibujo="camaron" className="absolute -right-4 -bottom-4 w-36 min-[24rem]:w-44 sm:w-72 lg:right-auto lg:-bottom-6 lg:-left-6 lg:w-[30rem] lg:-scale-x-100" />
+      </div>
+      <div className={`${ANCHO} relative grid gap-20 pt-18 pb-20 sm:gap-28 sm:pt-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:py-36`}>
+        <h2 id="titulo-preguntas" className="ancha text-[clamp(min(10.5vw,2.625rem),5vw,4.75rem)] leading-[0.94]">
           Preguntas
         </h2>
         <div className="border-b-2 border-tinta">
@@ -377,13 +419,13 @@ function Preguntas() {
 function Cierre() {
   return (
     <section aria-labelledby="cierre" className={`relative overflow-clip bg-azul-oscuro ${SOBRE_AZUL}`}>
-      <Ilustracion dibujo="aguacate" className="absolute -top-4 -right-10 w-52 sm:w-80 lg:-right-16 lg:w-[25rem] 2xl:right-0 2xl:w-[32rem]" />
-      <Ilustracion dibujo="pollo" className="absolute bottom-24 -left-10 w-56 rotate-180 sm:w-80 lg:-bottom-8 lg:-left-20 lg:w-[25rem] 2xl:left-0 2xl:w-[32rem]" />
-      <div className={`${ANCHO} relative flex flex-col items-center pt-52 pb-72 text-center sm:pt-72 sm:pb-88 lg:pt-36 lg:pb-32`}>
-        <h2 id="cierre" className="ancha max-w-[7.5em] text-[clamp(3rem,8vw,8.5rem)] leading-[0.92]">
-          ¿Qué cocinamos <span className="lg:whitespace-nowrap">
-            <Letras>esta semana?</Letras>
-          </span>
+      <PlatoSuelto id="locro-papa" sizes="50rem" className="absolute -top-16 -right-36 w-[24rem] -rotate-12 sm:w-[32rem] lg:-top-24 lg:right-auto lg:left-[calc(50%+24rem)] lg:w-[44rem] 2xl:left-[calc(50%+29rem)] 2xl:w-[52rem]" />
+      <PlatoSuelto id="seco-pollo" sizes="50rem" className="absolute -left-40 bottom-28 w-[26rem] rotate-6 sm:w-[34rem] lg:-bottom-24 lg:left-auto lg:right-[calc(50%+21rem)] lg:w-[44rem] 2xl:right-[calc(50%+29rem)] 2xl:w-[52rem]" />
+      <div className={`${ANCHO} relative flex flex-col items-center pt-64 pb-96 text-center sm:pt-88 sm:pb-[28rem] lg:pt-60 lg:pb-52`}>
+        <h2 id="cierre" data-ver="" className="ancha text-[clamp(min(12vw,3rem),6.6vw,6rem)] leading-[0.92]">
+          ¿Qué cocinamos
+          <br />
+          <Letras>esta semana?</Letras>
         </h2>
         <Link href="/empezar" className={`${AMARILLO} mt-9 min-h-16 px-10 text-xl lg:text-2xl`}>
           Armar mi semana
@@ -391,6 +433,7 @@ function Cierre() {
       </div>
       <footer className={`${ANCHO} relative pb-8 lg:text-center`}>
         <Independiente claro />
+        <p className="mt-1 text-sm text-azul-claro">Imágenes ilustrativas.</p>
       </footer>
     </section>
   );

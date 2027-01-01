@@ -8,9 +8,9 @@ export const PLATO_INICIO = "seco-pollo";
 export const SEMANA_EJEMPLO = ["seco-pollo", "locro-papa", "menestra-lenteja-carne", "encebollado", "llapingachos"] as const;
 export const PERSONAS_EJEMPLO = 4;
 
-/** Las dos filas en movimiento: fotos e ilustraciones mezcladas. */
+/** Las dos filas en movimiento. Ocho por fila: así una foto no se repite a la vista, ni en pantallas anchas. */
 export const FILAS_INICIO = [
-  ["seco-pollo", "arroz-camaron", "tigrillo", "locro-papa", "fritada-mote", "ensalada-lenteja-huevo", "encocado-pescado", "crema-zapallo"],
+  ["seco-pollo", "arroz-camaron", "tigrillo", "fritada-mote", "locro-papa", "ensalada-lenteja-huevo", "encocado-pescado", "crema-zapallo"],
   ["encebollado", "sopa-quinua", "churrasco", "llapingachos", "bolon-queso", "aguado-pollo", "menestra-lenteja-carne", "tallarin-pollo"],
 ] as const;
 

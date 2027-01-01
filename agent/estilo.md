@@ -69,7 +69,7 @@ Muestra aprobada por el dueño: "me gusta ese estilo, aplícalo". **Estado: apli
 - Tarjetas blancas sin borde sobre el fondo gris, con esquinas de 20 px. Botones y campos con 12 px. Los tickets siguen con esquinas rectas.
 - Campos y casillas conservan su borde visible.
 
-**Portada:** reemplazada el 2027-01-01 por la [landing](especificaciones.md#landing-2027-01-01), con fondo `azul-oscuro`, un teléfono con la app e ilustraciones grandes cortadas por los bordes. Solo ahí el botón principal es amarillo (`resaltador` con texto en `tinta`), porque el azul de los botones no se ve sobre azul. En el resto de la app sigue siendo azul, y el amarillo queda para los precios.
+**Portada:** reemplazada el 2027-01-01 por la [landing](especificaciones.md#landing-2027-01-01), con fondo `azul-oscuro`, un teléfono con la app e platos recortados e ilustraciones grandes cortados por los bordes. Solo ahí hay un degradado (la luz detrás del teléfono) y sombras amplias. Solo ahí el botón principal es amarillo (`resaltador` con texto en `tinta`), porque el azul de los botones no se ve sobre azul. En el resto de la app sigue siendo azul, y el amarillo queda para los precios.
 
 **Movimiento:** breve, de 150 a 300 ms, y solo como respuesta a una acción: marcar un producto, guardar un favorito, cambiar un plato y completar la lista. Se desactiva con `prefers-reduced-motion`.
 
